@@ -1,17 +1,17 @@
 {
-  "startedAt": "2026-11-29T00:48:03.163Z",
+  "startedAt": "2026-11-29T09:20:42.402Z",
   "runTimeLimitMinutes": 12,
-  "runDeadlineAt": "2026-11-29T01:00:01.047Z",
+  "runDeadlineAt": "2026-11-29T09:32:40.650Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 434086,
+  "remainingRunMsAtFinish": 380071,
   "imageMirroringSkipped": true,
   "originalCount": 8604,
-  "finalCount": 8606,
+  "finalCount": 8605,
   "requestedSyncMode": "ARCHIVE",
   "effectiveSyncMode": "ARCHIVE",
   "backfillQueueTotal": 256,
-  "backfillBacklogRemaining": 256,
+  "backfillBacklogRemaining": 255,
   "backfillBlockedTotal": 11,
   "backfillActiveSeries": null,
   "backfillSeriesCompletedThisRun": [],
@@ -48,7 +48,7 @@
     },
     "archive-series": {
       "limit": 90,
-      "used": 10,
+      "used": 26,
       "exhausted": false
     }
   },
@@ -56,19 +56,19 @@
   "moviePagesProcessed": 2,
   "movieTitlesProcessed": 70,
   "seriesPagesProcessed": 0,
-  "seriesTitlesProcessed": 1,
+  "seriesTitlesProcessed": 4,
   "airingSeriesCandidates": 0,
   "airingSeriesChecked": 0,
   "airingSeriesUpdated": 0,
   "incompleteSeriesCandidates": 0,
   "incompleteSeriesRepaired": 0,
   "incompleteSeriesStillMissing": 0,
-  "seriesHiddenUntilComplete": 1,
-  "seriesPublishedAfterCompletion": 0,
+  "seriesHiddenUntilComplete": 0,
+  "seriesPublishedAfterCompletion": 1,
   "airingSeriesKeptPublished": 0,
   "seriesAwaitingArchiveAudit": 0,
   "iranianSeriesProcessed": 0,
-  "episodesProcessed": 10,
+  "episodesProcessed": 26,
   "iranianSeriesPagesProcessed": 0,
   "iranianSeriesCandidates": 0,
   "iranianSeriesAddedOrUpdated": 0,
@@ -94,30 +94,39 @@
       "title": "لوک کوچولوی خوش شانس",
       "source": "backfill",
       "discoveredEpisodeCount": 52,
-      "catalogEpisodeCount": 50,
-      "missing": [
-        {
-          "seasonNumber": 1,
-          "episodeNumber": 51
-        },
-        {
-          "seasonNumber": 1,
-          "episodeNumber": 52
-        }
-      ],
+      "catalogEpisodeCount": 52,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "0ea2a7d0-f9cd-11f0-bc32-b5e10334085a",
+      "title": "دزدی",
+      "source": "backfill",
+      "discoveredEpisodeCount": 6,
+      "catalogEpisodeCount": 6,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "6d363e90-fd53-11f0-a44e-37864495ad03",
+      "title": "بی‌ اهمیت‌ ها",
+      "source": "backfill",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "e9ed0520-8faa-11ee-8697-632b09b6a956",
+      "title": "آرتفول داجر",
+      "source": "backfill",
+      "discoveredEpisodeCount": 16,
+      "catalogEpisodeCount": 16,
+      "missing": [],
       "rejectedEpisodes": []
     }
   ],
   "catalogEpisodeGapDiagnostics": [
-    {
-      "seriesId": "df4f05b0-d365-11f0-b861-776e138c4893",
-      "title": "لوک کوچولوی خوش شانس",
-      "missing": [],
-      "pendingEpisodeCount": 2,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": true
-    },
     {
       "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
       "title": "كله گنده ها",
@@ -1086,18 +1095,27 @@
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
       "isAiring": true
+    },
+    {
+      "seriesId": "97f01e60-56a0-11f1-be3a-85e89eed5724",
+      "title": "جوانمرد",
+      "missing": [],
+      "pendingEpisodeCount": 24,
+      "publicationStatus": "published",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
     }
   ],
-  "episodesDiscovered": 52,
-  "episodeGroupsAdded": 10,
+  "episodesDiscovered": 82,
+  "episodeGroupsAdded": 2,
   "episodeArtworkCandidates": 0,
   "episodeArtworkSeriesChecked": 0,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
   "episodesRejectedNoLinks": 0,
   "moviesAddedOrUpdated": 70,
-  "seriesAddedOrUpdated": 1,
-  "affiliateRequests": 80,
+  "seriesAddedOrUpdated": 4,
+  "affiliateRequests": 96,
   "affiliateCacheHits": 0,
   "affiliateNotFound": 0,
   "rateLimitHits": 0,
@@ -1134,23 +1152,18 @@
   "removedWithoutFreeLinks": 0,
   "errors": [
     {
-      "scope": "episode-frame-df4f05b0-d365-11f0-b861-776e138c4893-50",
+      "scope": "episode-frame-df4f05b0-d365-11f0-b861-776e138c4893-52",
       "message": "spawn ffmpeg ENOENT"
     }
   ],
   "errorsTruncated": 0,
-  "apiRequests": 165,
+  "apiRequests": 203,
   "archiveDiscovered": [
     {
-      "id": "c124f550-388f-11ee-943c-c50567f15345",
+      "id": "b7df0430-8fba-11ee-bc1f-7123a7fb7f0f",
       "type": "movie",
-      "name": "Heart of Stone"
-    },
-    {
-      "id": "bef72f80-8930-11ee-8e12-b9f40309689b",
-      "type": "movie",
-      "name": "Leo"
+      "name": "The Bad Guys: A Very Bad Holiday"
     }
   ],
-  "finishedAt": "2026-11-29T00:52:46.961Z"
+  "finishedAt": "2026-11-29T09:26:20.579Z"
 }
