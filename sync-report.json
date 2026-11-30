@@ -1,15 +1,15 @@
 {
-  "startedAt": "2026-11-29T20:58:47.244Z",
-  "runTimeLimitMinutes": 30,
-  "runDeadlineAt": "2026-11-29T21:28:45.128Z",
+  "startedAt": "2026-11-30T00:58:34.027Z",
+  "runTimeLimitMinutes": 10,
+  "runDeadlineAt": "2026-11-30T01:08:31.910Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 1746491,
+  "remainingRunMsAtFinish": 583005,
   "imageMirroringSkipped": true,
   "originalCount": 8604,
   "finalCount": 8604,
-  "requestedSyncMode": "ARTWORK",
-  "effectiveSyncMode": "ARTWORK",
+  "requestedSyncMode": "IRANIAN",
+  "effectiveSyncMode": "IRANIAN",
   "backfillQueueTotal": 254,
   "backfillBacklogRemaining": 254,
   "backfillBlockedTotal": 11,
@@ -40,7 +40,13 @@
   "recentSeriesNewCandidates": 0,
   "recentSeriesProcessed": 0,
   "recentSeriesDeferredByArchiveQueue": 0,
-  "affiliateRequestScopes": {},
+  "affiliateRequestScopes": {
+    "iranian-series": {
+      "limit": 240,
+      "used": 1,
+      "exhausted": false
+    }
+  },
   "skippedByScopedBudget": 0,
   "moviePagesProcessed": 0,
   "movieTitlesProcessed": 0,
@@ -52,13 +58,13 @@
   "incompleteSeriesCandidates": 0,
   "incompleteSeriesRepaired": 0,
   "incompleteSeriesStillMissing": 0,
-  "seriesHiddenUntilComplete": 0,
+  "seriesHiddenUntilComplete": 1,
   "seriesPublishedAfterCompletion": 0,
   "airingSeriesKeptPublished": 0,
   "seriesAwaitingArchiveAudit": 0,
-  "iranianSeriesProcessed": 0,
-  "episodesProcessed": 0,
-  "iranianSeriesPagesProcessed": 0,
+  "iranianSeriesProcessed": 1,
+  "episodesProcessed": 1,
+  "iranianSeriesPagesProcessed": 5,
   "iranianSeriesCandidates": 0,
   "iranianSeriesAddedOrUpdated": 0,
   "iranianSeriesRejectedNotIranian": 0,
@@ -73,11 +79,105 @@
   "operatorMoviesRejectedNoOperatorLink": 0,
   "operatorLinksFound": 0,
   "operatorClassificationsRemoved": 0,
-  "duplicateCatalogItemsMerged": 4,
-  "iranianSeriesDiagnostics": [],
-  "iranianLinkProbeDiagnostics": [],
+  "duplicateCatalogItemsMerged": 0,
+  "iranianSeriesDiagnostics": [
+    {
+      "id": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
+      "title": "كله گنده ها",
+      "result": "no-progress-existing",
+      "reason": "added-or-updated",
+      "addedEpisodes": 0,
+      "remainingEpisodeCount": 4,
+      "retryLater": false,
+      "newlyPublished": false,
+      "discovery": "existing-incomplete-first"
+    }
+  ],
+  "iranianLinkProbeDiagnostics": [
+    {
+      "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
+      "seriesTitle": "كله گنده ها",
+      "episodeId": "b49ef880-74a5-11e9-822d-97cb65c65181",
+      "seasonNumber": 1,
+      "episodeNumber": 2,
+      "recordCount": 8,
+      "directCount": 5,
+      "portalCount": 0,
+      "hosts": [
+        "upera.shop",
+        "aparatchi.upera.tv",
+        "plus.upera.tv"
+      ],
+      "tiers": {
+        "paid": 1,
+        "free": 7
+      },
+      "typeCounts": {
+        "link": 1,
+        "traffic": 5,
+        "player": 1,
+        "vod": 1
+      },
+      "amounts": [
+        "2,000",
+        "0"
+      ],
+      "titleSamples": [
+        "همه کیفیت‌ها",
+        "کیفیت 480",
+        "کیفیت 720",
+        "کیفیت 1080",
+        "کیفیت HQ_1080",
+        "HLS",
+        "لینک پلیر (لینک پخش آنلاین و یا جهت IFRAME)",
+        "لینک آپرا پلاس (فروش اشتراکی)"
+      ],
+      "ussdKinds": [],
+      "recordKeys": [
+        "type",
+        "link",
+        "size",
+        "ussd_link",
+        "title",
+        "amount",
+        "_group_hint",
+        "_panel_verified",
+        "_traffic_oo"
+      ],
+      "mediaGroupCount": 1,
+      "mediaFileCount": 5,
+      "hasStreamUrl": true
+    }
+  ],
   "operatorDiagnostics": [],
-  "seriesEpisodeDiagnostics": [],
+  "seriesEpisodeDiagnostics": [
+    {
+      "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
+      "title": "كله گنده ها",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 5,
+      "catalogEpisodeCount": 1,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 1
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 5
+        }
+      ],
+      "rejectedEpisodes": []
+    }
+  ],
   "catalogEpisodeGapDiagnostics": [
     {
       "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
@@ -1058,16 +1158,16 @@
       "isAiring": false
     }
   ],
-  "episodesDiscovered": 0,
+  "episodesDiscovered": 5,
   "episodeGroupsAdded": 0,
-  "episodeArtworkCandidates": 453,
-  "episodeArtworkSeriesChecked": 40,
+  "episodeArtworkCandidates": 0,
+  "episodeArtworkSeriesChecked": 0,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
   "episodesRejectedNoLinks": 0,
   "moviesAddedOrUpdated": 0,
-  "seriesAddedOrUpdated": 0,
-  "affiliateRequests": 0,
+  "seriesAddedOrUpdated": 1,
+  "affiliateRequests": 1,
   "affiliateCacheHits": 0,
   "affiliateNotFound": 0,
   "rateLimitHits": 0,
@@ -1088,7 +1188,7 @@
   "peopleEnrichmentFromTmdb": 0,
   "peopleEnrichmentFromImdb": 0,
   "peopleAdded": 0,
-  "tmdbRequests": 191,
+  "tmdbRequests": 0,
   "imdbRequests": 0,
   "mediaRepairCandidates": 0,
   "mediaRepairChecked": 0,
@@ -1104,71 +1204,15 @@
   "removedWithoutFreeLinks": 0,
   "errors": [
     {
-      "scope": "episode-artwork-4609c2e0-b53d-11ef-b652-adcde9163814",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/4609c2e0-b53d-11ef-b652-adcde9163814?affiliate=1"
+      "scope": "iranian-panel-series-003d0bb0-2edb-11ee-96d0-7ffb24edcb32",
+      "message": "HTTP 404 برای https://panel-api.upera.tv/api/v1/owner/get/series/season/003d0bb0-2edb-11ee-96d0-7ffb24edcb32?page=1"
     },
     {
-      "scope": "episode-artwork-a61c9b70-0103-11f1-a7bd-071b654b0e2a",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/a61c9b70-0103-11f1-a7bd-071b654b0e2a?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-946774b0-3ee5-11e8-95aa-77b5803429da",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/946774b0-3ee5-11e8-95aa-77b5803429da?affiliate=1"
-    },
-    {
-      "scope": "tmdb-episode-still-89546ca0-34d6-11ed-804f-2daa476fafb8-1-11",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/310578/season/1/episode/11?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-89546ca0-34d6-11ed-804f-2daa476fafb8-1-10",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/310578/season/1/episode/10?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-89546ca0-34d6-11ed-804f-2daa476fafb8-1-9",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/310578/season/1/episode/9?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-89546ca0-34d6-11ed-804f-2daa476fafb8-1-8",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/310578/season/1/episode/8?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-89546ca0-34d6-11ed-804f-2daa476fafb8-1-7",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/310578/season/1/episode/7?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-89546ca0-34d6-11ed-804f-2daa476fafb8-1-6",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/310578/season/1/episode/6?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-89546ca0-34d6-11ed-804f-2daa476fafb8-1-5",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/310578/season/1/episode/5?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-89546ca0-34d6-11ed-804f-2daa476fafb8-1-4",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/310578/season/1/episode/4?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-89546ca0-34d6-11ed-804f-2daa476fafb8-1-3",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/310578/season/1/episode/3?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-89546ca0-34d6-11ed-804f-2daa476fafb8-1-2",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/310578/season/1/episode/2?language=en-US"
-    },
-    {
-      "scope": "episode-artwork-ea146720-0102-11f1-97a0-75ee094ebaa8",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/ea146720-0102-11f1-97a0-75ee094ebaa8?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-5117f8b0-fc92-11ed-8cd9-bbab92797744",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/5117f8b0-fc92-11ed-8cd9-bbab92797744?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-92298d50-7d68-11ee-a0a4-7fcb67e9a4e0",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/92298d50-7d68-11ee-a0a4-7fcb67e9a4e0?affiliate=1"
+      "scope": "iranian-incomplete-003d0bb0-2edb-11ee-96d0-7ffb24edcb32",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/003d0bb0-2edb-11ee-96d0-7ffb24edcb32?affiliate=1"
     }
   ],
   "errorsTruncated": 0,
-  "apiRequests": 231,
-  "finishedAt": "2026-11-29T20:59:38.637Z"
+  "apiRequests": 14,
+  "finishedAt": "2026-11-30T00:58:48.904Z"
 }
