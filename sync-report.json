@@ -1,15 +1,15 @@
 {
-  "startedAt": "2026-11-30T14:19:11.876Z",
-  "runTimeLimitMinutes": 12,
-  "runDeadlineAt": "2026-11-30T14:31:10.260Z",
+  "startedAt": "2026-12-01T03:16:47.943Z",
+  "runTimeLimitMinutes": 10,
+  "runDeadlineAt": "2026-12-01T03:26:46.328Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 383581,
+  "remainingRunMsAtFinish": 584355,
   "imageMirroringSkipped": true,
   "originalCount": 8603,
-  "finalCount": 8609,
-  "requestedSyncMode": "ARCHIVE",
-  "effectiveSyncMode": "ARCHIVE",
+  "finalCount": 8603,
+  "requestedSyncMode": "IRANIAN",
+  "effectiveSyncMode": "IRANIAN",
   "backfillQueueTotal": 254,
   "backfillBacklogRemaining": 254,
   "backfillBlockedTotal": 11,
@@ -41,35 +41,30 @@
   "recentSeriesProcessed": 0,
   "recentSeriesDeferredByArchiveQueue": 0,
   "affiliateRequestScopes": {
-    "archive-movies": {
-      "limit": 70,
-      "used": 70,
-      "exhausted": true
-    },
-    "archive-series": {
-      "limit": 90,
-      "used": 25,
+    "iranian-series": {
+      "limit": 240,
+      "used": 1,
       "exhausted": false
     }
   },
-  "skippedByScopedBudget": 1,
-  "moviePagesProcessed": 2,
-  "movieTitlesProcessed": 70,
+  "skippedByScopedBudget": 0,
+  "moviePagesProcessed": 0,
+  "movieTitlesProcessed": 0,
   "seriesPagesProcessed": 0,
-  "seriesTitlesProcessed": 4,
+  "seriesTitlesProcessed": 0,
   "airingSeriesCandidates": 0,
   "airingSeriesChecked": 0,
   "airingSeriesUpdated": 0,
   "incompleteSeriesCandidates": 0,
   "incompleteSeriesRepaired": 0,
   "incompleteSeriesStillMissing": 0,
-  "seriesHiddenUntilComplete": 0,
+  "seriesHiddenUntilComplete": 1,
   "seriesPublishedAfterCompletion": 0,
   "airingSeriesKeptPublished": 0,
   "seriesAwaitingArchiveAudit": 0,
-  "iranianSeriesProcessed": 0,
-  "episodesProcessed": 25,
-  "iranianSeriesPagesProcessed": 0,
+  "iranianSeriesProcessed": 1,
+  "episodesProcessed": 1,
+  "iranianSeriesPagesProcessed": 5,
   "iranianSeriesCandidates": 0,
   "iranianSeriesAddedOrUpdated": 0,
   "iranianSeriesRejectedNotIranian": 0,
@@ -85,44 +80,101 @@
   "operatorLinksFound": 0,
   "operatorClassificationsRemoved": 0,
   "duplicateCatalogItemsMerged": 0,
-  "iranianSeriesDiagnostics": [],
-  "iranianLinkProbeDiagnostics": [],
+  "iranianSeriesDiagnostics": [
+    {
+      "id": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
+      "title": "كله گنده ها",
+      "result": "no-progress-existing",
+      "reason": "added-or-updated",
+      "addedEpisodes": 0,
+      "remainingEpisodeCount": 4,
+      "retryLater": false,
+      "newlyPublished": false,
+      "discovery": "existing-incomplete-first"
+    }
+  ],
+  "iranianLinkProbeDiagnostics": [
+    {
+      "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
+      "seriesTitle": "كله گنده ها",
+      "episodeId": "b49ef880-74a5-11e9-822d-97cb65c65181",
+      "seasonNumber": 1,
+      "episodeNumber": 2,
+      "recordCount": 8,
+      "directCount": 5,
+      "portalCount": 0,
+      "hosts": [
+        "upera.shop",
+        "aparatchi.upera.tv",
+        "plus.upera.tv"
+      ],
+      "tiers": {
+        "paid": 1,
+        "free": 7
+      },
+      "typeCounts": {
+        "link": 1,
+        "traffic": 5,
+        "player": 1,
+        "vod": 1
+      },
+      "amounts": [
+        "2,000",
+        "0"
+      ],
+      "titleSamples": [
+        "همه کیفیت‌ها",
+        "کیفیت 480",
+        "کیفیت 720",
+        "کیفیت 1080",
+        "کیفیت HQ_1080",
+        "HLS",
+        "لینک پلیر (لینک پخش آنلاین و یا جهت IFRAME)",
+        "لینک آپرا پلاس (فروش اشتراکی)"
+      ],
+      "ussdKinds": [],
+      "recordKeys": [
+        "type",
+        "link",
+        "size",
+        "ussd_link",
+        "title",
+        "amount",
+        "_group_hint",
+        "_panel_verified",
+        "_traffic_oo"
+      ],
+      "mediaGroupCount": 1,
+      "mediaFileCount": 5,
+      "hasStreamUrl": true
+    }
+  ],
   "operatorDiagnostics": [],
   "seriesEpisodeDiagnostics": [
     {
-      "seriesId": "9190e970-d2ca-11ef-9927-89e8e01a0092",
-      "title": "بازی صبر",
-      "source": "backfill",
-      "discoveredEpisodeCount": 14,
-      "catalogEpisodeCount": 14,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "cef4a000-fe95-11f0-81e0-7776b515677a",
-      "title": "واندر من",
-      "source": "backfill",
-      "discoveredEpisodeCount": 8,
-      "catalogEpisodeCount": 8,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "8f5ebcc0-feae-11f0-84fd-af5c60d3a0ea",
-      "title": "آگاتا کریستی ، راز هفت ساعت",
-      "source": "backfill",
-      "discoveredEpisodeCount": 3,
-      "catalogEpisodeCount": 3,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "f3b69e60-f96e-11ee-853e-2526cad15a02",
-      "title": "فال آوت",
-      "source": "backfill",
-      "discoveredEpisodeCount": 16,
-      "catalogEpisodeCount": 16,
-      "missing": [],
+      "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
+      "title": "كله گنده ها",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 5,
+      "catalogEpisodeCount": 1,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 1
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 5
+        }
+      ],
       "rejectedEpisodes": []
     }
   ],
@@ -1106,16 +1158,16 @@
       "isAiring": false
     }
   ],
-  "episodesDiscovered": 41,
+  "episodesDiscovered": 5,
   "episodeGroupsAdded": 0,
   "episodeArtworkCandidates": 0,
   "episodeArtworkSeriesChecked": 0,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
   "episodesRejectedNoLinks": 0,
-  "moviesAddedOrUpdated": 70,
-  "seriesAddedOrUpdated": 4,
-  "affiliateRequests": 95,
+  "moviesAddedOrUpdated": 0,
+  "seriesAddedOrUpdated": 1,
+  "affiliateRequests": 1,
   "affiliateCacheHits": 0,
   "affiliateNotFound": 0,
   "rateLimitHits": 0,
@@ -1150,40 +1202,17 @@
   "mediaHealthUnknown": 0,
   "mediaHealthRecovered": 0,
   "removedWithoutFreeLinks": 0,
-  "errors": [],
-  "errorsTruncated": 0,
-  "apiRequests": 201,
-  "archiveDiscovered": [
+  "errors": [
     {
-      "id": "a6099b00-97de-11ed-b9fa-af641d36fe7b",
-      "type": "movie",
-      "name": "The Offering"
+      "scope": "iranian-panel-series-003d0bb0-2edb-11ee-96d0-7ffb24edcb32",
+      "message": "HTTP 404 برای https://panel-api.upera.tv/api/v1/owner/get/series/season/003d0bb0-2edb-11ee-96d0-7ffb24edcb32?page=1"
     },
     {
-      "id": "a6ffc960-ce4e-11ed-87d1-6f59718ee705",
-      "type": "movie",
-      "name": "Bank of Dave"
-    },
-    {
-      "id": "9fc90570-6c65-11ee-a5bc-aff4ba8b2ba2",
-      "type": "movie",
-      "name": "Scarygirl"
-    },
-    {
-      "id": "a0aba990-49c6-11ee-a2df-3ba02cbad981",
-      "type": "movie",
-      "name": "The Moon"
-    },
-    {
-      "id": "a15fcb40-2a78-11ee-bf68-3d925041c4b7",
-      "type": "movie",
-      "name": "Oppenheimer"
-    },
-    {
-      "id": "a16b3880-2cbf-11ee-a1c2-0d47c7855ea0",
-      "type": "movie",
-      "name": "Fear the Night"
+      "scope": "iranian-incomplete-003d0bb0-2edb-11ee-96d0-7ffb24edcb32",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/003d0bb0-2edb-11ee-96d0-7ffb24edcb32?affiliate=1"
     }
   ],
-  "finishedAt": "2026-11-30T14:24:46.679Z"
+  "errorsTruncated": 0,
+  "apiRequests": 14,
+  "finishedAt": "2026-12-01T03:17:01.973Z"
 }
