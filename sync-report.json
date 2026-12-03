@@ -1,15 +1,15 @@
 {
-  "startedAt": "2026-12-02T22:13:24.043Z",
-  "runTimeLimitMinutes": 10,
-  "runDeadlineAt": "2026-12-02T22:23:22.028Z",
+  "startedAt": "2026-12-03T05:30:54.153Z",
+  "runTimeLimitMinutes": 12,
+  "runDeadlineAt": "2026-12-03T05:42:52.473Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 584960,
+  "remainingRunMsAtFinish": 435394,
   "imageMirroringSkipped": true,
   "originalCount": 8603,
-  "finalCount": 8603,
-  "requestedSyncMode": "IRANIAN",
-  "effectiveSyncMode": "IRANIAN",
+  "finalCount": 8614,
+  "requestedSyncMode": "ARCHIVE",
+  "effectiveSyncMode": "ARCHIVE",
   "backfillQueueTotal": 253,
   "backfillBacklogRemaining": 253,
   "backfillBlockedTotal": 11,
@@ -41,30 +41,35 @@
   "recentSeriesProcessed": 0,
   "recentSeriesDeferredByArchiveQueue": 0,
   "affiliateRequestScopes": {
-    "iranian-series": {
-      "limit": 240,
-      "used": 1,
+    "archive-movies": {
+      "limit": 70,
+      "used": 70,
+      "exhausted": true
+    },
+    "archive-series": {
+      "limit": 90,
+      "used": 10,
       "exhausted": false
     }
   },
-  "skippedByScopedBudget": 0,
-  "moviePagesProcessed": 0,
-  "movieTitlesProcessed": 0,
+  "skippedByScopedBudget": 1,
+  "moviePagesProcessed": 2,
+  "movieTitlesProcessed": 70,
   "seriesPagesProcessed": 0,
-  "seriesTitlesProcessed": 0,
+  "seriesTitlesProcessed": 1,
   "airingSeriesCandidates": 0,
   "airingSeriesChecked": 0,
   "airingSeriesUpdated": 0,
   "incompleteSeriesCandidates": 0,
   "incompleteSeriesRepaired": 0,
   "incompleteSeriesStillMissing": 0,
-  "seriesHiddenUntilComplete": 1,
+  "seriesHiddenUntilComplete": 0,
   "seriesPublishedAfterCompletion": 0,
   "airingSeriesKeptPublished": 0,
   "seriesAwaitingArchiveAudit": 0,
-  "iranianSeriesProcessed": 1,
-  "episodesProcessed": 1,
-  "iranianSeriesPagesProcessed": 5,
+  "iranianSeriesProcessed": 0,
+  "episodesProcessed": 10,
+  "iranianSeriesPagesProcessed": 0,
   "iranianSeriesCandidates": 0,
   "iranianSeriesAddedOrUpdated": 0,
   "iranianSeriesRejectedNotIranian": 0,
@@ -80,101 +85,17 @@
   "operatorLinksFound": 0,
   "operatorClassificationsRemoved": 0,
   "duplicateCatalogItemsMerged": 0,
-  "iranianSeriesDiagnostics": [
-    {
-      "id": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
-      "title": "كله گنده ها",
-      "result": "no-progress-existing",
-      "reason": "added-or-updated",
-      "addedEpisodes": 0,
-      "remainingEpisodeCount": 4,
-      "retryLater": false,
-      "newlyPublished": false,
-      "discovery": "existing-incomplete-first"
-    }
-  ],
-  "iranianLinkProbeDiagnostics": [
-    {
-      "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
-      "seriesTitle": "كله گنده ها",
-      "episodeId": "b49ef880-74a5-11e9-822d-97cb65c65181",
-      "seasonNumber": 1,
-      "episodeNumber": 2,
-      "recordCount": 8,
-      "directCount": 5,
-      "portalCount": 0,
-      "hosts": [
-        "upera.shop",
-        "aparatchi.upera.tv",
-        "plus.upera.tv"
-      ],
-      "tiers": {
-        "paid": 1,
-        "free": 7
-      },
-      "typeCounts": {
-        "link": 1,
-        "traffic": 5,
-        "player": 1,
-        "vod": 1
-      },
-      "amounts": [
-        "2,000",
-        "0"
-      ],
-      "titleSamples": [
-        "همه کیفیت‌ها",
-        "کیفیت 480",
-        "کیفیت 720",
-        "کیفیت 1080",
-        "کیفیت HQ_1080",
-        "HLS",
-        "لینک پلیر (لینک پخش آنلاین و یا جهت IFRAME)",
-        "لینک آپرا پلاس (فروش اشتراکی)"
-      ],
-      "ussdKinds": [],
-      "recordKeys": [
-        "type",
-        "link",
-        "size",
-        "ussd_link",
-        "title",
-        "amount",
-        "_group_hint",
-        "_panel_verified",
-        "_traffic_oo"
-      ],
-      "mediaGroupCount": 1,
-      "mediaFileCount": 5,
-      "hasStreamUrl": true
-    }
-  ],
+  "iranianSeriesDiagnostics": [],
+  "iranianLinkProbeDiagnostics": [],
   "operatorDiagnostics": [],
   "seriesEpisodeDiagnostics": [
     {
-      "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
-      "title": "كله گنده ها",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 5,
-      "catalogEpisodeCount": 1,
-      "missing": [
-        {
-          "seasonNumber": 1,
-          "episodeNumber": 1
-        },
-        {
-          "seasonNumber": 1,
-          "episodeNumber": 3
-        },
-        {
-          "seasonNumber": 1,
-          "episodeNumber": 4
-        },
-        {
-          "seasonNumber": 1,
-          "episodeNumber": 5
-        }
-      ],
+      "seriesId": "0449b6c0-ad0f-11ef-9aac-c5e79a75a52b",
+      "title": "مرد یک مشتی",
+      "source": "backfill",
+      "discoveredEpisodeCount": 37,
+      "catalogEpisodeCount": 37,
+      "missing": [],
       "rejectedEpisodes": []
     }
   ],
@@ -1158,16 +1079,16 @@
       "isAiring": false
     }
   ],
-  "episodesDiscovered": 5,
+  "episodesDiscovered": 37,
   "episodeGroupsAdded": 0,
   "episodeArtworkCandidates": 0,
   "episodeArtworkSeriesChecked": 0,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
   "episodesRejectedNoLinks": 0,
-  "moviesAddedOrUpdated": 0,
+  "moviesAddedOrUpdated": 70,
   "seriesAddedOrUpdated": 1,
-  "affiliateRequests": 1,
+  "affiliateRequests": 80,
   "affiliateCacheHits": 0,
   "affiliateNotFound": 0,
   "rateLimitHits": 0,
@@ -1202,17 +1123,65 @@
   "mediaHealthUnknown": 0,
   "mediaHealthRecovered": 0,
   "removedWithoutFreeLinks": 0,
-  "errors": [
+  "errors": [],
+  "errorsTruncated": 0,
+  "apiRequests": 165,
+  "archiveDiscovered": [
     {
-      "scope": "iranian-panel-series-003d0bb0-2edb-11ee-96d0-7ffb24edcb32",
-      "message": "HTTP 404 برای https://panel-api.upera.tv/api/v1/owner/get/series/season/003d0bb0-2edb-11ee-96d0-7ffb24edcb32?page=1"
+      "id": "92bb2c70-9f66-11ee-85ba-2ddd13e72e5e",
+      "type": "movie",
+      "name": "Killers of the Flower Moon"
     },
     {
-      "scope": "iranian-incomplete-003d0bb0-2edb-11ee-96d0-7ffb24edcb32",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/003d0bb0-2edb-11ee-96d0-7ffb24edcb32?affiliate=1"
+      "id": "8befc880-3b9d-11eb-9597-2b78a8cf394d",
+      "type": "movie",
+      "name": "Ferdinand"
+    },
+    {
+      "id": "8c895f90-b215-11ee-ad11-87fe53f70b66",
+      "type": "movie",
+      "name": "Lift"
+    },
+    {
+      "id": "8ca9bd80-1fe3-11ef-9ae4-7b5e2299e2ab",
+      "type": "movie",
+      "name": "Hanu-Man"
+    },
+    {
+      "id": "8e063b20-75e2-11eb-94d9-63fa3de018e8",
+      "type": "movie",
+      "name": "The Rescue"
+    },
+    {
+      "id": "8e71f730-34cf-11ef-abf3-f9c9ba997a98",
+      "type": "movie",
+      "name": "New Life"
+    },
+    {
+      "id": "8eaf2b50-725c-11ed-86ff-2f3c707c2d09",
+      "type": "movie",
+      "name": "Troll"
+    },
+    {
+      "id": "8fac66d0-a7fe-11ed-b6c1-d9583ea44d15",
+      "type": "movie",
+      "name": "Blood"
+    },
+    {
+      "id": "8b98aae0-51e6-11ed-8fb7-0ba129052210",
+      "type": "movie",
+      "name": "Raymond & Ray"
+    },
+    {
+      "id": "88dbdc60-9f0b-11ed-a87c-dd2c3783f053",
+      "type": "movie",
+      "name": "The Amazing Maurice"
+    },
+    {
+      "id": "89789cf0-7ae4-11ee-ae1f-cb85b405aea4",
+      "type": "movie",
+      "name": "PAW Patrol: The Mighty Movie"
     }
   ],
-  "errorsTruncated": 0,
-  "apiRequests": 14,
-  "finishedAt": "2026-12-02T22:13:37.068Z"
+  "finishedAt": "2026-12-03T05:35:37.079Z"
 }
