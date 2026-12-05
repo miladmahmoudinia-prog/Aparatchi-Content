@@ -1,15 +1,15 @@
 {
-  "startedAt": "2026-12-05T20:59:06.924Z",
-  "runTimeLimitMinutes": 30,
-  "runDeadlineAt": "2026-12-05T21:29:05.301Z",
+  "startedAt": "2026-12-05T22:18:14.970Z",
+  "runTimeLimitMinutes": 10,
+  "runDeadlineAt": "2026-12-05T22:28:12.801Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 1742056,
+  "remainingRunMsAtFinish": 581606,
   "imageMirroringSkipped": true,
   "originalCount": 8603,
   "finalCount": 8603,
-  "requestedSyncMode": "ARTWORK",
-  "effectiveSyncMode": "ARTWORK",
+  "requestedSyncMode": "IRANIAN",
+  "effectiveSyncMode": "IRANIAN",
   "backfillQueueTotal": 251,
   "backfillBacklogRemaining": 251,
   "backfillBlockedTotal": 11,
@@ -40,7 +40,13 @@
   "recentSeriesNewCandidates": 0,
   "recentSeriesProcessed": 0,
   "recentSeriesDeferredByArchiveQueue": 0,
-  "affiliateRequestScopes": {},
+  "affiliateRequestScopes": {
+    "iranian-series": {
+      "limit": 240,
+      "used": 1,
+      "exhausted": false
+    }
+  },
   "skippedByScopedBudget": 0,
   "moviePagesProcessed": 0,
   "movieTitlesProcessed": 0,
@@ -52,13 +58,13 @@
   "incompleteSeriesCandidates": 0,
   "incompleteSeriesRepaired": 0,
   "incompleteSeriesStillMissing": 0,
-  "seriesHiddenUntilComplete": 0,
+  "seriesHiddenUntilComplete": 1,
   "seriesPublishedAfterCompletion": 0,
   "airingSeriesKeptPublished": 0,
   "seriesAwaitingArchiveAudit": 0,
-  "iranianSeriesProcessed": 0,
-  "episodesProcessed": 0,
-  "iranianSeriesPagesProcessed": 0,
+  "iranianSeriesProcessed": 1,
+  "episodesProcessed": 1,
+  "iranianSeriesPagesProcessed": 5,
   "iranianSeriesCandidates": 0,
   "iranianSeriesAddedOrUpdated": 0,
   "iranianSeriesRejectedNotIranian": 0,
@@ -73,11 +79,105 @@
   "operatorMoviesRejectedNoOperatorLink": 0,
   "operatorLinksFound": 0,
   "operatorClassificationsRemoved": 0,
-  "duplicateCatalogItemsMerged": 10,
-  "iranianSeriesDiagnostics": [],
-  "iranianLinkProbeDiagnostics": [],
+  "duplicateCatalogItemsMerged": 0,
+  "iranianSeriesDiagnostics": [
+    {
+      "id": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
+      "title": "كله گنده ها",
+      "result": "no-progress-existing",
+      "reason": "added-or-updated",
+      "addedEpisodes": 0,
+      "remainingEpisodeCount": 4,
+      "retryLater": false,
+      "newlyPublished": false,
+      "discovery": "existing-incomplete-first"
+    }
+  ],
+  "iranianLinkProbeDiagnostics": [
+    {
+      "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
+      "seriesTitle": "كله گنده ها",
+      "episodeId": "b49ef880-74a5-11e9-822d-97cb65c65181",
+      "seasonNumber": 1,
+      "episodeNumber": 2,
+      "recordCount": 8,
+      "directCount": 5,
+      "portalCount": 0,
+      "hosts": [
+        "upera.shop",
+        "aparatchi.upera.tv",
+        "plus.upera.tv"
+      ],
+      "tiers": {
+        "paid": 1,
+        "free": 7
+      },
+      "typeCounts": {
+        "link": 1,
+        "traffic": 5,
+        "player": 1,
+        "vod": 1
+      },
+      "amounts": [
+        "2,000",
+        "0"
+      ],
+      "titleSamples": [
+        "همه کیفیت‌ها",
+        "کیفیت 480",
+        "کیفیت 720",
+        "کیفیت 1080",
+        "کیفیت HQ_1080",
+        "HLS",
+        "لینک پلیر (لینک پخش آنلاین و یا جهت IFRAME)",
+        "لینک آپرا پلاس (فروش اشتراکی)"
+      ],
+      "ussdKinds": [],
+      "recordKeys": [
+        "type",
+        "link",
+        "size",
+        "ussd_link",
+        "title",
+        "amount",
+        "_group_hint",
+        "_panel_verified",
+        "_traffic_oo"
+      ],
+      "mediaGroupCount": 1,
+      "mediaFileCount": 5,
+      "hasStreamUrl": true
+    }
+  ],
   "operatorDiagnostics": [],
-  "seriesEpisodeDiagnostics": [],
+  "seriesEpisodeDiagnostics": [
+    {
+      "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
+      "title": "كله گنده ها",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 5,
+      "catalogEpisodeCount": 1,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 1
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 5
+        }
+      ],
+      "rejectedEpisodes": []
+    }
+  ],
   "catalogEpisodeGapDiagnostics": [
     {
       "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
@@ -1058,16 +1158,16 @@
       "isAiring": false
     }
   ],
-  "episodesDiscovered": 0,
+  "episodesDiscovered": 5,
   "episodeGroupsAdded": 0,
-  "episodeArtworkCandidates": 452,
-  "episodeArtworkSeriesChecked": 40,
+  "episodeArtworkCandidates": 0,
+  "episodeArtworkSeriesChecked": 0,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
   "episodesRejectedNoLinks": 0,
   "moviesAddedOrUpdated": 0,
-  "seriesAddedOrUpdated": 0,
-  "affiliateRequests": 0,
+  "seriesAddedOrUpdated": 1,
+  "affiliateRequests": 1,
   "affiliateCacheHits": 0,
   "affiliateNotFound": 0,
   "rateLimitHits": 0,
@@ -1088,7 +1188,7 @@
   "peopleEnrichmentFromTmdb": 0,
   "peopleEnrichmentFromImdb": 0,
   "peopleAdded": 0,
-  "tmdbRequests": 212,
+  "tmdbRequests": 0,
   "imdbRequests": 0,
   "mediaRepairCandidates": 0,
   "mediaRepairChecked": 0,
@@ -1104,55 +1204,15 @@
   "removedWithoutFreeLinks": 0,
   "errors": [
     {
-      "scope": "episode-artwork-6b1804a0-0103-11f1-b4a6-87870a86a892",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/6b1804a0-0103-11f1-b4a6-87870a86a892?affiliate=1"
+      "scope": "iranian-panel-series-003d0bb0-2edb-11ee-96d0-7ffb24edcb32",
+      "message": "HTTP 404 برای https://panel-api.upera.tv/api/v1/owner/get/series/season/003d0bb0-2edb-11ee-96d0-7ffb24edcb32?page=1"
     },
     {
-      "scope": "episode-artwork-fc3a82b0-7b0a-11ef-814e-1f96dd026af7",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/fc3a82b0-7b0a-11ef-814e-1f96dd026af7?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-fc3c6f00-433d-11ee-ac30-75b71267cdbd",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/fc3c6f00-433d-11ee-ac30-75b71267cdbd?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-fccbcef0-7ec4-11ed-8ef1-89fa135aca3e",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/fccbcef0-7ec4-11ed-8ef1-89fa135aca3e?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-fda80650-5f9a-11ef-bb25-dd29b6de85cd",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/fda80650-5f9a-11ef-bb25-dd29b6de85cd?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-fe52ded0-f2f2-11ed-8c31-695182e03985",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/fe52ded0-f2f2-11ed-8c31-695182e03985?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-1cb2a690-d57f-11ef-a1f9-91af443a73a4",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/1cb2a690-d57f-11ef-a1f9-91af443a73a4?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-3ed00c40-00ff-11f1-928e-19b69b77f242",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/3ed00c40-00ff-11f1-928e-19b69b77f242?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-bb3ea580-0102-11f1-afce-0767768a0f4a",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/bb3ea580-0102-11f1-afce-0767768a0f4a?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-bc1c20c0-0102-11f1-8238-11a6ffb1b0bd",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/bc1c20c0-0102-11f1-8238-11a6ffb1b0bd?affiliate=1"
-    },
-    {
-      "scope": "tmdb-episode-still-41f10cf0-c0ac-11ed-89f6-67eb03123d9b-3-24",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/2660/season/3/episode/24?language=en-US"
-    },
-    {
-      "scope": "operator-classification-ccf41cc0-57dd-11ea-9664-5df180075e7f--operator",
-      "message": "پاسخ ناموفق API برای https://api.themoviedb.org/3/movie/266236?language=en-US"
+      "scope": "iranian-incomplete-003d0bb0-2edb-11ee-96d0-7ffb24edcb32",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/003d0bb0-2edb-11ee-96d0-7ffb24edcb32?affiliate=1"
     }
   ],
   "errorsTruncated": 0,
-  "apiRequests": 252,
-  "finishedAt": "2026-12-05T21:00:03.245Z"
+  "apiRequests": 14,
+  "finishedAt": "2026-12-05T22:18:31.195Z"
 }
