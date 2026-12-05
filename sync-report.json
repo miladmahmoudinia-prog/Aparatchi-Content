@@ -1,16 +1,16 @@
 {
-  "startedAt": "2026-12-05T09:43:36.340Z",
-  "runTimeLimitMinutes": 12,
-  "runDeadlineAt": "2026-12-05T09:55:34.180Z",
+  "startedAt": "2026-12-05T13:56:16.919Z",
+  "runTimeLimitMinutes": 10,
+  "runDeadlineAt": "2026-12-05T14:06:15.263Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 366727,
+  "remainingRunMsAtFinish": 584637,
   "imageMirroringSkipped": true,
   "originalCount": 8603,
-  "finalCount": 8612,
-  "requestedSyncMode": "ARCHIVE",
-  "effectiveSyncMode": "ARCHIVE",
-  "backfillQueueTotal": 253,
+  "finalCount": 8603,
+  "requestedSyncMode": "IRANIAN",
+  "effectiveSyncMode": "IRANIAN",
+  "backfillQueueTotal": 251,
   "backfillBacklogRemaining": 251,
   "backfillBlockedTotal": 11,
   "backfillActiveSeries": null,
@@ -41,22 +41,17 @@
   "recentSeriesProcessed": 0,
   "recentSeriesDeferredByArchiveQueue": 0,
   "affiliateRequestScopes": {
-    "archive-movies": {
-      "limit": 70,
-      "used": 70,
-      "exhausted": true
-    },
-    "archive-series": {
-      "limit": 90,
-      "used": 29,
+    "iranian-series": {
+      "limit": 240,
+      "used": 1,
       "exhausted": false
     }
   },
-  "skippedByScopedBudget": 1,
-  "moviePagesProcessed": 2,
-  "movieTitlesProcessed": 70,
-  "seriesPagesProcessed": 1,
-  "seriesTitlesProcessed": 4,
+  "skippedByScopedBudget": 0,
+  "moviePagesProcessed": 0,
+  "movieTitlesProcessed": 0,
+  "seriesPagesProcessed": 0,
+  "seriesTitlesProcessed": 0,
   "airingSeriesCandidates": 0,
   "airingSeriesChecked": 0,
   "airingSeriesUpdated": 0,
@@ -68,8 +63,8 @@
   "airingSeriesKeptPublished": 0,
   "seriesAwaitingArchiveAudit": 0,
   "iranianSeriesProcessed": 1,
-  "episodesProcessed": 29,
-  "iranianSeriesPagesProcessed": 0,
+  "episodesProcessed": 1,
+  "iranianSeriesPagesProcessed": 5,
   "iranianSeriesCandidates": 0,
   "iranianSeriesAddedOrUpdated": 0,
   "iranianSeriesRejectedNotIranian": 0,
@@ -85,23 +80,81 @@
   "operatorLinksFound": 0,
   "operatorClassificationsRemoved": 0,
   "duplicateCatalogItemsMerged": 0,
-  "iranianSeriesDiagnostics": [],
-  "iranianLinkProbeDiagnostics": [],
+  "iranianSeriesDiagnostics": [
+    {
+      "id": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
+      "title": "كله گنده ها",
+      "result": "no-progress-existing",
+      "reason": "added-or-updated",
+      "addedEpisodes": 0,
+      "remainingEpisodeCount": 4,
+      "retryLater": false,
+      "newlyPublished": false,
+      "discovery": "existing-incomplete-first"
+    }
+  ],
+  "iranianLinkProbeDiagnostics": [
+    {
+      "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
+      "seriesTitle": "كله گنده ها",
+      "episodeId": "b49ef880-74a5-11e9-822d-97cb65c65181",
+      "seasonNumber": 1,
+      "episodeNumber": 2,
+      "recordCount": 8,
+      "directCount": 5,
+      "portalCount": 0,
+      "hosts": [
+        "upera.shop",
+        "aparatchi.upera.tv",
+        "plus.upera.tv"
+      ],
+      "tiers": {
+        "paid": 1,
+        "free": 7
+      },
+      "typeCounts": {
+        "link": 1,
+        "traffic": 5,
+        "player": 1,
+        "vod": 1
+      },
+      "amounts": [
+        "2,000",
+        "0"
+      ],
+      "titleSamples": [
+        "همه کیفیت‌ها",
+        "کیفیت 480",
+        "کیفیت 720",
+        "کیفیت 1080",
+        "کیفیت HQ_1080",
+        "HLS",
+        "لینک پلیر (لینک پخش آنلاین و یا جهت IFRAME)",
+        "لینک آپرا پلاس (فروش اشتراکی)"
+      ],
+      "ussdKinds": [],
+      "recordKeys": [
+        "type",
+        "link",
+        "size",
+        "ussd_link",
+        "title",
+        "amount",
+        "_group_hint",
+        "_panel_verified",
+        "_traffic_oo"
+      ],
+      "mediaGroupCount": 1,
+      "mediaFileCount": 5,
+      "hasStreamUrl": true
+    }
+  ],
   "operatorDiagnostics": [],
   "seriesEpisodeDiagnostics": [
     {
-      "seriesId": "1b73a000-5c8b-11f0-82a6-85eaf7cba403",
-      "title": "گاچیاکوتا",
-      "source": "backfill",
-      "discoveredEpisodeCount": 24,
-      "catalogEpisodeCount": 24,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
       "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
       "title": "كله گنده ها",
-      "source": "backfill",
+      "source": "fast-backfill",
       "discoveredEpisodeCount": 5,
       "catalogEpisodeCount": 1,
       "missing": [
@@ -122,49 +175,6 @@
           "episodeNumber": 5
         }
       ],
-      "rejectedEpisodes": [
-        {
-          "id": "0423c5b0-749b-11e9-8405-0f00a66a074c",
-          "seasonNumber": 1,
-          "episodeNumber": 1,
-          "reason": "no-usable-links"
-        },
-        {
-          "id": "10d63b40-74a6-11e9-b285-2b08e2602a56",
-          "seasonNumber": 1,
-          "episodeNumber": 3,
-          "reason": "no-usable-links"
-        },
-        {
-          "id": "36339810-74a6-11e9-9806-b7dc3aac06f3",
-          "seasonNumber": 1,
-          "episodeNumber": 4,
-          "reason": "no-usable-links"
-        },
-        {
-          "id": "63aac1b0-74a6-11e9-b0d7-e7d9bc058481",
-          "seasonNumber": 1,
-          "episodeNumber": 5,
-          "reason": "no-usable-links"
-        }
-      ]
-    },
-    {
-      "seriesId": "4fea0f40-a6e6-11f0-8afc-df3a2ea8758f",
-      "title": "آخرین سنگر",
-      "source": "backfill",
-      "discoveredEpisodeCount": 10,
-      "catalogEpisodeCount": 10,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "4683a570-5762-11ef-90bc-033b99023c8f",
-      "title": "داستان های لاک پشت های نینجا جهش یافته نوجوان",
-      "source": "backfill",
-      "discoveredEpisodeCount": 23,
-      "catalogEpisodeCount": 23,
-      "missing": [],
       "rejectedEpisodes": []
     }
   ],
@@ -1148,18 +1158,18 @@
       "isAiring": false
     }
   ],
-  "episodesDiscovered": 62,
+  "episodesDiscovered": 5,
   "episodeGroupsAdded": 0,
   "episodeArtworkCandidates": 0,
   "episodeArtworkSeriesChecked": 0,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
-  "episodesRejectedNoLinks": 4,
-  "moviesAddedOrUpdated": 70,
-  "seriesAddedOrUpdated": 4,
-  "affiliateRequests": 99,
+  "episodesRejectedNoLinks": 0,
+  "moviesAddedOrUpdated": 0,
+  "seriesAddedOrUpdated": 1,
+  "affiliateRequests": 1,
   "affiliateCacheHits": 0,
-  "affiliateNotFound": 4,
+  "affiliateNotFound": 0,
   "rateLimitHits": 0,
   "rateLimitWaitMs": 0,
   "skippedByBudget": 0,
@@ -1194,70 +1204,15 @@
   "removedWithoutFreeLinks": 0,
   "errors": [
     {
-      "scope": "panel-show-links-episode-0423c5b0-749b-11e9-8405-0f00a66a074c",
-      "message": "HTTP 404 برای https://panel-api.upera.tv/api/v1/owner/show_links/episode/0423c5b0-749b-11e9-8405-0f00a66a074c"
+      "scope": "iranian-panel-series-003d0bb0-2edb-11ee-96d0-7ffb24edcb32",
+      "message": "HTTP 404 برای https://panel-api.upera.tv/api/v1/owner/get/series/season/003d0bb0-2edb-11ee-96d0-7ffb24edcb32?page=1"
     },
     {
-      "scope": "panel-show-links-episode-10d63b40-74a6-11e9-b285-2b08e2602a56",
-      "message": "HTTP 404 برای https://panel-api.upera.tv/api/v1/owner/show_links/episode/10d63b40-74a6-11e9-b285-2b08e2602a56"
-    },
-    {
-      "scope": "panel-show-links-episode-36339810-74a6-11e9-9806-b7dc3aac06f3",
-      "message": "HTTP 404 برای https://panel-api.upera.tv/api/v1/owner/show_links/episode/36339810-74a6-11e9-9806-b7dc3aac06f3"
-    },
-    {
-      "scope": "panel-show-links-episode-63aac1b0-74a6-11e9-b0d7-e7d9bc058481",
-      "message": "HTTP 404 برای https://panel-api.upera.tv/api/v1/owner/show_links/episode/63aac1b0-74a6-11e9-b0d7-e7d9bc058481"
+      "scope": "iranian-incomplete-003d0bb0-2edb-11ee-96d0-7ffb24edcb32",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/003d0bb0-2edb-11ee-96d0-7ffb24edcb32?affiliate=1"
     }
   ],
   "errorsTruncated": 0,
-  "apiRequests": 209,
-  "archiveDiscovered": [
-    {
-      "id": "78efb240-c50c-11ed-8c8e-4f9c50a46947",
-      "type": "movie",
-      "name": "Creed III"
-    },
-    {
-      "id": "734d43f0-5a00-11ef-9d02-8daf9194e88c",
-      "type": "movie",
-      "name": "Monolith"
-    },
-    {
-      "id": "75358470-a428-11ee-ba4f-c9e755975e3a",
-      "type": "movie",
-      "name": "The Vigilante"
-    },
-    {
-      "id": "753a9f10-b373-11ec-8694-fd638f6546f6",
-      "type": "movie",
-      "name": "The Bubble"
-    },
-    {
-      "id": "75b537a0-1fe3-11ef-b0bf-87cb50b27187",
-      "type": "movie",
-      "name": "Anweshippin Kandethum"
-    },
-    {
-      "id": "75bc1570-4bea-11ee-a87e-77b86b25ef7d",
-      "type": "movie",
-      "name": "The Equalizer 3"
-    },
-    {
-      "id": "75c7c6a0-2549-11ed-9478-4b8c35e23b5a",
-      "type": "movie",
-      "name": "Samaritan"
-    },
-    {
-      "id": "6f5a2f80-73ad-11ec-9ec7-b3446a8e9fb6",
-      "type": "movie",
-      "name": "The Ravine"
-    },
-    {
-      "id": "70dfabd0-55b6-11ec-9d06-753d2d9f7e3c",
-      "type": "movie",
-      "name": "A Loud House Christmas"
-    }
-  ],
-  "finishedAt": "2026-12-05T09:49:27.453Z"
+  "apiRequests": 14,
+  "finishedAt": "2026-12-05T13:56:30.626Z"
 }
