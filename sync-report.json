@@ -1,15 +1,15 @@
 {
-  "startedAt": "2026-12-05T22:47:41.157Z",
-  "runTimeLimitMinutes": 30,
-  "runDeadlineAt": "2026-12-05T23:17:39.403Z",
+  "startedAt": "2026-12-05T22:51:40.151Z",
+  "runTimeLimitMinutes": 12,
+  "runDeadlineAt": "2026-12-05T23:03:37.968Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 1748863,
+  "remainingRunMsAtFinish": 395506,
   "imageMirroringSkipped": true,
   "originalCount": 8603,
-  "finalCount": 8603,
-  "requestedSyncMode": "ARTWORK",
-  "effectiveSyncMode": "ARTWORK",
+  "finalCount": 8642,
+  "requestedSyncMode": "NORMAL",
+  "effectiveSyncMode": "NORMAL",
   "backfillQueueTotal": 251,
   "backfillBacklogRemaining": 251,
   "backfillBlockedTotal": 11,
@@ -31,43 +31,84 @@
   "incrementalCandidates": 0,
   "incrementalSeriesDeferred": 0,
   "incrementalProcessed": 0,
-  "recentMoviePagesScanned": 0,
-  "recentMovieCandidates": 0,
-  "recentMovieNewCandidates": 0,
-  "recentMoviesProcessed": 0,
-  "recentSeriesPagesScanned": 0,
-  "recentSeriesCandidates": 0,
-  "recentSeriesNewCandidates": 0,
-  "recentSeriesProcessed": 0,
+  "recentMoviePagesScanned": 12,
+  "recentMovieCandidates": 432,
+  "recentMovieNewCandidates": 33,
+  "recentMoviesProcessed": 33,
+  "recentSeriesPagesScanned": 12,
+  "recentSeriesCandidates": 432,
+  "recentSeriesNewCandidates": 6,
+  "recentSeriesProcessed": 6,
   "recentSeriesDeferredByArchiveQueue": 0,
-  "affiliateRequestScopes": {},
-  "skippedByScopedBudget": 0,
+  "affiliateRequestScopes": {
+    "operator-movies": {
+      "limit": 24,
+      "used": 0,
+      "exhausted": false
+    },
+    "operator-series": {
+      "limit": 12,
+      "used": 0,
+      "exhausted": false
+    },
+    "airing-series": {
+      "limit": 48,
+      "used": 48,
+      "exhausted": true
+    },
+    "recent-movies": {
+      "limit": 110,
+      "used": 33,
+      "exhausted": false
+    },
+    "recent-series": {
+      "limit": 96,
+      "used": 79,
+      "exhausted": false
+    },
+    "media-repair": {
+      "limit": 100,
+      "used": 0,
+      "exhausted": false
+    },
+    "media-health-audit": {
+      "limit": 12,
+      "used": 0,
+      "exhausted": false
+    },
+    "incremental": {
+      "limit": 40,
+      "used": 0,
+      "exhausted": false
+    }
+  },
+  "skippedByScopedBudget": 1,
   "moviePagesProcessed": 0,
   "movieTitlesProcessed": 0,
   "seriesPagesProcessed": 0,
   "seriesTitlesProcessed": 0,
-  "airingSeriesCandidates": 0,
-  "airingSeriesChecked": 0,
+  "airingSeriesCandidates": 140,
+  "airingSeriesChecked": 6,
   "airingSeriesUpdated": 0,
   "incompleteSeriesCandidates": 0,
   "incompleteSeriesRepaired": 0,
   "incompleteSeriesStillMissing": 0,
   "seriesHiddenUntilComplete": 0,
-  "seriesPublishedAfterCompletion": 0,
-  "airingSeriesKeptPublished": 0,
+  "seriesPublishedAfterCompletion": 6,
+  "airingSeriesKeptPublished": 1,
   "seriesAwaitingArchiveAudit": 0,
   "iranianSeriesProcessed": 0,
-  "episodesProcessed": 0,
+  "episodesProcessed": 128,
   "iranianSeriesPagesProcessed": 0,
   "iranianSeriesCandidates": 0,
   "iranianSeriesAddedOrUpdated": 0,
   "iranianSeriesRejectedNotIranian": 0,
   "iranianSeriesRejectedNoLinks": 0,
-  "operatorSeriesPagesProcessed": 0,
+  "operatorSeriesPagesProcessed": 1,
   "operatorSeriesCandidates": 0,
   "operatorSeriesAddedOrUpdated": 0,
   "operatorSeriesRejectedNoOperatorLink": 0,
-  "operatorMoviePagesProcessed": 0,
+  "operatorMoviePagesProcessed": 1,
   "operatorMovieCandidates": 0,
   "operatorMoviesAddedOrUpdated": 0,
   "operatorMoviesRejectedNoOperatorLink": 0,
@@ -77,7 +118,116 @@
   "iranianSeriesDiagnostics": [],
   "iranianLinkProbeDiagnostics": [],
   "operatorDiagnostics": [],
-  "seriesEpisodeDiagnostics": [],
+  "seriesEpisodeDiagnostics": [
+    {
+      "seriesId": "0ff87de0-0722-11f1-a7ec-61f69bc97728",
+      "title": "خاطرات یک آدمکش",
+      "source": "airing-refresh",
+      "discoveredEpisodeCount": 10,
+      "catalogEpisodeCount": 10,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "ec4f5e50-9b79-11f0-acd8-a37fc0f12ace",
+      "title": "خاندان گینس",
+      "source": "airing-refresh",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "1b680b40-ec55-11ef-bdcd-13987887e7f8",
+      "title": "انیمیشن مکس و شوالیه ها",
+      "source": "airing-refresh",
+      "discoveredEpisodeCount": 10,
+      "catalogEpisodeCount": 10,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "b3ece820-10b4-11f1-9ef7-7979d07c314d",
+      "title": "شرلوک نابینا",
+      "source": "airing-refresh",
+      "discoveredEpisodeCount": 6,
+      "catalogEpisodeCount": 6,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "d5938a90-db90-11ed-a49d-f554fe4a0fed",
+      "title": "آخرین چیزی که او به من گفت",
+      "source": "airing-refresh",
+      "discoveredEpisodeCount": 15,
+      "catalogEpisodeCount": 15,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "d7130c10-2f2e-11f0-b10c-fb2c8279c435",
+      "title": "برو، سگ. برو!",
+      "source": "airing-refresh",
+      "discoveredEpisodeCount": 9,
+      "catalogEpisodeCount": 9,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "0f421960-e970-11f1-92e8-c13e0b5d4f8e",
+      "title": "بلید رانر ۲۰۹۹",
+      "source": "recent-discovery",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "58b97de0-d699-11f1-9108-b7a6d46b7158",
+      "title": "بت ویلز",
+      "source": "recent-discovery",
+      "discoveredEpisodeCount": 21,
+      "catalogEpisodeCount": 21,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "96fb0f20-e333-11f1-b274-63d536a8ce5e",
+      "title": "دامپزشک ها و حیوانات خانگی جادویی",
+      "source": "recent-discovery",
+      "discoveredEpisodeCount": 5,
+      "catalogEpisodeCount": 5,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "0854b230-e331-11f1-9bf4-37cf8aeba8c7",
+      "title": "ابی هچر",
+      "source": "recent-discovery",
+      "discoveredEpisodeCount": 11,
+      "catalogEpisodeCount": 11,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "8ada4a80-b53b-11ef-9922-2341601c5a89",
+      "title": "سگ‌های نگهبان",
+      "source": "recent-discovery",
+      "discoveredEpisodeCount": 26,
+      "catalogEpisodeCount": 26,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "156f81c0-5f9b-11f1-94bc-81c6b8fb4b53",
+      "title": "عنکبوت نوآر",
+      "source": "recent-discovery",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    }
+  ],
   "catalogEpisodeGapDiagnostics": [
     {
       "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
@@ -1058,16 +1208,16 @@
       "isAiring": false
     }
   ],
-  "episodesDiscovered": 0,
-  "episodeGroupsAdded": 0,
-  "episodeArtworkCandidates": 452,
-  "episodeArtworkSeriesChecked": 40,
+  "episodesDiscovered": 137,
+  "episodeGroupsAdded": 79,
+  "episodeArtworkCandidates": 0,
+  "episodeArtworkSeriesChecked": 0,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
   "episodesRejectedNoLinks": 0,
-  "moviesAddedOrUpdated": 0,
-  "seriesAddedOrUpdated": 0,
-  "affiliateRequests": 0,
+  "moviesAddedOrUpdated": 33,
+  "seriesAddedOrUpdated": 12,
+  "affiliateRequests": 160,
   "affiliateCacheHits": 0,
   "affiliateNotFound": 0,
   "rateLimitHits": 0,
@@ -1076,8 +1226,8 @@
   "imagesMirrored": 0,
   "imageMirrorErrors": 0,
   "episodeFramesGenerated": 0,
-  "episodeFrameErrors": 0,
-  "seriesKeptVisibleDuringBackfill": 0,
+  "episodeFrameErrors": 6,
+  "seriesKeptVisibleDuringBackfill": 1,
   "seriesRestoredByMonotonicGuard": 3,
   "peopleEnrichmentCandidates": 0,
   "peopleEnrichmentProcessed": 0,
@@ -1088,231 +1238,167 @@
   "peopleEnrichmentFromTmdb": 0,
   "peopleEnrichmentFromImdb": 0,
   "peopleAdded": 0,
-  "tmdbRequests": 148,
+  "tmdbRequests": 0,
   "imdbRequests": 0,
-  "mediaRepairCandidates": 0,
-  "mediaRepairChecked": 0,
+  "mediaRepairCandidates": 24,
+  "mediaRepairChecked": 24,
   "mediaRepairRecovered": 0,
-  "mediaRepairStillMissing": 0,
+  "mediaRepairStillMissing": 24,
   "mediaRepairHiddenConfirmed": 0,
-  "mediaHealthCandidates": 0,
-  "mediaHealthChecked": 0,
+  "mediaHealthCandidates": 5044,
+  "mediaHealthChecked": 24,
   "mediaHealthHealthy": 0,
-  "mediaHealthDead": 0,
+  "mediaHealthDead": 24,
   "mediaHealthUnknown": 0,
   "mediaHealthRecovered": 0,
   "removedWithoutFreeLinks": 0,
   "errors": [
     {
-      "scope": "episode-artwork-6f28f780-b38b-11ee-8cb8-517c74665991",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/6f28f780-b38b-11ee-8cb8-517c74665991?affiliate=1"
+      "scope": "episode-frame-0f421960-e970-11f1-92e8-c13e0b5d4f8e-1",
+      "message": "Command failed: ffmpeg -hide_banner -loglevel error -ss 107 -i https://aparatchi.upera.tv/3087764-11-1080.mp4?ref=3580590 -frames:v 1 -vf thumbnail=90,scale=640:-2 -q:v 5 -y /home/runner/work/Aparatchi-Content/Aparatchi-Content/assets/media/episodes/2317bbb52390cd89067547b0.jpg\n[in#0 @ 0x6213c07e6c40] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://aparatchi.upera.tv/3087764-11-1080.mp4?ref=3580590.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
     },
     {
-      "scope": "episode-artwork-f9274ea0-632b-11e9-9c3c-070e21c5b5be",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/f9274ea0-632b-11e9-9c3c-070e21c5b5be?affiliate=1"
+      "scope": "episode-frame-58b97de0-d699-11f1-9108-b7a6d46b7158-1",
+      "message": "Command failed: ffmpeg -hide_banner -loglevel error -ss 107 -i https://aparatchi.upera.tv/3086374-0-480.mp4?ref=3580590 -frames:v 1 -vf thumbnail=90,scale=640:-2 -q:v 5 -y /home/runner/work/Aparatchi-Content/Aparatchi-Content/assets/media/episodes/d32096732cfdada76d316346.jpg\n[in#0 @ 0x5a1f2f79ec40] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://aparatchi.upera.tv/3086374-0-480.mp4?ref=3580590.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-4-4",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/4/episode/4?language=en-US"
+      "scope": "episode-frame-96fb0f20-e333-11f1-b274-63d536a8ce5e-1",
+      "message": "Command failed: ffmpeg -hide_banner -loglevel error -ss 107 -i https://aparatchi.upera.tv/3087349-0-480.mp4?ref=3580590 -frames:v 1 -vf thumbnail=90,scale=640:-2 -q:v 5 -y /home/runner/work/Aparatchi-Content/Aparatchi-Content/assets/media/episodes/fdb2e55c8d674cff3586b0c8.jpg\n[in#0 @ 0x6455ce394c40] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://aparatchi.upera.tv/3087349-0-480.mp4?ref=3580590.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-4-3",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/4/episode/3?language=en-US"
+      "scope": "episode-frame-0854b230-e331-11f1-9bf4-37cf8aeba8c7-1",
+      "message": "Command failed: ffmpeg -hide_banner -loglevel error -ss 107 -i https://aparatchi.upera.tv/3087324-0-480.mp4?ref=3580590 -frames:v 1 -vf thumbnail=90,scale=640:-2 -q:v 5 -y /home/runner/work/Aparatchi-Content/Aparatchi-Content/assets/media/episodes/f86696b907cd24f9b6e4e227.jpg\n[in#0 @ 0x5b577cb10c40] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://aparatchi.upera.tv/3087324-0-480.mp4?ref=3580590.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-4-2",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/4/episode/2?language=en-US"
+      "scope": "episode-frame-8ada4a80-b53b-11ef-9922-2341601c5a89-1",
+      "message": "Command failed: ffmpeg -hide_banner -loglevel error -ss 107 -i https://aparatchi.upera.tv/3010210-0-480.mp4?ref=3580590 -frames:v 1 -vf thumbnail=90,scale=640:-2 -q:v 5 -y /home/runner/work/Aparatchi-Content/Aparatchi-Content/assets/media/episodes/f662cb440888c94a7dd252aa.jpg\n[in#0 @ 0x60c43298bc40] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://aparatchi.upera.tv/3010210-0-480.mp4?ref=3580590.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-4-1",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/4/episode/1?language=en-US"
+      "scope": "episode-frame-156f81c0-5f9b-11f1-94bc-81c6b8fb4b53-1",
+      "message": "Command failed: ffmpeg -hide_banner -loglevel error -ss 107 -i https://aparatchi.upera.tv/3077782-0-480.mp4?ref=3580590 -frames:v 1 -vf thumbnail=90,scale=640:-2 -q:v 5 -y /home/runner/work/Aparatchi-Content/Aparatchi-Content/assets/media/episodes/0b7fdfa773b6a6a0b63ea971.jpg\n[in#0 @ 0x618281036c40] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://aparatchi.upera.tv/3077782-0-480.mp4?ref=3580590.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-14",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/14?language=en-US"
+      "scope": "media-repair-7599b920-0104-11f1-b76b-37287ce3e768--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/7599b920-0104-11f1-b76b-37287ce3e768"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-13",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/13?language=en-US"
+      "scope": "media-repair-6d2ca4a0-0104-11f1-8462-e9a6e095ea34--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/6d2ca4a0-0104-11f1-8462-e9a6e095ea34"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-12",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/12?language=en-US"
+      "scope": "media-repair-70521c20-0104-11f1-9547-6d4603154f64--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/70521c20-0104-11f1-9547-6d4603154f64"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-11",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/11?language=en-US"
+      "scope": "media-repair-71cf69f0-0104-11f1-92d5-db4e00ddb386--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/71cf69f0-0104-11f1-92d5-db4e00ddb386"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-10",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/10?language=en-US"
+      "scope": "media-repair-6e845480-0104-11f1-a224-2f52a8ccaacc--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/6e845480-0104-11f1-a224-2f52a8ccaacc"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-9",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/9?language=en-US"
+      "scope": "media-repair-719e90b0-0104-11f1-a048-fd39311da3ed--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/719e90b0-0104-11f1-a048-fd39311da3ed"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-8",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/8?language=en-US"
+      "scope": "media-repair-7237a810-0104-11f1-b586-e9c8eb43aed1--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/7237a810-0104-11f1-b586-e9c8eb43aed1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-7",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/7?language=en-US"
+      "scope": "media-repair-73d0c1c0-0104-11f1-beef-ebe0ba7af7be--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/73d0c1c0-0104-11f1-beef-ebe0ba7af7be"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-6",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/6?language=en-US"
+      "scope": "media-repair-1b3603d0-0104-11f1-85fa-d7cde169373f--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/1b3603d0-0104-11f1-85fa-d7cde169373f"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-5",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/5?language=en-US"
+      "scope": "media-repair-0db76ae0-0104-11f1-89d1-1762458bccb9--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/0db76ae0-0104-11f1-89d1-1762458bccb9"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-4",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/4?language=en-US"
+      "scope": "media-repair-21337e00-0104-11f1-b3e5-3baef31a9f41",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/21337e00-0104-11f1-b3e5-3baef31a9f41"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-3",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/3?language=en-US"
+      "scope": "media-repair-1d25a850-0104-11f1-9214-79df0ff35f74",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/1d25a850-0104-11f1-9214-79df0ff35f74"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-2",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/2?language=en-US"
+      "scope": "media-repair-0613dbc0-0104-11f1-88f7-7f9284b4d012",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/0613dbc0-0104-11f1-88f7-7f9284b4d012"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-1",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/1?language=en-US"
+      "scope": "media-repair-544e49b0-96f8-11ef-9f57-b543c5e11287",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/544e49b0-96f8-11ef-9f57-b543c5e11287"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-13",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/13?language=en-US"
+      "scope": "media-repair-8e86f160-f6ca-11f0-b3df-491cc5cebe6d",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/8e86f160-f6ca-11f0-b3df-491cc5cebe6d"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-12",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/12?language=en-US"
+      "scope": "media-repair-7449dde0-f6ca-11f0-9bb4-df04825c463a",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/7449dde0-f6ca-11f0-9bb4-df04825c463a"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-11",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/11?language=en-US"
+      "scope": "media-repair-c13f6400-db25-11f0-b5eb-792a7e5d5bd0",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/c13f6400-db25-11f0-b5eb-792a7e5d5bd0"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-10",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/10?language=en-US"
+      "scope": "media-repair-8f404bf0-c2b8-11f0-9a18-c5f58b3d5a20",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/8f404bf0-c2b8-11f0-9a18-c5f58b3d5a20"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-9",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/9?language=en-US"
+      "scope": "media-repair-f2bc6c70-c780-11f0-9495-0b38c1028438",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/f2bc6c70-c780-11f0-9495-0b38c1028438"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-8",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/8?language=en-US"
+      "scope": "media-repair-18011000-2ef5-11f1-aeaf-f1ffd9abf341",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/18011000-2ef5-11f1-aeaf-f1ffd9abf341"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-7",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/7?language=en-US"
+      "scope": "media-repair-c0461e30-2471-11f1-a2cd-7346d7d674ed",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/c0461e30-2471-11f1-a2cd-7346d7d674ed"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-6",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/6?language=en-US"
+      "scope": "media-repair-6e4defa0-0104-11f1-8224-0f5332f213a2--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/6e4defa0-0104-11f1-8224-0f5332f213a2"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-5",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/5?language=en-US"
+      "scope": "media-repair-6eceacd0-0104-11f1-83e8-61ddcbd8935a--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/6eceacd0-0104-11f1-83e8-61ddcbd8935a"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-4",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/4?language=en-US"
+      "scope": "media-repair-72f632c0-0104-11f1-b8f1-7d0df751c976--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/72f632c0-0104-11f1-b8f1-7d0df751c976"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-3",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/3?language=en-US"
+      "scope": "media-health-repair-972a8f30-2768-11ef-b966-af499403f394",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/972a8f30-2768-11ef-b966-af499403f394"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-2",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/2?language=en-US"
+      "scope": "media-health-repair-57676c90-276a-11ef-9c40-4b5de5604409",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/57676c90-276a-11ef-9c40-4b5de5604409"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-1",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/1?language=en-US"
+      "scope": "media-health-repair-11efdec0-7e56-11ef-8cb2-af1a9e65c65c",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/11efdec0-7e56-11ef-8cb2-af1a9e65c65c"
     },
     {
-      "scope": "episode-artwork-a22d0950-49d9-11ee-a57e-c5bf05609bec",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/a22d0950-49d9-11ee-a57e-c5bf05609bec?affiliate=1"
+      "scope": "media-health-repair-48c171e0-79f6-11ef-90db-f1b2f849db59",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/48c171e0-79f6-11ef-90db-f1b2f849db59"
     },
     {
-      "scope": "episode-artwork-308af7e0-fb97-11ec-80b5-174e7dd0ba81",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/308af7e0-fb97-11ec-80b5-174e7dd0ba81?affiliate=1"
+      "scope": "media-health-repair-055c5b20-7d7d-11ef-b8a0-c7729eac6445",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/055c5b20-7d7d-11ef-b8a0-c7729eac6445"
     },
     {
-      "scope": "episode-artwork-223b4500-d7ca-11ef-a2a5-65ed70f68a2b",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/223b4500-d7ca-11ef-a2a5-65ed70f68a2b?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-ea146720-0102-11f1-97a0-75ee094ebaa8",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/ea146720-0102-11f1-97a0-75ee094ebaa8?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-5117f8b0-fc92-11ed-8cd9-bbab92797744",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/5117f8b0-fc92-11ed-8cd9-bbab92797744?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-92298d50-7d68-11ee-a0a4-7fcb67e9a4e0",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/92298d50-7d68-11ee-a0a4-7fcb67e9a4e0?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-e9e0c390-09cd-11ee-aae5-09f5ef686f1b",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/e9e0c390-09cd-11ee-aae5-09f5ef686f1b?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-a7517bf0-0e80-11ee-b380-a373b5c58c5a",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/a7517bf0-0e80-11ee-b380-a373b5c58c5a?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-eca82a40-d036-11ec-8127-b34e38ffd190",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/eca82a40-d036-11ec-8127-b34e38ffd190?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-ed154c00-2ddc-11ed-bdf0-513ece10dbdb",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/ed154c00-2ddc-11ed-bdf0-513ece10dbdb?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-efac2cf0-3693-11ee-baf2-c9c6913be54f",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/efac2cf0-3693-11ee-baf2-c9c6913be54f?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-f0826710-3d83-11ed-b931-550d6120b2b5",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/f0826710-3d83-11ed-b931-550d6120b2b5?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-f0771b10-1554-11ed-8010-1739674355b7",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/f0771b10-1554-11ed-8010-1739674355b7?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-f19a8250-fed6-11ed-b92b-9fd7da72655a",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/f19a8250-fed6-11ed-b92b-9fd7da72655a?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-f38a1960-ce0d-11ed-8ae3-41f5443ceebe",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/f38a1960-ce0d-11ed-8ae3-41f5443ceebe?affiliate=1"
-    },
-    {
-      "scope": "operator-classification-1b7cae60-e539-11ee-aa4b-539ffdd44ab7--operator",
-      "message": "پاسخ ناموفق API برای https://api.themoviedb.org/3/movie/389275?language=fa-IR"
-    },
-    {
-      "scope": "operator-classification-40d1bc50-e544-11ee-9105-1bfd2d257e19--operator",
-      "message": "پاسخ ناموفق API برای https://api.themoviedb.org/3/movie/66609?language=en-US"
-    },
-    {
-      "scope": "operator-classification-78c375f0-074e-11f1-b8a0-a3e4c86d2c5c--operator",
-      "message": "پاسخ ناموفق API برای https://api.themoviedb.org/3/movie/1339613?language=en-US"
-    },
-    {
-      "scope": "operator-classification-3c79acf0-f337-11e9-9052-2b6fef19924d--operator",
-      "message": "پاسخ ناموفق API برای https://api.themoviedb.org/3/movie/642165?language=en-US"
+      "scope": "media-health-repair-7c12d2c0-7e93-11ef-bdea-b7b64a353ef6",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/7c12d2c0-7e93-11ef-bdea-b7b64a353ef6"
     }
   ],
   "errorsTruncated": 0,
-  "apiRequests": 188,
-  "finishedAt": "2026-12-05T22:48:30.540Z"
+  "apiRequests": 389,
+  "finishedAt": "2026-12-05T22:57:02.462Z"
 }
