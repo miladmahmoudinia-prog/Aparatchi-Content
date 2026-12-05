@@ -1458,7 +1458,15 @@ async function syncMovieMediaHealthAudit() {
     if (repairsUsed < 6 && !affiliateBudgetExhausted && !affiliateScopeExhausted) {
       repairsUsed += 1;
       const beforeUrl = movieRepresentativeDirectUrl(target);
-      const refreshed = await processMovie(target, 'media-health-repair', { replaceMedia: true });
+      let refreshed = null;
+      try {
+        refreshed = await processMovie(target, 'media-health-repair', { replaceMedia: true });
+      } catch (error) {
+        if (isRunTimeBudgetError(error)) throw error;
+        // A single 404 or broken affiliate response must not abort the hourly
+        // sync; record the failure and continue auditing remaining titles.
+        rememberError(`media-health-repair-${id}`, error);
+      }
       const refreshedItem = items.find((entry) => entry?.type === 'movie' && String(entry?.id) === id);
       const afterUrl = movieRepresentativeDirectUrl(refreshedItem);
       if (refreshed?.added && refreshedItem && afterUrl) {
