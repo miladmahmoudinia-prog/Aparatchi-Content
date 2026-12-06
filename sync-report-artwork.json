@@ -1,13 +1,13 @@
 {
-  "startedAt": "2026-12-06T08:17:52.392Z",
+  "startedAt": "2026-12-06T20:58:51.558Z",
   "runTimeLimitMinutes": 30,
-  "runDeadlineAt": "2026-12-06T08:47:50.962Z",
+  "runDeadlineAt": "2026-12-06T21:28:48.895Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 1746859,
+  "remainingRunMsAtFinish": 1737549,
   "imageMirroringSkipped": true,
-  "originalCount": 8626,
-  "finalCount": 8626,
+  "originalCount": 8627,
+  "finalCount": 8627,
   "requestedSyncMode": "ARTWORK",
   "effectiveSyncMode": "ARTWORK",
   "backfillQueueTotal": 250,
@@ -73,7 +73,7 @@
   "operatorMoviesRejectedNoOperatorLink": 0,
   "operatorLinksFound": 0,
   "operatorClassificationsRemoved": 0,
-  "duplicateCatalogItemsMerged": 0,
+  "duplicateCatalogItemsMerged": 14,
   "iranianSeriesDiagnostics": [],
   "iranianLinkProbeDiagnostics": [],
   "operatorDiagnostics": [],
@@ -1075,7 +1075,7 @@
   "skippedByBudget": 0,
   "imagesMirrored": 0,
   "imageMirrorErrors": 0,
-  "episodeFramesGenerated": 0,
+  "episodeFramesGenerated": 31,
   "episodeFrameErrors": 0,
   "seriesKeptVisibleDuringBackfill": 0,
   "seriesRestoredByMonotonicGuard": 3,
@@ -1088,7 +1088,7 @@
   "peopleEnrichmentFromTmdb": 0,
   "peopleEnrichmentFromImdb": 0,
   "peopleAdded": 0,
-  "tmdbRequests": 202,
+  "tmdbRequests": 166,
   "imdbRequests": 0,
   "mediaRepairCandidates": 0,
   "mediaRepairChecked": 0,
@@ -1103,18 +1103,6 @@
   "mediaHealthRecovered": 0,
   "removedWithoutFreeLinks": 0,
   "errors": [
-    {
-      "scope": "episode-artwork-bc1c20c0-0102-11f1-8238-11a6ffb1b0bd",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/bc1c20c0-0102-11f1-8238-11a6ffb1b0bd?affiliate=1"
-    },
-    {
-      "scope": "tmdb-episode-still-41f10cf0-c0ac-11ed-89f6-67eb03123d9b-3-24",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/2660/season/3/episode/24?language=en-US"
-    },
-    {
-      "scope": "episode-artwork-6f28f780-b38b-11ee-8cb8-517c74665991",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/6f28f780-b38b-11ee-8cb8-517c74665991?affiliate=1"
-    },
     {
       "scope": "episode-artwork-f9274ea0-632b-11e9-9c3c-070e21c5b5be",
       "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/f9274ea0-632b-11e9-9c3c-070e21c5b5be?affiliate=1"
@@ -1192,12 +1180,56 @@
       "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/1?language=en-US"
     },
     {
-      "scope": "episode-artwork-a22d0950-49d9-11ee-a57e-c5bf05609bec",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/a22d0950-49d9-11ee-a57e-c5bf05609bec?affiliate=1"
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-13",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/13?language=en-US"
     },
     {
-      "scope": "episode-artwork-308af7e0-fb97-11ec-80b5-174e7dd0ba81",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/308af7e0-fb97-11ec-80b5-174e7dd0ba81?affiliate=1"
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-12",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/12?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-11",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/11?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-10",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/10?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-9",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/9?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-8",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/8?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-7",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/7?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-6",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/6?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-5",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/5?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-4",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/4?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-3",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/3?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-2",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/2?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-1",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/1?language=en-US"
     },
     {
       "scope": "episode-artwork-223b4500-d7ca-11ef-a2a5-65ed70f68a2b",
@@ -1208,19 +1240,23 @@
       "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/ea146720-0102-11f1-97a0-75ee094ebaa8?affiliate=1"
     },
     {
-      "scope": "episode-artwork-5117f8b0-fc92-11ed-8cd9-bbab92797744",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/5117f8b0-fc92-11ed-8cd9-bbab92797744?affiliate=1"
+      "scope": "episode-artwork-dfe7c980-eea1-11ef-863e-55d2bbce1006",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/dfe7c980-eea1-11ef-863e-55d2bbce1006?affiliate=1"
     },
     {
-      "scope": "operator-classification-08106360-ff92-11f0-ba06-cf9e4d6e12a6--operator",
-      "message": "پاسخ ناموفق API برای https://api.themoviedb.org/3/movie/1369757?language=en-US"
+      "scope": "episode-artwork-408bf940-0102-11f1-9995-614bdb048333",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/408bf940-0102-11f1-9995-614bdb048333?affiliate=1"
     },
     {
-      "scope": "operator-classification-c8a7e1f0-ff92-11f0-9730-7d78121c3fce--operator",
-      "message": "پاسخ ناموفق API برای https://api.themoviedb.org/3/movie/1609403?language=en-US"
+      "scope": "episode-artwork-f72e7850-344c-11f1-9db2-59adfc143adb",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/f72e7850-344c-11f1-9db2-59adfc143adb?affiliate=1"
+    },
+    {
+      "scope": "episode-artwork-757e4100-0103-11f1-8f96-e73a9bddbd2b",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/757e4100-0103-11f1-8f96-e73a9bddbd2b?affiliate=1"
     }
   ],
   "errorsTruncated": 0,
-  "apiRequests": 242,
-  "finishedAt": "2026-12-06T08:18:44.103Z"
+  "apiRequests": 206,
+  "finishedAt": "2026-12-06T20:59:51.346Z"
 }

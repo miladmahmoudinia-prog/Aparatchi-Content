@@ -1,15 +1,15 @@
 {
-  "startedAt": "2026-12-06T18:09:41.874Z",
-  "runTimeLimitMinutes": 12,
-  "runDeadlineAt": "2026-12-06T18:21:39.686Z",
+  "startedAt": "2026-12-06T20:58:51.558Z",
+  "runTimeLimitMinutes": 30,
+  "runDeadlineAt": "2026-12-06T21:28:48.895Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 433436,
+  "remainingRunMsAtFinish": 1737549,
   "imageMirroringSkipped": true,
   "originalCount": 8627,
-  "finalCount": 8641,
-  "requestedSyncMode": "ARCHIVE",
-  "effectiveSyncMode": "ARCHIVE",
+  "finalCount": 8627,
+  "requestedSyncMode": "ARTWORK",
+  "effectiveSyncMode": "ARTWORK",
   "backfillQueueTotal": 250,
   "backfillBacklogRemaining": 250,
   "backfillBlockedTotal": 11,
@@ -40,23 +40,12 @@
   "recentSeriesNewCandidates": 0,
   "recentSeriesProcessed": 0,
   "recentSeriesDeferredByArchiveQueue": 0,
-  "affiliateRequestScopes": {
-    "archive-movies": {
-      "limit": 70,
-      "used": 70,
-      "exhausted": true
-    },
-    "archive-series": {
-      "limit": 90,
-      "used": 10,
-      "exhausted": false
-    }
-  },
-  "skippedByScopedBudget": 1,
-  "moviePagesProcessed": 2,
-  "movieTitlesProcessed": 70,
+  "affiliateRequestScopes": {},
+  "skippedByScopedBudget": 0,
+  "moviePagesProcessed": 0,
+  "movieTitlesProcessed": 0,
   "seriesPagesProcessed": 0,
-  "seriesTitlesProcessed": 1,
+  "seriesTitlesProcessed": 0,
   "airingSeriesCandidates": 0,
   "airingSeriesChecked": 0,
   "airingSeriesUpdated": 0,
@@ -68,7 +57,7 @@
   "airingSeriesKeptPublished": 0,
   "seriesAwaitingArchiveAudit": 0,
   "iranianSeriesProcessed": 0,
-  "episodesProcessed": 10,
+  "episodesProcessed": 0,
   "iranianSeriesPagesProcessed": 0,
   "iranianSeriesCandidates": 0,
   "iranianSeriesAddedOrUpdated": 0,
@@ -84,21 +73,11 @@
   "operatorMoviesRejectedNoOperatorLink": 0,
   "operatorLinksFound": 0,
   "operatorClassificationsRemoved": 0,
-  "duplicateCatalogItemsMerged": 0,
+  "duplicateCatalogItemsMerged": 14,
   "iranianSeriesDiagnostics": [],
   "iranianLinkProbeDiagnostics": [],
   "operatorDiagnostics": [],
-  "seriesEpisodeDiagnostics": [
-    {
-      "seriesId": "1af21e70-46db-11ec-8281-67b7f87ff6c0",
-      "title": "شهردار کینگزتاون",
-      "source": "backfill",
-      "discoveredEpisodeCount": 40,
-      "catalogEpisodeCount": 40,
-      "missing": [],
-      "rejectedEpisodes": []
-    }
-  ],
+  "seriesEpisodeDiagnostics": [],
   "catalogEpisodeGapDiagnostics": [
     {
       "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
@@ -1079,16 +1058,16 @@
       "isAiring": false
     }
   ],
-  "episodesDiscovered": 40,
+  "episodesDiscovered": 0,
   "episodeGroupsAdded": 0,
-  "episodeArtworkCandidates": 0,
-  "episodeArtworkSeriesChecked": 0,
+  "episodeArtworkCandidates": 455,
+  "episodeArtworkSeriesChecked": 40,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
   "episodesRejectedNoLinks": 0,
-  "moviesAddedOrUpdated": 70,
-  "seriesAddedOrUpdated": 1,
-  "affiliateRequests": 80,
+  "moviesAddedOrUpdated": 0,
+  "seriesAddedOrUpdated": 0,
+  "affiliateRequests": 0,
   "affiliateCacheHits": 0,
   "affiliateNotFound": 0,
   "rateLimitHits": 0,
@@ -1096,7 +1075,7 @@
   "skippedByBudget": 0,
   "imagesMirrored": 0,
   "imageMirrorErrors": 0,
-  "episodeFramesGenerated": 0,
+  "episodeFramesGenerated": 31,
   "episodeFrameErrors": 0,
   "seriesKeptVisibleDuringBackfill": 0,
   "seriesRestoredByMonotonicGuard": 3,
@@ -1109,7 +1088,7 @@
   "peopleEnrichmentFromTmdb": 0,
   "peopleEnrichmentFromImdb": 0,
   "peopleAdded": 0,
-  "tmdbRequests": 0,
+  "tmdbRequests": 166,
   "imdbRequests": 0,
   "mediaRepairCandidates": 0,
   "mediaRepairChecked": 0,
@@ -1123,80 +1102,161 @@
   "mediaHealthUnknown": 0,
   "mediaHealthRecovered": 0,
   "removedWithoutFreeLinks": 0,
-  "errors": [],
-  "errorsTruncated": 0,
-  "apiRequests": 165,
-  "archiveDiscovered": [
+  "errors": [
     {
-      "id": "58522850-face-11ed-837c-05546549a68e",
-      "type": "movie",
-      "name": "Love Again"
+      "scope": "episode-artwork-f9274ea0-632b-11e9-9c3c-070e21c5b5be",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/f9274ea0-632b-11e9-9c3c-070e21c5b5be?affiliate=1"
     },
     {
-      "id": "58708220-38e6-11ee-9d22-e397ca0544de",
-      "type": "movie",
-      "name": "The Adults"
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-4-4",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/4/episode/4?language=en-US"
     },
     {
-      "id": "58d972d0-787e-11ed-90ba-4ff7f18c0f77",
-      "type": "movie",
-      "name": "Night at the Museum: Kahmunrah Rises Again"
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-4-3",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/4/episode/3?language=en-US"
     },
     {
-      "id": "59105b60-09fc-11ed-be88-d1c9a170b7d7",
-      "type": "movie",
-      "name": "The Gray Man"
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-4-2",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/4/episode/2?language=en-US"
     },
     {
-      "id": "59d847f0-4bfb-11ef-97a7-3b33672a5de8",
-      "type": "movie",
-      "name": "Just Super"
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-4-1",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/4/episode/1?language=en-US"
     },
     {
-      "id": "5a7f5240-c258-11ec-9896-a339f6f76030",
-      "type": "movie",
-      "name": "Ambulance"
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-14",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/14?language=en-US"
     },
     {
-      "id": "5b479870-3eb8-11eb-b728-b3962fec700a",
-      "type": "movie",
-      "name": "Tangled"
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-13",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/13?language=en-US"
     },
     {
-      "id": "5b677850-44be-11ee-94ab-f5aa5468bc63",
-      "type": "movie",
-      "name": "Retribution"
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-12",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/12?language=en-US"
     },
     {
-      "id": "5bdc98c0-9713-11ed-8f23-a7389d6b8e32",
-      "type": "movie",
-      "name": "Dog Gone"
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-11",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/11?language=en-US"
     },
     {
-      "id": "57ab5430-aae0-11ed-a9f3-fbfa925373c9",
-      "type": "movie",
-      "name": "Infiesto"
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-10",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/10?language=en-US"
     },
     {
-      "id": "53f2ba80-6367-11ed-8be0-0fd0423dcaf2",
-      "type": "movie",
-      "name": "Poker Face"
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-9",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/9?language=en-US"
     },
     {
-      "id": "53f875c0-f256-11ed-b0a6-afbef3b73d80",
-      "type": "movie",
-      "name": "The Best Man"
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-8",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/8?language=en-US"
     },
     {
-      "id": "5402a210-8a8d-11ed-a27a-ab03c6e85539",
-      "type": "movie",
-      "name": "Puss in Boots: The Last Wish"
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-7",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/7?language=en-US"
     },
     {
-      "id": "56e167d0-73be-11ed-9d2b-632d31ec4d1e",
-      "type": "movie",
-      "name": "A Man of Action"
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-6",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/6?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-5",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/5?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-4",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/4?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-3",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/3?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-2",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/2?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-1",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/1?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-13",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/13?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-12",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/12?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-11",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/11?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-10",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/10?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-9",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/9?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-8",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/8?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-7",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/7?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-6",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/6?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-5",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/5?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-4",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/4?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-3",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/3?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-2",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/2?language=en-US"
+    },
+    {
+      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-1",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/1?language=en-US"
+    },
+    {
+      "scope": "episode-artwork-223b4500-d7ca-11ef-a2a5-65ed70f68a2b",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/223b4500-d7ca-11ef-a2a5-65ed70f68a2b?affiliate=1"
+    },
+    {
+      "scope": "episode-artwork-ea146720-0102-11f1-97a0-75ee094ebaa8",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/ea146720-0102-11f1-97a0-75ee094ebaa8?affiliate=1"
+    },
+    {
+      "scope": "episode-artwork-dfe7c980-eea1-11ef-863e-55d2bbce1006",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/dfe7c980-eea1-11ef-863e-55d2bbce1006?affiliate=1"
+    },
+    {
+      "scope": "episode-artwork-408bf940-0102-11f1-9995-614bdb048333",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/408bf940-0102-11f1-9995-614bdb048333?affiliate=1"
+    },
+    {
+      "scope": "episode-artwork-f72e7850-344c-11f1-9db2-59adfc143adb",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/f72e7850-344c-11f1-9db2-59adfc143adb?affiliate=1"
+    },
+    {
+      "scope": "episode-artwork-757e4100-0103-11f1-8f96-e73a9bddbd2b",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/757e4100-0103-11f1-8f96-e73a9bddbd2b?affiliate=1"
     }
   ],
-  "finishedAt": "2026-12-06T18:14:26.250Z"
+  "errorsTruncated": 0,
+  "apiRequests": 206,
+  "finishedAt": "2026-12-06T20:59:51.346Z"
 }
