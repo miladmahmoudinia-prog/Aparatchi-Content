@@ -1,15 +1,15 @@
 {
-  "startedAt": "2026-12-07T09:02:35.285Z",
-  "runTimeLimitMinutes": 30,
-  "runDeadlineAt": "2026-12-07T09:32:32.676Z",
+  "startedAt": "2026-12-07T10:28:29.806Z",
+  "runTimeLimitMinutes": 12,
+  "runDeadlineAt": "2026-12-07T10:40:28.012Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 1735964,
+  "remainingRunMsAtFinish": 405841,
   "imageMirroringSkipped": true,
   "originalCount": 8641,
-  "finalCount": 8641,
-  "requestedSyncMode": "ARTWORK",
-  "effectiveSyncMode": "ARTWORK",
+  "finalCount": 8653,
+  "requestedSyncMode": "ARCHIVE",
+  "effectiveSyncMode": "ARCHIVE",
   "backfillQueueTotal": 251,
   "backfillBacklogRemaining": 251,
   "backfillBlockedTotal": 11,
@@ -40,24 +40,35 @@
   "recentSeriesNewCandidates": 0,
   "recentSeriesProcessed": 0,
   "recentSeriesDeferredByArchiveQueue": 0,
-  "affiliateRequestScopes": {},
-  "skippedByScopedBudget": 0,
-  "moviePagesProcessed": 0,
-  "movieTitlesProcessed": 0,
+  "affiliateRequestScopes": {
+    "archive-movies": {
+      "limit": 70,
+      "used": 70,
+      "exhausted": true
+    },
+    "archive-series": {
+      "limit": 90,
+      "used": 16,
+      "exhausted": false
+    }
+  },
+  "skippedByScopedBudget": 1,
+  "moviePagesProcessed": 1,
+  "movieTitlesProcessed": 70,
   "seriesPagesProcessed": 0,
-  "seriesTitlesProcessed": 0,
+  "seriesTitlesProcessed": 2,
   "airingSeriesCandidates": 0,
   "airingSeriesChecked": 0,
   "airingSeriesUpdated": 0,
   "incompleteSeriesCandidates": 0,
   "incompleteSeriesRepaired": 0,
   "incompleteSeriesStillMissing": 0,
-  "seriesHiddenUntilComplete": 0,
-  "seriesPublishedAfterCompletion": 0,
+  "seriesHiddenUntilComplete": 1,
+  "seriesPublishedAfterCompletion": 1,
   "airingSeriesKeptPublished": 0,
   "seriesAwaitingArchiveAudit": 0,
   "iranianSeriesProcessed": 0,
-  "episodesProcessed": 0,
+  "episodesProcessed": 16,
   "iranianSeriesPagesProcessed": 0,
   "iranianSeriesCandidates": 0,
   "iranianSeriesAddedOrUpdated": 0,
@@ -77,22 +88,122 @@
   "iranianSeriesDiagnostics": [],
   "iranianLinkProbeDiagnostics": [],
   "operatorDiagnostics": [],
-  "seriesEpisodeDiagnostics": [],
+  "seriesEpisodeDiagnostics": [
+    {
+      "seriesId": "8779d530-212e-11ed-a7e2-136616b56fe2",
+      "title": "وکیل ووی خارق‌العاده",
+      "source": "backfill",
+      "discoveredEpisodeCount": 16,
+      "catalogEpisodeCount": 16,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "8687cf20-81fd-11ed-bf19-3b021fdc1f3f",
+      "title": "تام کلنسی: جک رایان",
+      "source": "backfill",
+      "discoveredEpisodeCount": 36,
+      "catalogEpisodeCount": 10,
+      "missing": [
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 6
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 7
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 8
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 1
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 2
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 6
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 7
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 8
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 1
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 2
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 6
+        }
+      ],
+      "rejectedEpisodes": []
+    }
+  ],
   "catalogEpisodeGapDiagnostics": [
     {
-      "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
-      "title": "كله گنده ها",
+      "seriesId": "8687cf20-81fd-11ed-bf19-3b021fdc1f3f",
+      "title": "تام کلنسی: جک رایان",
       "missing": [],
-      "pendingEpisodeCount": 4,
+      "pendingEpisodeCount": 20,
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
       "isAiring": false
     },
     {
-      "seriesId": "8779d530-212e-11ed-a7e2-136616b56fe2",
-      "title": "وکیل ووی خارق‌العاده",
+      "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
+      "title": "كله گنده ها",
       "missing": [],
-      "pendingEpisodeCount": 6,
+      "pendingEpisodeCount": 4,
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
       "isAiring": false
@@ -1058,16 +1169,16 @@
       "isAiring": true
     }
   ],
-  "episodesDiscovered": 0,
-  "episodeGroupsAdded": 0,
-  "episodeArtworkCandidates": 463,
-  "episodeArtworkSeriesChecked": 40,
+  "episodesDiscovered": 52,
+  "episodeGroupsAdded": 16,
+  "episodeArtworkCandidates": 0,
+  "episodeArtworkSeriesChecked": 0,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
   "episodesRejectedNoLinks": 0,
-  "moviesAddedOrUpdated": 0,
-  "seriesAddedOrUpdated": 0,
-  "affiliateRequests": 0,
+  "moviesAddedOrUpdated": 70,
+  "seriesAddedOrUpdated": 2,
+  "affiliateRequests": 86,
   "affiliateCacheHits": 0,
   "affiliateNotFound": 0,
   "rateLimitHits": 0,
@@ -1076,7 +1187,7 @@
   "imagesMirrored": 0,
   "imageMirrorErrors": 0,
   "episodeFramesGenerated": 0,
-  "episodeFrameErrors": 0,
+  "episodeFrameErrors": 2,
   "seriesKeptVisibleDuringBackfill": 0,
   "seriesRestoredByMonotonicGuard": 3,
   "peopleEnrichmentCandidates": 0,
@@ -1088,7 +1199,7 @@
   "peopleEnrichmentFromTmdb": 0,
   "peopleEnrichmentFromImdb": 0,
   "peopleAdded": 0,
-  "tmdbRequests": 204,
+  "tmdbRequests": 0,
   "imdbRequests": 0,
   "mediaRepairCandidates": 0,
   "mediaRepairChecked": 0,
@@ -1104,75 +1215,77 @@
   "removedWithoutFreeLinks": 0,
   "errors": [
     {
-      "scope": "episode-artwork-08447d70-9b7e-11eb-8510-7d24d94903ac",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/08447d70-9b7e-11eb-8510-7d24d94903ac?affiliate=1"
+      "scope": "episode-frame-8779d530-212e-11ed-a7e2-136616b56fe2-16",
+      "message": "spawn ffmpeg ENOENT"
     },
     {
-      "scope": "episode-artwork-2a00d500-3eed-11e8-bbc0-ef914c209838",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/2a00d500-3eed-11e8-bbc0-ef914c209838?affiliate=1"
-    },
-    {
-      "scope": "tmdb-episode-still-d37fbe40-6009-11ed-b713-8d57f0175080-5-20",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/64198/season/5/episode/20?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-10",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/10?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-9",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/9?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-8",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/8?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-7",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/7?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-6",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/6?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-5",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/5?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-4",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/4?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-3",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/3?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-2",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/2?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-1",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/1?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-7385b840-f150-11ec-b8bf-3508dbd224d1-3-13",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/2723/season/3/episode/13?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-7385b840-f150-11ec-b8bf-3508dbd224d1-3-12",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/2723/season/3/episode/12?language=en-US"
-    },
-    {
-      "scope": "episode-artwork-86289f40-0103-11f1-81c9-af52d5814131",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/86289f40-0103-11f1-81c9-af52d5814131?affiliate=1"
-    },
-    {
-      "scope": "operator-classification-ccf41cc0-57dd-11ea-9664-5df180075e7f--operator",
-      "message": "پاسخ ناموفق API برای https://api.themoviedb.org/3/movie/266236?language=en-US"
+      "scope": "episode-frame-8687cf20-81fd-11ed-bf19-3b021fdc1f3f-2",
+      "message": "spawn ffmpeg ENOENT"
     }
   ],
   "errorsTruncated": 0,
-  "apiRequests": 244,
-  "finishedAt": "2026-12-07T09:03:36.712Z"
+  "apiRequests": 178,
+  "archiveDiscovered": [
+    {
+      "id": "7fe8dbd0-228e-11ee-9951-3f91c650e145",
+      "type": "movie",
+      "name": "Bird Box Barcelona"
+    },
+    {
+      "id": "7b844440-f677-11ee-b948-e1875bdf69d2",
+      "type": "movie",
+      "name": "Wonka"
+    },
+    {
+      "id": "7c4b7290-a6f8-11ed-98c9-25d9fe29a506",
+      "type": "movie",
+      "name": "True Spirit"
+    },
+    {
+      "id": "7d33f820-7ed1-11eb-8467-4b5cacbc297d",
+      "type": "movie",
+      "name": "Tom & Jerry"
+    },
+    {
+      "id": "7d6edc20-8e47-11eb-9f25-b54fd72021e8",
+      "type": "movie",
+      "name": "The Father"
+    },
+    {
+      "id": "76c85540-2f9d-11ed-98d9-a3fe052cdd0b",
+      "type": "movie",
+      "name": "Pinocchio"
+    },
+    {
+      "id": "77ad8b80-9976-11ed-961b-63fe979686c9",
+      "type": "movie",
+      "name": "Operation Fortune: Ruse de Guerre"
+    },
+    {
+      "id": "780c0bf0-2ba5-11ed-b8e5-7ff9da6f6de7",
+      "type": "movie",
+      "name": "One Way"
+    },
+    {
+      "id": "7868b6a0-a232-11ec-9b7d-9dd71724aa9f",
+      "type": "movie",
+      "name": "Turning Red"
+    },
+    {
+      "id": "786c0000-14fb-11ed-901a-4fe12eeff88a",
+      "type": "movie",
+      "name": "Carter"
+    },
+    {
+      "id": "78efb240-c50c-11ed-8c8e-4f9c50a46947",
+      "type": "movie",
+      "name": "Creed III"
+    },
+    {
+      "id": "8687cf20-81fd-11ed-bf19-3b021fdc1f3f",
+      "type": "series",
+      "name": "Tom Clancy's Jack Ryan"
+    }
+  ],
+  "finishedAt": "2026-12-07T10:33:42.171Z"
 }
