@@ -1,17 +1,17 @@
 {
-  "startedAt": "2026-12-08T12:20:21.068Z",
+  "startedAt": "2026-12-08T19:00:51.507Z",
   "runTimeLimitMinutes": 12,
-  "runDeadlineAt": "2026-12-08T12:32:18.468Z",
+  "runDeadlineAt": "2026-12-08T19:12:48.976Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 432251,
+  "remainingRunMsAtFinish": 373757,
   "imageMirroringSkipped": true,
-  "originalCount": 8655,
-  "finalCount": 8662,
-  "requestedSyncMode": "ARCHIVE",
-  "effectiveSyncMode": "ARCHIVE",
-  "backfillQueueTotal": 255,
-  "backfillBacklogRemaining": 256,
+  "originalCount": 8656,
+  "finalCount": 8715,
+  "requestedSyncMode": "NORMAL",
+  "effectiveSyncMode": "NORMAL",
+  "backfillQueueTotal": 256,
+  "backfillBacklogRemaining": 257,
   "backfillBlockedTotal": 11,
   "backfillActiveSeries": null,
   "backfillSeriesCompletedThisRun": [],
@@ -31,84 +31,209 @@
   "incrementalCandidates": 0,
   "incrementalSeriesDeferred": 0,
   "incrementalProcessed": 0,
-  "recentMoviePagesScanned": 0,
-  "recentMovieCandidates": 0,
-  "recentMovieNewCandidates": 0,
-  "recentMoviesProcessed": 0,
-  "recentSeriesPagesScanned": 0,
-  "recentSeriesCandidates": 0,
-  "recentSeriesNewCandidates": 0,
-  "recentSeriesProcessed": 0,
+  "recentMoviePagesScanned": 12,
+  "recentMovieCandidates": 432,
+  "recentMovieNewCandidates": 57,
+  "recentMoviesProcessed": 57,
+  "recentSeriesPagesScanned": 12,
+  "recentSeriesCandidates": 432,
+  "recentSeriesNewCandidates": 6,
+  "recentSeriesProcessed": 5,
   "recentSeriesDeferredByArchiveQueue": 0,
   "affiliateRequestScopes": {
-    "archive-movies": {
-      "limit": 70,
-      "used": 70,
+    "operator-movies": {
+      "limit": 24,
+      "used": 0,
+      "exhausted": false
+    },
+    "operator-series": {
+      "limit": 12,
+      "used": 0,
+      "exhausted": false
+    },
+    "airing-series": {
+      "limit": 48,
+      "used": 48,
       "exhausted": true
     },
-    "archive-series": {
-      "limit": 90,
-      "used": 10,
+    "recent-movies": {
+      "limit": 110,
+      "used": 57,
+      "exhausted": false
+    },
+    "recent-series": {
+      "limit": 96,
+      "used": 96,
+      "exhausted": true
+    },
+    "media-repair": {
+      "limit": 100,
+      "used": 0,
+      "exhausted": false
+    },
+    "media-health-audit": {
+      "limit": 12,
+      "used": 0,
+      "exhausted": false
+    },
+    "incremental": {
+      "limit": 40,
+      "used": 0,
       "exhausted": false
     }
   },
-  "skippedByScopedBudget": 1,
-  "moviePagesProcessed": 2,
-  "movieTitlesProcessed": 70,
+  "skippedByScopedBudget": 2,
+  "moviePagesProcessed": 0,
+  "movieTitlesProcessed": 0,
   "seriesPagesProcessed": 0,
-  "seriesTitlesProcessed": 1,
-  "airingSeriesCandidates": 0,
-  "airingSeriesChecked": 0,
+  "seriesTitlesProcessed": 0,
+  "airingSeriesCandidates": 141,
+  "airingSeriesChecked": 7,
   "airingSeriesUpdated": 0,
   "incompleteSeriesCandidates": 0,
   "incompleteSeriesRepaired": 0,
   "incompleteSeriesStillMissing": 0,
   "seriesHiddenUntilComplete": 1,
-  "seriesPublishedAfterCompletion": 0,
-  "airingSeriesKeptPublished": 0,
+  "seriesPublishedAfterCompletion": 3,
+  "airingSeriesKeptPublished": 1,
   "seriesAwaitingArchiveAudit": 0,
   "iranianSeriesProcessed": 0,
-  "episodesProcessed": 10,
+  "episodesProcessed": 146,
   "iranianSeriesPagesProcessed": 0,
   "iranianSeriesCandidates": 0,
   "iranianSeriesAddedOrUpdated": 0,
   "iranianSeriesRejectedNotIranian": 0,
   "iranianSeriesRejectedNoLinks": 0,
-  "operatorSeriesPagesProcessed": 0,
+  "operatorSeriesPagesProcessed": 1,
   "operatorSeriesCandidates": 0,
   "operatorSeriesAddedOrUpdated": 0,
   "operatorSeriesRejectedNoOperatorLink": 0,
-  "operatorMoviePagesProcessed": 0,
+  "operatorMoviePagesProcessed": 1,
   "operatorMovieCandidates": 0,
   "operatorMoviesAddedOrUpdated": 0,
   "operatorMoviesRejectedNoOperatorLink": 0,
   "operatorLinksFound": 0,
   "operatorClassificationsRemoved": 0,
-  "duplicateCatalogItemsMerged": 0,
+  "duplicateCatalogItemsMerged": 6,
   "iranianSeriesDiagnostics": [],
   "iranianLinkProbeDiagnostics": [],
   "operatorDiagnostics": [],
   "seriesEpisodeDiagnostics": [
     {
-      "seriesId": "8900de50-4007-11ee-b8d1-410f5325af40",
-      "title": "مامور تحویل",
-      "source": "backfill",
-      "discoveredEpisodeCount": 12,
+      "seriesId": "9fdbafc0-b3f7-11f0-8460-074d95df3147",
+      "title": "ماجراهای هوراتون",
+      "source": "airing-refresh",
+      "discoveredEpisodeCount": 7,
+      "catalogEpisodeCount": 7,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "9dcad570-cdf0-11f0-a0a0-eddd96259c2c",
+      "title": "ناینیای قدرتمند",
+      "source": "airing-refresh",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "96fb0f20-e333-11f1-b274-63d536a8ce5e",
+      "title": "دامپزشک ها و حیوانات خانگی جادویی",
+      "source": "airing-refresh",
+      "discoveredEpisodeCount": 5,
+      "catalogEpisodeCount": 5,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "d7130c10-2f2e-11f0-b10c-fb2c8279c435",
+      "title": "برو، سگ. برو!",
+      "source": "airing-refresh",
+      "discoveredEpisodeCount": 9,
+      "catalogEpisodeCount": 9,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "d5938a90-db90-11ed-a49d-f554fe4a0fed",
+      "title": "آخرین چیزی که او به من گفت",
+      "source": "airing-refresh",
+      "discoveredEpisodeCount": 15,
+      "catalogEpisodeCount": 15,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "b3ece820-10b4-11f1-9ef7-7979d07c314d",
+      "title": "شرلوک نابینا",
+      "source": "airing-refresh",
+      "discoveredEpisodeCount": 6,
+      "catalogEpisodeCount": 6,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "1b680b40-ec55-11ef-bdcd-13987887e7f8",
+      "title": "انیمیشن مکس و شوالیه ها",
+      "source": "airing-refresh",
+      "discoveredEpisodeCount": 10,
       "catalogEpisodeCount": 10,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "58b97de0-d699-11f1-9108-b7a6d46b7158",
+      "title": "بت ویلز",
+      "source": "recent-discovery",
+      "discoveredEpisodeCount": 37,
+      "catalogEpisodeCount": 36,
       "missing": [
         {
-          "seasonNumber": 1,
-          "episodeNumber": 11
-        },
-        {
-          "seasonNumber": 1,
-          "episodeNumber": 12
+          "seasonNumber": 2,
+          "episodeNumber": 1
         }
       ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "c3ec69b0-ee43-11ed-95dc-25a3809a666b",
+      "title": "توله سگ‌های شبحی",
+      "source": "recent-discovery",
+      "discoveredEpisodeCount": 10,
+      "catalogEpisodeCount": 10,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "c464a0d0-4a4b-11ee-b17c-7b3d33d0b7da",
+      "title": "بیف و چیپ",
+      "source": "recent-discovery",
+      "discoveredEpisodeCount": 25,
+      "catalogEpisodeCount": 25,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "c39cd0e0-c014-11ed-b13a-99ead5a1912d",
+      "title": "ساخته شده در پرتگاه بی‌انتها",
+      "source": "recent-discovery",
+      "discoveredEpisodeCount": 25,
+      "catalogEpisodeCount": 25,
+      "missing": [],
       "rejectedEpisodes": []
     }
   ],
   "catalogEpisodeGapDiagnostics": [
+    {
+      "seriesId": "58b97de0-d699-11f1-9108-b7a6d46b7158",
+      "title": "بت ویلز",
+      "missing": [],
+      "pendingEpisodeCount": 1,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
     {
       "seriesId": "8900de50-4007-11ee-b8d1-410f5325af40",
       "title": "مامور تحویل",
@@ -1077,27 +1202,18 @@
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
       "isAiring": false
-    },
-    {
-      "seriesId": "43affc50-6329-11f1-98b2-f13408133c36",
-      "title": "حقیقت پنهان",
-      "missing": [],
-      "pendingEpisodeCount": 27,
-      "publicationStatus": "published",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
     }
   ],
-  "episodesDiscovered": 12,
-  "episodeGroupsAdded": 10,
+  "episodesDiscovered": 207,
+  "episodeGroupsAdded": 96,
   "episodeArtworkCandidates": 0,
   "episodeArtworkSeriesChecked": 0,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
   "episodesRejectedNoLinks": 0,
-  "moviesAddedOrUpdated": 70,
-  "seriesAddedOrUpdated": 1,
-  "affiliateRequests": 80,
+  "moviesAddedOrUpdated": 57,
+  "seriesAddedOrUpdated": 11,
+  "affiliateRequests": 201,
   "affiliateCacheHits": 0,
   "affiliateNotFound": 0,
   "rateLimitHits": 0,
@@ -1106,8 +1222,8 @@
   "imagesMirrored": 0,
   "imageMirrorErrors": 0,
   "episodeFramesGenerated": 0,
-  "episodeFrameErrors": 1,
-  "seriesKeptVisibleDuringBackfill": 0,
+  "episodeFrameErrors": 4,
+  "seriesKeptVisibleDuringBackfill": 1,
   "seriesRestoredByMonotonicGuard": 3,
   "peopleEnrichmentCandidates": 0,
   "peopleEnrichmentProcessed": 0,
@@ -1120,62 +1236,157 @@
   "peopleAdded": 0,
   "tmdbRequests": 0,
   "imdbRequests": 0,
-  "mediaRepairCandidates": 0,
-  "mediaRepairChecked": 0,
+  "mediaRepairCandidates": 24,
+  "mediaRepairChecked": 24,
   "mediaRepairRecovered": 0,
-  "mediaRepairStillMissing": 0,
-  "mediaRepairHiddenConfirmed": 0,
-  "mediaHealthCandidates": 0,
-  "mediaHealthChecked": 0,
+  "mediaRepairStillMissing": 24,
+  "mediaRepairHiddenConfirmed": 10,
+  "mediaHealthCandidates": 5205,
+  "mediaHealthChecked": 24,
   "mediaHealthHealthy": 0,
-  "mediaHealthDead": 0,
+  "mediaHealthDead": 24,
   "mediaHealthUnknown": 0,
   "mediaHealthRecovered": 0,
   "removedWithoutFreeLinks": 0,
   "errors": [
     {
-      "scope": "episode-frame-8900de50-4007-11ee-b8d1-410f5325af40-10",
-      "message": "spawn ffmpeg ENOENT"
+      "scope": "episode-frame-58b97de0-d699-11f1-9108-b7a6d46b7158-2",
+      "message": "Command failed: ffmpeg -hide_banner -loglevel error -ss 124 -i https://aparatchi.upera.tv/3086375-0-480.mp4?ref=3580590 -frames:v 1 -vf thumbnail=90,scale=640:-2 -q:v 5 -y /home/runner/work/Aparatchi-Content/Aparatchi-Content/assets/media/episodes/5417e0c6dafd99726735058f.jpg\n[in#0 @ 0x5965a51a3c40] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://aparatchi.upera.tv/3086375-0-480.mp4?ref=3580590.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+    },
+    {
+      "scope": "episode-frame-c3ec69b0-ee43-11ed-95dc-25a3809a666b-1",
+      "message": "Command failed: ffmpeg -hide_banner -loglevel error -ss 107 -i https://aparatchi.upera.tv/2894232-0-480.mp4?ref=3580590 -frames:v 1 -vf thumbnail=90,scale=640:-2 -q:v 5 -y /home/runner/work/Aparatchi-Content/Aparatchi-Content/assets/media/episodes/8c10531c226b256d6830080c.jpg\n[in#0 @ 0x5b1b6262ac40] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://aparatchi.upera.tv/2894232-0-480.mp4?ref=3580590.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+    },
+    {
+      "scope": "episode-frame-c464a0d0-4a4b-11ee-b17c-7b3d33d0b7da-1",
+      "message": "Command failed: ffmpeg -hide_banner -loglevel error -ss 107 -i https://aparatchi.upera.tv/2928273-0-480.mp4?ref=3580590 -frames:v 1 -vf thumbnail=90,scale=640:-2 -q:v 5 -y /home/runner/work/Aparatchi-Content/Aparatchi-Content/assets/media/episodes/8e150154abcc861a55c06bc8.jpg\n[in#0 @ 0x590f7ec13c40] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://aparatchi.upera.tv/2928273-0-480.mp4?ref=3580590.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+    },
+    {
+      "scope": "episode-frame-c39cd0e0-c014-11ed-b13a-99ead5a1912d-1",
+      "message": "Command failed: ffmpeg -hide_banner -loglevel error -ss 107 -i https://aparatchi.upera.tv/2882267-0-480.mp4?ref=3580590 -frames:v 1 -vf thumbnail=90,scale=640:-2 -q:v 5 -y /home/runner/work/Aparatchi-Content/Aparatchi-Content/assets/media/episodes/d7986a72dfe28b49ac032825.jpg\n[in#0 @ 0x5e305e9dac40] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://aparatchi.upera.tv/2882267-0-480.mp4?ref=3580590.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
+    },
+    {
+      "scope": "media-repair-7599b920-0104-11f1-b76b-37287ce3e768--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/7599b920-0104-11f1-b76b-37287ce3e768"
+    },
+    {
+      "scope": "media-repair-6d2ca4a0-0104-11f1-8462-e9a6e095ea34--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/6d2ca4a0-0104-11f1-8462-e9a6e095ea34"
+    },
+    {
+      "scope": "media-repair-70521c20-0104-11f1-9547-6d4603154f64--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/70521c20-0104-11f1-9547-6d4603154f64"
+    },
+    {
+      "scope": "media-repair-71cf69f0-0104-11f1-92d5-db4e00ddb386--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/71cf69f0-0104-11f1-92d5-db4e00ddb386"
+    },
+    {
+      "scope": "media-repair-6e845480-0104-11f1-a224-2f52a8ccaacc--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/6e845480-0104-11f1-a224-2f52a8ccaacc"
+    },
+    {
+      "scope": "media-repair-719e90b0-0104-11f1-a048-fd39311da3ed--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/719e90b0-0104-11f1-a048-fd39311da3ed"
+    },
+    {
+      "scope": "media-repair-7237a810-0104-11f1-b586-e9c8eb43aed1--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/7237a810-0104-11f1-b586-e9c8eb43aed1"
+    },
+    {
+      "scope": "media-repair-73d0c1c0-0104-11f1-beef-ebe0ba7af7be--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/73d0c1c0-0104-11f1-beef-ebe0ba7af7be"
+    },
+    {
+      "scope": "media-repair-1b3603d0-0104-11f1-85fa-d7cde169373f--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/1b3603d0-0104-11f1-85fa-d7cde169373f"
+    },
+    {
+      "scope": "media-repair-0db76ae0-0104-11f1-89d1-1762458bccb9--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/0db76ae0-0104-11f1-89d1-1762458bccb9"
+    },
+    {
+      "scope": "media-repair-21337e00-0104-11f1-b3e5-3baef31a9f41",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/21337e00-0104-11f1-b3e5-3baef31a9f41"
+    },
+    {
+      "scope": "media-repair-1d25a850-0104-11f1-9214-79df0ff35f74",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/1d25a850-0104-11f1-9214-79df0ff35f74"
+    },
+    {
+      "scope": "media-repair-0613dbc0-0104-11f1-88f7-7f9284b4d012",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/0613dbc0-0104-11f1-88f7-7f9284b4d012"
+    },
+    {
+      "scope": "media-repair-544e49b0-96f8-11ef-9f57-b543c5e11287",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/544e49b0-96f8-11ef-9f57-b543c5e11287"
+    },
+    {
+      "scope": "media-repair-8e86f160-f6ca-11f0-b3df-491cc5cebe6d",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/8e86f160-f6ca-11f0-b3df-491cc5cebe6d"
+    },
+    {
+      "scope": "media-repair-7449dde0-f6ca-11f0-9bb4-df04825c463a",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/7449dde0-f6ca-11f0-9bb4-df04825c463a"
+    },
+    {
+      "scope": "media-repair-c13f6400-db25-11f0-b5eb-792a7e5d5bd0",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/c13f6400-db25-11f0-b5eb-792a7e5d5bd0"
+    },
+    {
+      "scope": "media-repair-8f404bf0-c2b8-11f0-9a18-c5f58b3d5a20",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/8f404bf0-c2b8-11f0-9a18-c5f58b3d5a20"
+    },
+    {
+      "scope": "media-repair-f2bc6c70-c780-11f0-9495-0b38c1028438",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/f2bc6c70-c780-11f0-9495-0b38c1028438"
+    },
+    {
+      "scope": "media-repair-18011000-2ef5-11f1-aeaf-f1ffd9abf341",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/18011000-2ef5-11f1-aeaf-f1ffd9abf341"
+    },
+    {
+      "scope": "media-repair-c0461e30-2471-11f1-a2cd-7346d7d674ed",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/c0461e30-2471-11f1-a2cd-7346d7d674ed"
+    },
+    {
+      "scope": "media-repair-6e4defa0-0104-11f1-8224-0f5332f213a2--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/6e4defa0-0104-11f1-8224-0f5332f213a2"
+    },
+    {
+      "scope": "media-repair-6eceacd0-0104-11f1-83e8-61ddcbd8935a--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/6eceacd0-0104-11f1-83e8-61ddcbd8935a"
+    },
+    {
+      "scope": "media-repair-72f632c0-0104-11f1-b8f1-7d0df751c976--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/72f632c0-0104-11f1-b8f1-7d0df751c976"
+    },
+    {
+      "scope": "media-health-repair-d558df60-17ad-11ef-bbef-f9f31f246e31",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/d558df60-17ad-11ef-bbef-f9f31f246e31"
+    },
+    {
+      "scope": "media-health-repair-d42b0310-1db4-11ef-a40d-e35b90ee2662",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/d42b0310-1db4-11ef-a40d-e35b90ee2662"
+    },
+    {
+      "scope": "media-health-repair-fb4adc90-1b6e-11ef-965d-39570f98fac7",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/fb4adc90-1b6e-11ef-965d-39570f98fac7"
+    },
+    {
+      "scope": "media-health-repair-c833c240-1754-11ef-abbe-5b0fb8fdcca2",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/c833c240-1754-11ef-abbe-5b0fb8fdcca2"
+    },
+    {
+      "scope": "media-health-repair-e80c9d80-1755-11ef-b441-4f1f888673b9",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/e80c9d80-1755-11ef-b441-4f1f888673b9"
+    },
+    {
+      "scope": "media-health-repair-35dd0e10-1b6d-11ef-b591-a3b05f086a72",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/35dd0e10-1b6d-11ef-b591-a3b05f086a72"
     }
   ],
   "errorsTruncated": 0,
-  "apiRequests": 165,
-  "archiveDiscovered": [
-    {
-      "id": "6f5a2f80-73ad-11ec-9ec7-b3446a8e9fb6",
-      "type": "movie",
-      "name": "The Ravine"
-    },
-    {
-      "id": "6bae9190-3068-11ee-a74c-49fd4305e8a6",
-      "type": "movie",
-      "name": "Teenage Mutant Ninja Turtles: Mutant Mayhem"
-    },
-    {
-      "id": "6bb053b0-8cd4-11ed-832a-b31daf724666",
-      "type": "movie",
-      "name": "The Menu"
-    },
-    {
-      "id": "6c076860-6374-11ec-8931-db33d247da2c",
-      "type": "movie",
-      "name": "Rumble"
-    },
-    {
-      "id": "6d3e3510-4bfd-11ef-baa4-012a79ca1cd3",
-      "type": "movie",
-      "name": "Siren"
-    },
-    {
-      "id": "6d4218d0-74c4-11ed-97b2-a9c9d0fde7a0",
-      "type": "movie",
-      "name": "Savage Salvation"
-    },
-    {
-      "id": "8900de50-4007-11ee-b8d1-410f5325af40",
-      "type": "series",
-      "name": "Delivery Man"
-    }
-  ],
-  "finishedAt": "2026-12-08T12:25:06.217Z"
+  "apiRequests": 471,
+  "finishedAt": "2026-12-08T19:06:35.219Z"
 }
