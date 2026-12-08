@@ -1,17 +1,17 @@
 {
-  "startedAt": "2026-12-07T09:02:35.285Z",
+  "startedAt": "2026-12-08T02:39:07.509Z",
   "runTimeLimitMinutes": 30,
-  "runDeadlineAt": "2026-12-07T09:32:32.676Z",
+  "runDeadlineAt": "2026-12-08T03:09:04.997Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 1735964,
+  "remainingRunMsAtFinish": 1735685,
   "imageMirroringSkipped": true,
-  "originalCount": 8641,
-  "finalCount": 8641,
+  "originalCount": 8649,
+  "finalCount": 8649,
   "requestedSyncMode": "ARTWORK",
   "effectiveSyncMode": "ARTWORK",
-  "backfillQueueTotal": 251,
-  "backfillBacklogRemaining": 251,
+  "backfillQueueTotal": 254,
+  "backfillBacklogRemaining": 254,
   "backfillBlockedTotal": 11,
   "backfillActiveSeries": null,
   "backfillSeriesCompletedThisRun": [],
@@ -73,12 +73,21 @@
   "operatorMoviesRejectedNoOperatorLink": 0,
   "operatorLinksFound": 0,
   "operatorClassificationsRemoved": 0,
-  "duplicateCatalogItemsMerged": 0,
+  "duplicateCatalogItemsMerged": 11,
   "iranianSeriesDiagnostics": [],
   "iranianLinkProbeDiagnostics": [],
   "operatorDiagnostics": [],
   "seriesEpisodeDiagnostics": [],
   "catalogEpisodeGapDiagnostics": [
+    {
+      "seriesId": "8687cf20-81fd-11ed-bf19-3b021fdc1f3f",
+      "title": "تام کلنسی: جک رایان",
+      "missing": [],
+      "pendingEpisodeCount": 10,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
     {
       "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
       "title": "كله گنده ها",
@@ -89,10 +98,28 @@
       "isAiring": false
     },
     {
-      "seriesId": "8779d530-212e-11ed-a7e2-136616b56fe2",
-      "title": "وکیل ووی خارق‌العاده",
+      "seriesId": "c7c308f0-4f0e-11ee-bbaa-c563d97e147e",
+      "title": "ددوود",
       "missing": [],
-      "pendingEpisodeCount": 6,
+      "pendingEpisodeCount": 22,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "c816d6e0-1956-11ed-87bb-0f36c41d0455",
+      "title": "بازم نیت دیر می‌رسه",
+      "missing": [],
+      "pendingEpisodeCount": 16,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": true
+    },
+    {
+      "seriesId": "c82a1e10-3f58-11ee-b448-f3e23efaa071",
+      "title": "آدم ما گم شده",
+      "missing": [],
+      "pendingEpisodeCount": 3,
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
       "isAiring": false
@@ -1029,38 +1056,11 @@
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
       "isAiring": false
-    },
-    {
-      "seriesId": "b6e14590-4171-11f1-b8ad-97209dbcf9e6",
-      "title": "اشرف رویا",
-      "missing": [],
-      "pendingEpisodeCount": 1,
-      "publicationStatus": "published",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "b6174500-e624-11f0-a6ea-e9b30764307f",
-      "title": "خانه جغد",
-      "missing": [],
-      "pendingEpisodeCount": 7,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "3ab2a280-4de3-11f1-ae4e-fbfa0fb2c169",
-      "title": "غسال",
-      "missing": [],
-      "pendingEpisodeCount": 6,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": true
     }
   ],
   "episodesDiscovered": 0,
   "episodeGroupsAdded": 0,
-  "episodeArtworkCandidates": 463,
+  "episodeArtworkCandidates": 469,
   "episodeArtworkSeriesChecked": 40,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
@@ -1075,7 +1075,7 @@
   "skippedByBudget": 0,
   "imagesMirrored": 0,
   "imageMirrorErrors": 0,
-  "episodeFramesGenerated": 0,
+  "episodeFramesGenerated": 87,
   "episodeFrameErrors": 0,
   "seriesKeptVisibleDuringBackfill": 0,
   "seriesRestoredByMonotonicGuard": 3,
@@ -1104,75 +1104,87 @@
   "removedWithoutFreeLinks": 0,
   "errors": [
     {
-      "scope": "episode-artwork-08447d70-9b7e-11eb-8510-7d24d94903ac",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/08447d70-9b7e-11eb-8510-7d24d94903ac?affiliate=1"
+      "scope": "tmdb-episode-still-53d81a30-b05b-11f0-a0f0-7303548a05ce-1-11",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/301373/season/1/episode/11?language=en-US"
     },
     {
-      "scope": "episode-artwork-2a00d500-3eed-11e8-bbc0-ef914c209838",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/2a00d500-3eed-11e8-bbc0-ef914c209838?affiliate=1"
+      "scope": "tmdb-episode-still-53d81a30-b05b-11f0-a0f0-7303548a05ce-1-10",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/301373/season/1/episode/10?language=en-US"
     },
     {
-      "scope": "tmdb-episode-still-d37fbe40-6009-11ed-b713-8d57f0175080-5-20",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/64198/season/5/episode/20?language=en-US"
+      "scope": "tmdb-episode-still-53d81a30-b05b-11f0-a0f0-7303548a05ce-1-9",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/301373/season/1/episode/9?language=en-US"
     },
     {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-10",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/10?language=en-US"
+      "scope": "tmdb-episode-still-53d81a30-b05b-11f0-a0f0-7303548a05ce-1-8",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/301373/season/1/episode/8?language=en-US"
     },
     {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-9",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/9?language=en-US"
+      "scope": "episode-artwork-80b491f0-271a-11eb-b369-052dfd02ff1a",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/80b491f0-271a-11eb-b369-052dfd02ff1a?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-8",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/8?language=en-US"
+      "scope": "episode-artwork-84d22220-5f0f-11eb-98ca-adc674f51d6c",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/84d22220-5f0f-11eb-98ca-adc674f51d6c?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-7",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/7?language=en-US"
+      "scope": "tmdb-episode-still-b8dca690-ff19-11ee-a60e-358b3a27dc1a-2-12",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/207468/season/2/episode/12?language=en-US"
     },
     {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-6",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/6?language=en-US"
+      "scope": "tmdb-episode-still-b8dca690-ff19-11ee-a60e-358b3a27dc1a-2-11",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/207468/season/2/episode/11?language=en-US"
     },
     {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-5",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/5?language=en-US"
+      "scope": "tmdb-episode-still-b8dca690-ff19-11ee-a60e-358b3a27dc1a-2-10",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/207468/season/2/episode/10?language=en-US"
     },
     {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-4",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/4?language=en-US"
+      "scope": "tmdb-episode-still-b8dca690-ff19-11ee-a60e-358b3a27dc1a-2-9",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/207468/season/2/episode/9?language=en-US"
     },
     {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-3",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/3?language=en-US"
+      "scope": "tmdb-episode-still-b8dca690-ff19-11ee-a60e-358b3a27dc1a-2-8",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/207468/season/2/episode/8?language=en-US"
     },
     {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-2",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/2?language=en-US"
+      "scope": "tmdb-episode-still-b8dca690-ff19-11ee-a60e-358b3a27dc1a-2-7",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/207468/season/2/episode/7?language=en-US"
     },
     {
-      "scope": "tmdb-episode-still-572a94f0-8a69-11eb-a75e-ad0fee08416c-4-1",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/73021/season/4/episode/1?language=en-US"
+      "scope": "tmdb-episode-still-b8dca690-ff19-11ee-a60e-358b3a27dc1a-2-6",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/207468/season/2/episode/6?language=en-US"
     },
     {
-      "scope": "tmdb-episode-still-7385b840-f150-11ec-b8bf-3508dbd224d1-3-13",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/2723/season/3/episode/13?language=en-US"
+      "scope": "tmdb-episode-still-b8dca690-ff19-11ee-a60e-358b3a27dc1a-2-5",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/207468/season/2/episode/5?language=en-US"
     },
     {
-      "scope": "tmdb-episode-still-7385b840-f150-11ec-b8bf-3508dbd224d1-3-12",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/2723/season/3/episode/12?language=en-US"
+      "scope": "tmdb-episode-still-b8dca690-ff19-11ee-a60e-358b3a27dc1a-2-4",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/207468/season/2/episode/4?language=en-US"
     },
     {
-      "scope": "episode-artwork-86289f40-0103-11f1-81c9-af52d5814131",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/86289f40-0103-11f1-81c9-af52d5814131?affiliate=1"
+      "scope": "tmdb-episode-still-b8dca690-ff19-11ee-a60e-358b3a27dc1a-2-3",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/207468/season/2/episode/3?language=en-US"
     },
     {
-      "scope": "operator-classification-ccf41cc0-57dd-11ea-9664-5df180075e7f--operator",
-      "message": "پاسخ ناموفق API برای https://api.themoviedb.org/3/movie/266236?language=en-US"
+      "scope": "tmdb-episode-still-b8dca690-ff19-11ee-a60e-358b3a27dc1a-2-2",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/207468/season/2/episode/2?language=en-US"
+    },
+    {
+      "scope": "episode-artwork-c2a92640-d1b4-11ef-bc92-859265d622d0",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/c2a92640-d1b4-11ef-bc92-859265d622d0?affiliate=1"
+    },
+    {
+      "scope": "episode-artwork-c63e6810-386d-11ef-863c-091635ebc05e",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/c63e6810-386d-11ef-863c-091635ebc05e?affiliate=1"
+    },
+    {
+      "scope": "episode-artwork-09070160-3a34-11e8-976b-cbc7d564706f",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/09070160-3a34-11e8-976b-cbc7d564706f?affiliate=1"
     }
   ],
   "errorsTruncated": 0,
   "apiRequests": 244,
-  "finishedAt": "2026-12-07T09:03:36.712Z"
+  "finishedAt": "2026-12-08T02:40:09.312Z"
 }
