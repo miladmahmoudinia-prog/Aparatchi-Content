@@ -1,17 +1,17 @@
 {
-  "startedAt": "2026-12-09T13:32:52.477Z",
+  "startedAt": "2026-12-10T04:32:07.604Z",
   "runTimeLimitMinutes": 12,
-  "runDeadlineAt": "2026-12-09T13:44:49.839Z",
+  "runDeadlineAt": "2026-12-10T04:44:04.939Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 349190,
+  "remainingRunMsAtFinish": 432016,
   "imageMirroringSkipped": true,
-  "originalCount": 8662,
-  "finalCount": 8678,
+  "originalCount": 8669,
+  "finalCount": 8683,
   "requestedSyncMode": "ARCHIVE",
   "effectiveSyncMode": "ARCHIVE",
-  "backfillQueueTotal": 258,
-  "backfillBacklogRemaining": 257,
+  "backfillQueueTotal": 259,
+  "backfillBacklogRemaining": 259,
   "backfillBlockedTotal": 11,
   "backfillActiveSeries": null,
   "backfillSeriesCompletedThisRun": [],
@@ -48,7 +48,7 @@
     },
     "archive-series": {
       "limit": 90,
-      "used": 34,
+      "used": 10,
       "exhausted": false
     }
   },
@@ -56,7 +56,7 @@
   "moviePagesProcessed": 2,
   "movieTitlesProcessed": 70,
   "seriesPagesProcessed": 0,
-  "seriesTitlesProcessed": 4,
+  "seriesTitlesProcessed": 1,
   "airingSeriesCandidates": 0,
   "airingSeriesChecked": 0,
   "airingSeriesUpdated": 0,
@@ -64,11 +64,11 @@
   "incompleteSeriesRepaired": 0,
   "incompleteSeriesStillMissing": 0,
   "seriesHiddenUntilComplete": 1,
-  "seriesPublishedAfterCompletion": 3,
+  "seriesPublishedAfterCompletion": 0,
   "airingSeriesKeptPublished": 0,
   "seriesAwaitingArchiveAudit": 0,
   "iranianSeriesProcessed": 0,
-  "episodesProcessed": 34,
+  "episodesProcessed": 10,
   "iranianSeriesPagesProcessed": 0,
   "iranianSeriesCandidates": 0,
   "iranianSeriesAddedOrUpdated": 0,
@@ -89,33 +89,6 @@
   "iranianLinkProbeDiagnostics": [],
   "operatorDiagnostics": [],
   "seriesEpisodeDiagnostics": [
-    {
-      "seriesId": "89328340-d841-11ed-aefb-15fd750d2036",
-      "title": "یوریکا!",
-      "source": "backfill",
-      "discoveredEpisodeCount": 20,
-      "catalogEpisodeCount": 20,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "88d6a620-0ea7-11ed-93da-4b79b3f460ac",
-      "title": "دروغگوهای کوچولوی زیبا: گناه اصلی",
-      "source": "backfill",
-      "discoveredEpisodeCount": 7,
-      "catalogEpisodeCount": 7,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "8794c0a0-ee46-11ed-a91b-59f0c1d26ba3",
-      "title": "شاهماران",
-      "source": "backfill",
-      "discoveredEpisodeCount": 7,
-      "catalogEpisodeCount": 7,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
     {
       "seriesId": "88b278b0-1c20-11eb-abc4-a7cb7417838e",
       "title": "بتمن: مجموعه انیمیشنی",
@@ -320,7 +293,14 @@
           "episodeNumber": 4
         }
       ],
-      "rejectedEpisodes": []
+      "rejectedEpisodes": [
+        {
+          "id": "cf939480-7ebc-11ed-87f5-7383b6822af1",
+          "seasonNumber": 1,
+          "episodeNumber": 15,
+          "reason": "no-usable-links"
+        }
+      ]
     }
   ],
   "catalogEpisodeGapDiagnostics": [
@@ -341,6 +321,24 @@
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
       "isAiring": false
+    },
+    {
+      "seriesId": "bd5e0c80-51ff-11ed-a023-95da4eacd04b",
+      "title": "دشمن ناشناخته",
+      "missing": [],
+      "pendingEpisodeCount": 7,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": true
+    },
+    {
+      "seriesId": "bf1293a0-bb9c-11ee-aafa-f1d0b9aa9d5d",
+      "title": "روح‌ های مبارز",
+      "missing": [],
+      "pendingEpisodeCount": 3,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": true
     },
     {
       "seriesId": "c005b0e0-26c9-11ed-89c4-1371f5f9ef2d",
@@ -1283,36 +1281,18 @@
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
       "isAiring": false
-    },
-    {
-      "seriesId": "6996b3d0-ac5a-11f0-a931-a1d81d500772",
-      "title": "نروی آدمکش",
-      "missing": [],
-      "pendingEpisodeCount": 1,
-      "publicationStatus": "published",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "28f26bb0-64c7-11f1-8134-d1df61657cb5",
-      "title": "دنیای ما",
-      "missing": [],
-      "pendingEpisodeCount": 7,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
     }
   ],
-  "episodesDiscovered": 118,
-  "episodeGroupsAdded": 24,
+  "episodesDiscovered": 84,
+  "episodeGroupsAdded": 0,
   "episodeArtworkCandidates": 0,
   "episodeArtworkSeriesChecked": 0,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
-  "episodesRejectedNoLinks": 0,
+  "episodesRejectedNoLinks": 1,
   "moviesAddedOrUpdated": 70,
-  "seriesAddedOrUpdated": 4,
-  "affiliateRequests": 104,
+  "seriesAddedOrUpdated": 1,
+  "affiliateRequests": 80,
   "affiliateCacheHits": 0,
   "affiliateNotFound": 0,
   "rateLimitHits": 0,
@@ -1321,7 +1301,7 @@
   "imagesMirrored": 0,
   "imageMirrorErrors": 0,
   "episodeFramesGenerated": 0,
-  "episodeFrameErrors": 3,
+  "episodeFrameErrors": 0,
   "seriesKeptVisibleDuringBackfill": 0,
   "seriesRestoredByMonotonicGuard": 3,
   "peopleEnrichmentCandidates": 0,
@@ -1347,103 +1327,80 @@
   "mediaHealthUnknown": 0,
   "mediaHealthRecovered": 0,
   "removedWithoutFreeLinks": 0,
-  "errors": [
-    {
-      "scope": "episode-frame-89328340-d841-11ed-aefb-15fd750d2036-20",
-      "message": "spawn ffmpeg ENOENT"
-    },
-    {
-      "scope": "episode-frame-88d6a620-0ea7-11ed-93da-4b79b3f460ac-7",
-      "message": "spawn ffmpeg ENOENT"
-    },
-    {
-      "scope": "episode-frame-8794c0a0-ee46-11ed-a91b-59f0c1d26ba3-8",
-      "message": "spawn ffmpeg ENOENT"
-    }
-  ],
+  "errors": [],
   "errorsTruncated": 0,
-  "apiRequests": 219,
+  "apiRequests": 165,
   "archiveDiscovered": [
     {
-      "id": "609791f0-3499-11ee-a5d1-692cc25f5c98",
+      "id": "58522850-face-11ed-837c-05546549a68e",
       "type": "movie",
-      "name": "Meg 2: The Trench"
+      "name": "Love Again"
     },
     {
-      "id": "61079a80-f9d5-11ee-a562-1de07f2716f8",
+      "id": "58708220-38e6-11ee-9d22-e397ca0544de",
       "type": "movie",
-      "name": "The Three Musketeers: Milady"
+      "name": "The Adults"
     },
     {
-      "id": "61391410-3393-11ee-b959-e724be859493",
+      "id": "58d972d0-787e-11ed-90ba-4ff7f18c0f77",
       "type": "movie",
-      "name": "Custody"
+      "name": "Night at the Museum: Kahmunrah Rises Again"
     },
     {
-      "id": "61a49af0-053c-11ef-8e4c-97a5c40950f5",
+      "id": "59105b60-09fc-11ed-be88-d1c9a170b7d7",
       "type": "movie",
-      "name": "Aftermath"
+      "name": "The Gray Man"
     },
     {
-      "id": "61b25100-1a4b-11ed-b5e1-8d3e4ec2d01c",
+      "id": "59d847f0-4bfb-11ef-97a7-3b33672a5de8",
       "type": "movie",
-      "name": "Day Shift"
+      "name": "Just Super"
     },
     {
-      "id": "62d754e0-d398-11ed-921e-efe49b1fd107",
+      "id": "5a7f5240-c258-11ec-9896-a339f6f76030",
       "type": "movie",
-      "name": "Rock Dog 3: Battle the Beat"
+      "name": "Ambulance"
     },
     {
-      "id": "5c8a4230-5be6-11ec-b38c-4b2ec7944abd",
+      "id": "5b479870-3eb8-11eb-b728-b3962fec700a",
       "type": "movie",
-      "name": "Encounter"
+      "name": "Tangled"
     },
     {
-      "id": "5ca824c0-5df5-11ee-bd9a-a961a52336db",
+      "id": "5b677850-44be-11ee-94ab-f5aa5468bc63",
       "type": "movie",
-      "name": "The Swan"
+      "name": "Retribution"
     },
     {
-      "id": "5d20e0d0-620c-11ed-b744-018a73589ae5",
+      "id": "5bdc98c0-9713-11ed-8f23-a7389d6b8e32",
       "type": "movie",
-      "name": "Lost Bullet 2"
+      "name": "Dog Gone"
     },
     {
-      "id": "5e6e77a0-b01b-11ec-93f8-83e354336635",
+      "id": "53f2ba80-6367-11ed-8be0-0fd0423dcaf2",
       "type": "movie",
-      "name": "The Batman"
+      "name": "Poker Face"
     },
     {
-      "id": "5eb9fd80-1e4c-11ee-b2cb-c9b0eed6924e",
+      "id": "53f875c0-f256-11ed-b0a6-afbef3b73d80",
       "type": "movie",
-      "name": "Pets United"
+      "name": "The Best Man"
     },
     {
-      "id": "5efb0610-a409-11eb-88b6-611cacaa0286",
+      "id": "5402a210-8a8d-11ed-a27a-ab03c6e85539",
       "type": "movie",
-      "name": "Space Dogs: Tropical Adventure"
+      "name": "Puss in Boots: The Last Wish"
     },
     {
-      "id": "5f6e6f30-2d62-11ee-af57-4939f6c41422",
+      "id": "56e167d0-73be-11ed-9d2b-632d31ec4d1e",
       "type": "movie",
-      "name": "Hidden Strike"
+      "name": "A Man of Action"
     },
     {
-      "id": "5f884890-65a1-11ec-ab96-2db6ea805eeb",
+      "id": "57193190-5dc3-11ec-8959-25cff309dc7f",
       "type": "movie",
-      "name": "Don't Look Up"
-    },
-    {
-      "id": "88d6a620-0ea7-11ed-93da-4b79b3f460ac",
-      "type": "series",
-      "name": "Pretty Little Liars: Original Sin"
-    },
-    {
-      "id": "8794c0a0-ee46-11ed-a91b-59f0c1d26ba3",
-      "type": "series",
-      "name": "Shahmaran"
+      "name": "Around the World in 80 Days"
     }
   ],
-  "finishedAt": "2026-12-09T13:39:00.649Z"
+  "finishedAt": "2026-12-10T04:36:52.923Z"
 }
