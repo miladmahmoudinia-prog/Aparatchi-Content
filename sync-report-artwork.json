@@ -1,17 +1,17 @@
 {
-  "startedAt": "2026-12-10T23:37:22.871Z",
+  "startedAt": "2026-12-11T15:54:33.910Z",
   "runTimeLimitMinutes": 30,
-  "runDeadlineAt": "2026-12-11T00:07:21.133Z",
+  "runDeadlineAt": "2026-12-11T16:24:31.439Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 1758486,
+  "remainingRunMsAtFinish": 1748980,
   "imageMirroringSkipped": true,
-  "originalCount": 8674,
-  "finalCount": 8674,
+  "originalCount": 8678,
+  "finalCount": 8678,
   "requestedSyncMode": "ARTWORK",
   "effectiveSyncMode": "ARTWORK",
-  "backfillQueueTotal": 260,
-  "backfillBacklogRemaining": 260,
+  "backfillQueueTotal": 261,
+  "backfillBacklogRemaining": 261,
   "backfillBlockedTotal": 11,
   "backfillActiveSeries": null,
   "backfillSeriesCompletedThisRun": [],
@@ -73,7 +73,7 @@
   "operatorMoviesRejectedNoOperatorLink": 0,
   "operatorLinksFound": 0,
   "operatorClassificationsRemoved": 0,
-  "duplicateCatalogItemsMerged": 7,
+  "duplicateCatalogItemsMerged": 8,
   "iranianSeriesDiagnostics": [],
   "iranianLinkProbeDiagnostics": [],
   "operatorDiagnostics": [],
@@ -83,7 +83,7 @@
       "seriesId": "88b278b0-1c20-11eb-abc4-a7cb7417838e",
       "title": "بتمن: مجموعه انیمیشنی",
       "missing": [],
-      "pendingEpisodeCount": 49,
+      "pendingEpisodeCount": 45,
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
       "isAiring": false
@@ -93,6 +93,15 @@
       "title": "كله گنده ها",
       "missing": [],
       "pendingEpisodeCount": 4,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "b8c41030-560b-11ee-99ce-47fe436828ce",
+      "title": "گرگ",
+      "missing": [],
+      "pendingEpisodeCount": 28,
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
       "isAiring": false
@@ -1047,20 +1056,11 @@
       "publicationStatus": "published",
       "archiveAuditStatus": "checked",
       "isAiring": false
-    },
-    {
-      "seriesId": "8de52c80-538f-11f1-8cf0-93307ecf8ddb",
-      "title": "افسانه سرباز آشپزخانه",
-      "missing": [],
-      "pendingEpisodeCount": 1,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
     }
   ],
   "episodesDiscovered": 0,
   "episodeGroupsAdded": 0,
-  "episodeArtworkCandidates": 486,
+  "episodeArtworkCandidates": 491,
   "episodeArtworkSeriesChecked": 40,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
@@ -1088,7 +1088,7 @@
   "peopleEnrichmentFromTmdb": 0,
   "peopleEnrichmentFromImdb": 0,
   "peopleAdded": 0,
-  "tmdbRequests": 122,
+  "tmdbRequests": 212,
   "imdbRequests": 0,
   "mediaRepairCandidates": 0,
   "mediaRepairChecked": 0,
@@ -1104,19 +1104,23 @@
   "removedWithoutFreeLinks": 0,
   "errors": [
     {
-      "scope": "episode-artwork-9572f670-ff9d-11f0-a247-0b500cc29ec0",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/9572f670-ff9d-11f0-a247-0b500cc29ec0?affiliate=1"
+      "scope": "episode-artwork-bb3ea580-0102-11f1-afce-0767768a0f4a",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/bb3ea580-0102-11f1-afce-0767768a0f4a?affiliate=1"
     },
     {
-      "scope": "episode-artwork-ff801d40-0101-11f1-b67b-534cc8314655",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/ff801d40-0101-11f1-b67b-534cc8314655?affiliate=1"
+      "scope": "episode-artwork-bc1c20c0-0102-11f1-8238-11a6ffb1b0bd",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/bc1c20c0-0102-11f1-8238-11a6ffb1b0bd?affiliate=1"
     },
     {
-      "scope": "episode-artwork-db5eb5c0-5aa9-11ed-81c4-bb6203c8c14f",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/db5eb5c0-5aa9-11ed-81c4-bb6203c8c14f?affiliate=1"
+      "scope": "tmdb-episode-still-41f10cf0-c0ac-11ed-89f6-67eb03123d9b-3-24",
+      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/2660/season/3/episode/24?language=en-US"
+    },
+    {
+      "scope": "operator-classification-ccf41cc0-57dd-11ea-9664-5df180075e7f--operator",
+      "message": "پاسخ ناموفق API برای https://api.themoviedb.org/3/movie/266236?language=en-US"
     }
   ],
   "errorsTruncated": 0,
-  "apiRequests": 162,
-  "finishedAt": "2026-12-10T23:38:02.647Z"
+  "apiRequests": 252,
+  "finishedAt": "2026-12-11T15:55:22.459Z"
 }
