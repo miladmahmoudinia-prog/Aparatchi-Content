@@ -1,15 +1,15 @@
 {
-  "startedAt": "2026-12-12T00:14:30.659Z",
-  "runTimeLimitMinutes": 10,
-  "runDeadlineAt": "2026-12-12T00:24:29.058Z",
+  "startedAt": "2026-12-12T04:28:51.344Z",
+  "runTimeLimitMinutes": 12,
+  "runDeadlineAt": "2026-12-12T04:40:49.242Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 583201,
+  "remainingRunMsAtFinish": 409421,
   "imageMirroringSkipped": true,
   "originalCount": 8683,
-  "finalCount": 8683,
-  "requestedSyncMode": "IRANIAN",
-  "effectiveSyncMode": "IRANIAN",
+  "finalCount": 8694,
+  "requestedSyncMode": "ARCHIVE",
+  "effectiveSyncMode": "ARCHIVE",
   "backfillQueueTotal": 261,
   "backfillBacklogRemaining": 261,
   "backfillBlockedTotal": 11,
@@ -41,17 +41,22 @@
   "recentSeriesProcessed": 0,
   "recentSeriesDeferredByArchiveQueue": 0,
   "affiliateRequestScopes": {
-    "iranian-series": {
-      "limit": 240,
-      "used": 1,
+    "archive-movies": {
+      "limit": 70,
+      "used": 70,
+      "exhausted": true
+    },
+    "archive-series": {
+      "limit": 90,
+      "used": 17,
       "exhausted": false
     }
   },
-  "skippedByScopedBudget": 0,
-  "moviePagesProcessed": 0,
-  "movieTitlesProcessed": 0,
+  "skippedByScopedBudget": 1,
+  "moviePagesProcessed": 2,
+  "movieTitlesProcessed": 70,
   "seriesPagesProcessed": 0,
-  "seriesTitlesProcessed": 0,
+  "seriesTitlesProcessed": 2,
   "airingSeriesCandidates": 0,
   "airingSeriesChecked": 0,
   "airingSeriesUpdated": 0,
@@ -62,9 +67,9 @@
   "seriesPublishedAfterCompletion": 0,
   "airingSeriesKeptPublished": 0,
   "seriesAwaitingArchiveAudit": 0,
-  "iranianSeriesProcessed": 1,
-  "episodesProcessed": 1,
-  "iranianSeriesPagesProcessed": 5,
+  "iranianSeriesProcessed": 0,
+  "episodesProcessed": 17,
+  "iranianSeriesPagesProcessed": 0,
   "iranianSeriesCandidates": 0,
   "iranianSeriesAddedOrUpdated": 0,
   "iranianSeriesRejectedNotIranian": 0,
@@ -80,99 +85,165 @@
   "operatorLinksFound": 0,
   "operatorClassificationsRemoved": 0,
   "duplicateCatalogItemsMerged": 0,
-  "iranianSeriesDiagnostics": [
-    {
-      "id": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
-      "title": "كله گنده ها",
-      "result": "no-progress-existing",
-      "reason": "added-or-updated",
-      "addedEpisodes": 0,
-      "remainingEpisodeCount": 4,
-      "retryLater": false,
-      "newlyPublished": false,
-      "discovery": "existing-incomplete-first"
-    }
-  ],
-  "iranianLinkProbeDiagnostics": [
-    {
-      "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
-      "seriesTitle": "كله گنده ها",
-      "episodeId": "b49ef880-74a5-11e9-822d-97cb65c65181",
-      "seasonNumber": 1,
-      "episodeNumber": 2,
-      "recordCount": 8,
-      "directCount": 5,
-      "portalCount": 0,
-      "hosts": [
-        "upera.shop",
-        "aparatchi.upera.tv",
-        "plus.upera.tv"
-      ],
-      "tiers": {
-        "paid": 1,
-        "free": 7
-      },
-      "typeCounts": {
-        "link": 1,
-        "traffic": 5,
-        "player": 1,
-        "vod": 1
-      },
-      "amounts": [
-        "2,000",
-        "0"
-      ],
-      "titleSamples": [
-        "همه کیفیت‌ها",
-        "کیفیت 480",
-        "کیفیت 720",
-        "کیفیت 1080",
-        "کیفیت HQ_1080",
-        "HLS",
-        "لینک پلیر (لینک پخش آنلاین و یا جهت IFRAME)",
-        "لینک آپرا پلاس (فروش اشتراکی)"
-      ],
-      "ussdKinds": [],
-      "recordKeys": [
-        "type",
-        "link",
-        "size",
-        "ussd_link",
-        "title",
-        "amount",
-        "_group_hint",
-        "_panel_verified",
-        "_traffic_oo"
-      ],
-      "mediaGroupCount": 1,
-      "mediaFileCount": 5,
-      "hasStreamUrl": true
-    }
-  ],
+  "iranianSeriesDiagnostics": [],
+  "iranianLinkProbeDiagnostics": [],
   "operatorDiagnostics": [],
   "seriesEpisodeDiagnostics": [
     {
-      "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
-      "title": "كله گنده ها",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 5,
-      "catalogEpisodeCount": 1,
+      "seriesId": "8794c0a0-ee46-11ed-a91b-59f0c1d26ba3",
+      "title": "شاهماران",
+      "source": "backfill",
+      "discoveredEpisodeCount": 7,
+      "catalogEpisodeCount": 7,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "88b278b0-1c20-11eb-abc4-a7cb7417838e",
+      "title": "بتمن: مجموعه انیمیشنی",
+      "source": "backfill",
+      "discoveredEpisodeCount": 84,
+      "catalogEpisodeCount": 49,
       "missing": [
         {
           "seasonNumber": 1,
+          "episodeNumber": 15
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 51
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 52
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 53
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 54
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 55
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 56
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 57
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 58
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 59
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 60
+        },
+        {
+          "seasonNumber": 2,
           "episodeNumber": 1
         },
         {
-          "seasonNumber": 1,
+          "seasonNumber": 2,
+          "episodeNumber": 2
+        },
+        {
+          "seasonNumber": 2,
           "episodeNumber": 3
         },
         {
-          "seasonNumber": 1,
+          "seasonNumber": 2,
           "episodeNumber": 4
         },
         {
-          "seasonNumber": 1,
+          "seasonNumber": 2,
           "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 6
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 7
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 8
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 9
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 10
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 1
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 2
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 6
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 7
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 8
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 9
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 10
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 1
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 2
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 4
         }
       ],
       "rejectedEpisodes": []
@@ -180,19 +251,19 @@
   ],
   "catalogEpisodeGapDiagnostics": [
     {
-      "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
-      "title": "كله گنده ها",
+      "seriesId": "88b278b0-1c20-11eb-abc4-a7cb7417838e",
+      "title": "بتمن: مجموعه انیمیشنی",
       "missing": [],
-      "pendingEpisodeCount": 4,
+      "pendingEpisodeCount": 35,
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
       "isAiring": false
     },
     {
-      "seriesId": "88b278b0-1c20-11eb-abc4-a7cb7417838e",
-      "title": "بتمن: مجموعه انیمیشنی",
+      "seriesId": "0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
+      "title": "كله گنده ها",
       "missing": [],
-      "pendingEpisodeCount": 45,
+      "pendingEpisodeCount": 4,
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
       "isAiring": false
@@ -1158,16 +1229,16 @@
       "isAiring": false
     }
   ],
-  "episodesDiscovered": 5,
-  "episodeGroupsAdded": 0,
+  "episodesDiscovered": 91,
+  "episodeGroupsAdded": 10,
   "episodeArtworkCandidates": 0,
   "episodeArtworkSeriesChecked": 0,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
   "episodesRejectedNoLinks": 0,
-  "moviesAddedOrUpdated": 0,
-  "seriesAddedOrUpdated": 1,
-  "affiliateRequests": 1,
+  "moviesAddedOrUpdated": 70,
+  "seriesAddedOrUpdated": 2,
+  "affiliateRequests": 87,
   "affiliateCacheHits": 0,
   "affiliateNotFound": 0,
   "rateLimitHits": 0,
@@ -1176,7 +1247,7 @@
   "imagesMirrored": 0,
   "imageMirrorErrors": 0,
   "episodeFramesGenerated": 0,
-  "episodeFrameErrors": 0,
+  "episodeFrameErrors": 1,
   "seriesKeptVisibleDuringBackfill": 0,
   "seriesRestoredByMonotonicGuard": 3,
   "peopleEnrichmentCandidates": 0,
@@ -1204,15 +1275,68 @@
   "removedWithoutFreeLinks": 0,
   "errors": [
     {
-      "scope": "iranian-panel-series-003d0bb0-2edb-11ee-96d0-7ffb24edcb32",
-      "message": "HTTP 404 برای https://panel-api.upera.tv/api/v1/owner/get/series/season/003d0bb0-2edb-11ee-96d0-7ffb24edcb32?page=1"
-    },
-    {
-      "scope": "iranian-incomplete-003d0bb0-2edb-11ee-96d0-7ffb24edcb32",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/003d0bb0-2edb-11ee-96d0-7ffb24edcb32?affiliate=1"
+      "scope": "episode-frame-88b278b0-1c20-11eb-abc4-a7cb7417838e-50",
+      "message": "spawn ffmpeg ENOENT"
     }
   ],
   "errorsTruncated": 0,
-  "apiRequests": 14,
-  "finishedAt": "2026-12-12T00:14:45.857Z"
+  "apiRequests": 181,
+  "archiveDiscovered": [
+    {
+      "id": "43599800-8e56-11ed-b3c3-cbfd9123e717",
+      "type": "movie",
+      "name": "The Pale Blue Eye"
+    },
+    {
+      "id": "439d2480-8354-11ec-a943-336fc972ab0c",
+      "type": "movie",
+      "name": "Ice Age Adventures of Buck"
+    },
+    {
+      "id": "43b90910-e034-11ed-aade-5b711e9bda18",
+      "type": "movie",
+      "name": "Renfield"
+    },
+    {
+      "id": "43befb00-38ef-11ee-ad50-bff4dca14139",
+      "type": "movie",
+      "name": "Cobweb"
+    },
+    {
+      "id": "459db410-7682-11ee-972c-f54a91c861e4",
+      "type": "movie",
+      "name": "LEGO Marvel Avengers: Code Red"
+    },
+    {
+      "id": "45c86e00-d02a-11ec-9953-a31100034ade",
+      "type": "movie",
+      "name": "The Bad Guys"
+    },
+    {
+      "id": "3f574c20-c2be-11ee-a257-abcdb98a1f61",
+      "type": "movie",
+      "name": "Hellhound"
+    },
+    {
+      "id": "404ccf20-1a32-11ee-9bf5-bb177c4c6fd1",
+      "type": "movie",
+      "name": "Indiana Jones and the Dial of Destiny"
+    },
+    {
+      "id": "40f95120-189d-11ed-be2f-d5d7aae4684d",
+      "type": "movie",
+      "name": "Luck"
+    },
+    {
+      "id": "41245b70-979a-11ee-aa90-0bf69dae46b2",
+      "type": "movie",
+      "name": "Wonka"
+    },
+    {
+      "id": "419538b0-c43c-11ee-af74-73ad6daa64fd",
+      "type": "movie",
+      "name": "The Animal Kingdom"
+    }
+  ],
+  "finishedAt": "2026-12-12T04:33:59.821Z"
 }
