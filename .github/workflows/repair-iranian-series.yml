@@ -76,6 +76,7 @@ jobs:
           rm -f .git/index.lock scripts/.sync-upera-iranian-repair-runtime.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/rebuild-client-catalog.mjs
           git add -A
           if git diff --cached --quiet; then
             echo "No Iranian episode repair changes."

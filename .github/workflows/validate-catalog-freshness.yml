@@ -1,0 +1,30 @@
+name: Validate catalog freshness fix
+on:
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/**'
+  push:
+    branches:
+      - 'fix/catalog-freshness-dec14'
+    paths:
+      - '.github/workflows/validate-catalog-freshness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: node --check scripts/sync-upera.mjs
+      - run: node --test scripts/tests/catalog-serialization-size.test.mjs
+      - name: Rebuild and validate real catalog without publishing
+        run: |
+          set -euo pipefail
+          node scripts/rebuild-client-catalog.mjs
+          node --input-type=module -e 'import fs from "node:fs"; import {createHash} from "node:crypto"; const b=fs.readFileSync("catalog.json"),m=JSON.parse(fs.readFileSync("catalog-manifest.json")),c=JSON.parse(b); if(b.length>=100*1024*1024||m.sizeBytes!==b.length||m.revision!==createHash("sha256").update(b).digest("hex"))throw Error("Invalid canonical size/hash"); console.log(JSON.stringify({bytes:b.length,titles:c.items.length,clientItems:m.clientItemCount}));'
