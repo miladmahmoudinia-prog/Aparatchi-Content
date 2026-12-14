@@ -9,7 +9,7 @@ on:
     paths:
       - '.github/workflows/sync-upera.yml'
   schedule:
-    - cron: '34 */2 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       movie_pages:
@@ -90,7 +90,6 @@ jobs:
           fi
 
       - name: Discover new movies and series first
-        if: github.event_name != 'push'
         id: normal_sync
         continue-on-error: true
         timeout-minutes: 15
@@ -162,6 +161,7 @@ jobs:
           fi
 
       - name: Purge broken Iranian queue residues
+        if: github.event_name != 'push'
         continue-on-error: true
         shell: bash
         run: |
@@ -170,6 +170,7 @@ jobs:
           node scripts/rebuild-client-catalog.mjs
 
       - name: Complete one Iranian series sequentially
+        if: github.event_name != 'push'
         id: iranian_sync
         timeout-minutes: 26
         continue-on-error: true

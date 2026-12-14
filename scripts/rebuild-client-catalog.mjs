@@ -20,6 +20,9 @@ for (const item of catalog.items) {
 }
 // Lossless compaction: never delete titles, metadata or playable links to fit GitHub.
 const catalogSerialized = `${JSON.stringify(catalog)}\n`;
+if (Buffer.byteLength(catalogSerialized) >= 100 * 1024 * 1024) {
+  throw new Error('Canonical catalog exceeds GitHub 100 MiB limit even after lossless compaction. Preserve existing published catalog; migrate storage to shards.');
+}
 if (Buffer.byteLength(catalogSerialized) >= 90 * 1024 * 1024) {
   console.warn('::warning::Canonical catalog exceeds 90 MiB after compaction; migrate to sharded storage before the 100 MiB GitHub limit.');
 }

@@ -38,6 +38,7 @@ jobs:
           node -e 'const r=require("./sync-report-archive.json"); if(r.effectiveSyncMode!=="ARCHIVE") process.exit(1); console.log(JSON.stringify({discovered:r.archiveDiscovered, requests:r.affiliateRequests}))'
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          node scripts/rebuild-client-catalog.mjs
           git add -A
           git diff --cached --quiet && exit 0
           git commit -m 'chore: advance missing movie and series archive'
