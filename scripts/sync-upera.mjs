@@ -9118,7 +9118,7 @@ async function writeJson(
 
 async function writeCatalogAndManifest(value) {
   applyVerifiedPersianTitleOverrides(value);
-  const serialized = `${JSON.stringify(value, null, 2)}\n`;
+  const serialized = `${JSON.stringify(value)}\n`;
   const clientArtifacts = await writeClientCatalogArtifacts(root, value);
   const manifest = {
     schemaVersion: 2,
