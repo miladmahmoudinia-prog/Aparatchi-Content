@@ -3,13 +3,7 @@ name: Backfill episode artwork
 on:
   workflow_dispatch:
   schedule:
-    - cron: '52 */6 * * *'
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/sync-upera.mjs'
-      - 'scripts/client-catalog.mjs'
-      - '.github/workflows/backfill-episode-artwork.yml'
+    - cron: '7 4,16 * * *'
 
 permissions:
   contents: write

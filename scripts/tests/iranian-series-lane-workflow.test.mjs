@@ -23,7 +23,7 @@ test('main Iranian lane owns historical publishing and skips noisy Persian-langu
   assert.match(syncWorkflow, /sync-report-iranian\.json/);
 });
 
-test('repair workflow is manual fallback only, so it cannot replace pending hourly sync work', () => {
+test('repair workflow is manual fallback only, so it cannot replace pending scheduled sync work', () => {
   assert.match(repairWorkflow, /name: Repair Iranian Series Episodes/);
   assert.match(repairWorkflow, /workflow_dispatch:/);
   assert.doesNotMatch(repairWorkflow, /workflow_run:/);
@@ -42,8 +42,19 @@ test('repair workflow is manual fallback only, so it cannot replace pending hour
   assert.match(repairPatch, /processSeries\(\{ id, type: "series" \}, "iranian-visible-repair"/);
 });
 
-test('fresh and archive schedules alternate hourly without reducing the gap at midnight', () => {
-  assert.ok(syncWorkflow.includes("cron: '34 */2 * * *'"));
-  const archiveWorkflow = fs.readFileSync('.github/workflows/backfill-missing-content.yml', 'utf8');
-  assert.ok(archiveWorkflow.includes("cron: '34 1-23/2 * * *'"));
+test('catalog updates run twice daily in staggered non-overlapping windows', () => {
+  const expected = [
+    ['sync-upera.yml', '17 2,14 * * *'],
+    ['backfill-missing-content.yml', '34 3,15 * * *'],
+    ['backfill-episode-artwork.yml', '7 4,16 * * *'],
+    ['enrich-tmdb-cast.yml', '14 5,17 * * *'],
+    ['publish-public-catalog.yml', '3 6,18 * * *'],
+  ];
+  for (const [file, cron] of expected) {
+    const workflow = fs.readFileSync('.github/workflows/' + file, 'utf8');
+    assert.ok(workflow.includes("cron: '" + cron + "'"), file);
+    assert.equal((workflow.match(/cron:/g) || []).length, 1, file);
+    assert.match(workflow, /workflow_dispatch:/, file);
+    assert.doesNotMatch(workflow, /^  push:/m, file);
+  }
 });

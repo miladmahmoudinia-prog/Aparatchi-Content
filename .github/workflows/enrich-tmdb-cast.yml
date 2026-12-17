@@ -2,8 +2,8 @@ name: Enrich cast images from TMDB
 
 on:
   schedule:
-    # Start after the hourly catalog sync window and finish well before the next one.
-    - cron: '4 */6 * * *'
+    # Run after the twice-daily sync, archive and episode artwork windows.
+    - cron: '14 5,17 * * *'
   workflow_dispatch:
 
 permissions:

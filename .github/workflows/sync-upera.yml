@@ -3,13 +3,8 @@ name: Sync Upera Catalog
 # bounded Iranian lane contract v7 - exclude unlabelled foreign original-language media
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/sync-upera.yml'
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17 2,14 * * *'
   workflow_dispatch:
     inputs:
       movie_pages:
@@ -29,9 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  # Every workflow that writes catalog files must share this lock. Keeping push
-  # runs in a separate group allowed TMDB enrichment and sync to rebase the
-  # same generated catalog simultaneously, producing hundreds of conflicts.
+  # All catalog writers share this lock to avoid conflicting generated files.
   group: aparatchi-content-write-lock
   cancel-in-progress: false
 

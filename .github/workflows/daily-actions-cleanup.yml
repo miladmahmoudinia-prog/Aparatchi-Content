@@ -1,0 +1,75 @@
+name: Daily Actions cleanup
+
+on:
+  schedule:
+    - cron: '25 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: daily-actions-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Prune old artifacts and completed workflow runs
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const repo = context.repo;
+            const days = 24 * 60 * 60 * 1000;
+            const artifactCutoff = Date.now() - 3 * days;
+            const runCutoff = Date.now() - 7 * days;
+            const older = (date, cutoff) => Date.parse(date) < cutoff;
+            const pause = () => new Promise(resolve => setTimeout(resolve, 1100));
+
+            // First list candidates, then delete, so pagination cannot skip rows.
+            // Cap mutations and spread them out to avoid API secondary limits.
+            const artifacts = await github.paginate(github.rest.actions.listArtifactsForRepo, {
+              ...repo, per_page: 100
+            });
+            let deletedArtifacts = 0;
+            for (const artifact of artifacts.filter(a => older(a.created_at, artifactCutoff)).slice(0, 50)) {
+              if (artifact.workflow_run?.id) {
+                try {
+                  const {data: run} = await github.rest.actions.getWorkflowRun({
+                    ...repo, run_id: artifact.workflow_run.id
+                  });
+                  if (run.status !== 'completed') continue;
+                } catch (error) {
+                  if (error.status !== 404) throw error;
+                }
+              }
+              try {
+                await github.rest.actions.deleteArtifact({...repo, artifact_id: artifact.id});
+                deletedArtifacts++;
+                await pause();
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+            }
+
+            const runs = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
+              ...repo, per_page: 100, status: 'completed',
+              created: '<' + new Date(runCutoff).toISOString()
+            });
+            let deletedRuns = 0;
+            const candidates = runs.filter(r => r.status === 'completed' && older(r.created_at, runCutoff) && older(r.updated_at, runCutoff)).slice(0, 200);
+            for (const run of candidates) {
+              // Recheck because an old run may have been rerun since listing.
+              try {
+                const {data: current} = await github.rest.actions.getWorkflowRun({...repo, run_id: run.id});
+                if (current.status !== 'completed' || !older(current.updated_at, runCutoff)) continue;
+                await github.rest.actions.deleteWorkflowRun({...repo, run_id: run.id});
+                deletedRuns++;
+                await pause();
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+            }
+            core.info(`Deleted ${deletedArtifacts} artifacts and ${deletedRuns} completed runs. Releases, repository files, and active runs are not touched.`);
