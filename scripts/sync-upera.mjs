@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { writeClientCatalogArtifacts } from './client-catalog.mjs';
+import { auditTitleAvailability, applyAvailability } from './title-availability.mjs';
 import { applyVerifiedPersianTitleOverrides } from './persian-title-overrides.mjs';
 import { applyOperatorMetadataRepair } from './operator-metadata-repair.mjs';
 import {
@@ -1026,6 +1027,14 @@ if (effectiveSyncMode === 'ARCHIVE') {
     syncAiringSeriesUpdates,
   );
 
+  if (!runTimeBudgetReached('before-media-health-audit', 70000)) {
+    await withAffiliateRequestScope(
+      'media-health-audit',
+      Math.min(12, recentMovieRequestQuota),
+      syncMovieMediaHealthAudit,
+    );
+  }
+
   if (!affiliateBudgetExhausted && !runTimeBudgetReached('before-recent-movies', 90000)) {
     await withAffiliateRequestScope(
       'recent-movies',
@@ -1053,13 +1062,7 @@ if (effectiveSyncMode === 'ARCHIVE') {
     );
   }
 
-  if (!runTimeBudgetReached('before-media-health-audit', 70000)) {
-    await withAffiliateRequestScope(
-      'media-health-audit',
-      Math.min(12, recentMovieRequestQuota),
-      syncMovieMediaHealthAudit,
-    );
-  }
+
 
   if (!affiliateBudgetExhausted && !runTimeBudgetReached('before-incremental', 75000)) {
     await withAffiliateRequestScope(
@@ -1396,105 +1399,39 @@ async function probeDirectMediaUrl(urlValue) {
 }
 
 async function syncMovieMediaHealthAudit() {
-  const nowMs = Date.now();
-  const healthyRetryMs = 7 * 24 * 60 * 60 * 1000;
-  const suspectRetryMs = 12 * 60 * 60 * 1000;
-  const candidates = items.filter((item) => {
-    if (item?.type !== 'movie' || !movieHasUsableMedia(item)) return false;
-    const url = movieRepresentativeDirectUrl(item);
-    if (!url) return false; // Operator portal links are validated structurally elsewhere.
-    const last = Date.parse(String(item?.mediaAuditCheckedAt || '')) || 0;
-    const retryMs = ['broken-links', 'missing-links', 'confirmed-unavailable'].includes(String(item?.mediaAuditStatus || ''))
-      ? suspectRetryMs
-      : healthyRetryMs;
-    return !last || nowMs - last >= retryMs;
+  if (!state.titleAvailabilityAudit || typeof state.titleAvailabilityAudit !== 'object') state.titleAvailabilityAudit = {};
+  const availabilityDeadline = Date.now() + 75000;
+  const result = await auditTitleAvailability(items, state.titleAvailabilityAudit, {
+    limit: 100,
+    maxRequests: 240,
+    canContinue: () => Date.now() < availabilityDeadline && !runTimeBudgetReached('title-availability-audit', 90000),
   });
-  stats.mediaHealthCandidates = candidates.length;
-  if (!candidates.length) { state.mediaHealthOffset = 0; return; }
-
-  const limit = Math.min(24, candidates.length);
-  const start = state.mediaHealthOffset % candidates.length;
-  const selected = Array.from({ length: limit }, (_, step) => candidates[(start + step) % candidates.length]);
-  const results = [];
-  for (let offset = 0; offset < selected.length; offset += 4) {
-    if (runTimeBudgetReached('media-health-probe', 50000)) break;
-    const batch = selected.slice(offset, offset + 4);
-    results.push(...await Promise.all(batch.map(async (item) => ({
-      item,
-      status: await probeDirectMediaUrl(movieRepresentativeDirectUrl(item)),
-    }))));
+  stats.mediaHealthCandidates = result.candidates;
+  stats.mediaHealthChecked = result.checked;
+  stats.mediaHealthHealthy = result.healthy;
+  stats.mediaHealthDead = result.dead;
+  stats.mediaHealthUnknown = result.unknown;
+  stats.mediaHealthRecovered = result.recovered;
+  stats.mediaRepairHiddenConfirmed += result.hidden;
+  stats.titleAvailabilityRequests = result.requests;
+  // Try refreshing a bounded number of confirmed-dead titles from the
+  // upstream API. Retain the old record when that request fails, and allow
+  // changed links to be verified on the next health sweep.
+  const repairs = items.filter(item => item.availabilityAuditStatus === 'confirmed-unavailable')
+    .sort((a,b) => String(a.availabilityRepairAt || '').localeCompare(String(b.availabilityRepairAt || '')))
+    .slice(0, 2);
+  for (const item of repairs) {
+    if (affiliateBudgetExhausted || affiliateScopeExhausted || Date.now() >= availabilityDeadline ||
+        runTimeBudgetReached('title-availability-repair', 90000)) break;
+    try {
+      if (item.type === 'movie') await processMovie(item, 'media-health-repair', {replaceMedia: true});
+      else await processSeries(item, 'media-health-repair', {refreshAllMedia: true, episodeLimit: 2});
+    } catch (error) {
+      rememberError(`title-availability-repair-${item.id}`, error);
+    }
+    const current = items.find(candidate => candidate.id === item.id && candidate.type === item.type);
+    if (current) current.availabilityRepairAt = new Date().toISOString();
   }
-
-  let repairsUsed = 0;
-  for (const result of results) {
-    const item = result.item;
-    const id = String(item.id);
-    const current = items.find((entry) => entry?.type === 'movie' && String(entry?.id) === id);
-    if (!current) continue;
-    let target = current;
-    stats.mediaHealthChecked += 1;
-    target.mediaAuditCheckedAt = new Date().toISOString();
-
-    if (result.status === 'healthy') {
-      target.mediaAuditStatus = 'ok';
-      delete state.mediaRepairFailures[id];
-      stats.mediaHealthHealthy += 1;
-      continue;
-    }
-    if (result.status !== 'dead') {
-      stats.mediaHealthUnknown += 1;
-      continue;
-    }
-
-    stats.mediaHealthDead += 1;
-    const failure = state.mediaRepairFailures[id] || { count: 0, firstAt: new Date().toISOString() };
-    failure.count = nonNegativeInt(failure.count, 0) + 1;
-    failure.lastAt = new Date().toISOString();
-    state.mediaRepairFailures[id] = failure;
-    target.mediaAuditStatus = 'broken-links';
-
-    // A dead CDN URL can often be repaired by refreshing the affiliate payload.
-    // Bound this expensive path so catalog health checks never starve discovery.
-    if (repairsUsed < 6 && !affiliateBudgetExhausted && !affiliateScopeExhausted) {
-      repairsUsed += 1;
-      const beforeUrl = movieRepresentativeDirectUrl(target);
-      let refreshed = null;
-      try {
-        refreshed = await processMovie(target, 'media-health-repair', { replaceMedia: true });
-      } catch (error) {
-        if (isRunTimeBudgetError(error)) throw error;
-        // A single 404 or broken affiliate response must not abort the hourly
-        // sync; record the failure and continue auditing remaining titles.
-        rememberError(`media-health-repair-${id}`, error);
-      }
-      const refreshedItem = items.find((entry) => entry?.type === 'movie' && String(entry?.id) === id);
-      const afterUrl = movieRepresentativeDirectUrl(refreshedItem);
-      if (refreshed?.added && refreshedItem && afterUrl) {
-        target = refreshedItem;
-        const recheck = await probeDirectMediaUrl(afterUrl);
-        refreshedItem.mediaAuditCheckedAt = new Date().toISOString();
-        if (recheck === 'healthy') {
-          refreshedItem.mediaAuditStatus = 'ok';
-          delete state.mediaRepairFailures[id];
-          stats.mediaHealthRecovered += 1;
-          continue;
-        }
-        // If the source returned the same dead URL, preserve the failure count.
-        if (afterUrl !== beforeUrl && recheck === 'unknown') {
-          refreshedItem.mediaAuditStatus = 'missing-links';
-          continue;
-        }
-      }
-    }
-
-    const spanMs = Date.now() - (Date.parse(failure.firstAt) || Date.now());
-    if (failure.count >= 3 && spanMs >= 20 * 60 * 60 * 1000) {
-      target.mediaAuditStatus = 'confirmed-unavailable';
-      stats.mediaRepairHiddenConfirmed += 1;
-    }
-  }
-
-  state.mediaHealthOffset = (start + Math.max(1, stats.mediaHealthChecked)) % Math.max(1, candidates.length);
 }
 
 async function syncIncompleteMovieMedia() {
@@ -9117,6 +9054,7 @@ async function writeJson(
 }
 
 async function writeCatalogAndManifest(value) {
+  applyAvailability(value.items, state.titleAvailabilityAudit || {});
   applyVerifiedPersianTitleOverrides(value);
   const serialized = `${JSON.stringify(value)}\n`;
   const clientArtifacts = await writeClientCatalogArtifacts(root, value);

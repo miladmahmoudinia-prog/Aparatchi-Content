@@ -1,6 +1,9 @@
 name: Enrich cast images from TMDB
 
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/enrich-tmdb-cast.yml']
   schedule:
     # Run after the twice-daily sync, archive and episode artwork windows.
     - cron: '14 5,17 * * *'
@@ -16,7 +19,7 @@ concurrency:
 jobs:
   enrich:
     runs-on: ubuntu-latest
-    timeout-minutes: 32
+    timeout-minutes: 40
 
     steps:
       - name: Checkout content repository
@@ -40,7 +43,7 @@ jobs:
           fi
 
       - name: Enrich cast, countries and anime classification
-        timeout-minutes: 16
+        timeout-minutes: 24
         env:
           TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
           TMDB_MAX_TITLES_PER_RUN: '650'

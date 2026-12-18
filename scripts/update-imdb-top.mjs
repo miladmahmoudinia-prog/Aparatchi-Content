@@ -289,7 +289,7 @@ async function hydrateExistingRankingMetadata(ranking, catalogIndex, posterCache
 
       const title = itemTitle || cleanText(entry.title);
       const titleFa = itemTitleFa || currentTitleFa || cleanText(tmdb.titleFa) || persianFallbackTitle(title);
-      const poster = cleanText(item?.poster) || currentPoster || cleanText(tmdb.poster);
+      const poster = /^(?:\.\/)?assets\/media\//i.test(currentPoster) ? currentPoster : cleanText(item?.posterFallback) || cleanText(item?.poster) || currentPoster || cleanText(tmdb.poster);
       const next = {
         ...entry,
         ...(item ? { itemId: String(item.id) } : {}),
@@ -332,7 +332,7 @@ async function materializeRanking(entries, type, catalogIndex, posterCache) {
     const tmdb = !cleanText(item?.poster) || !itemTitleFa
       ? await tmdbMetadata(entry, type, posterCache)
       : {};
-    const poster = cleanText(item?.poster) || cleanText(tmdb.poster);
+    const poster = cleanText(item?.posterFallback) || cleanText(item?.poster) || cleanText(tmdb.poster);
     const title = itemTitle || entry.title;
     const titleFa = itemTitleFa || cleanText(tmdb.titleFa) || persianFallbackTitle(title);
     if (item && titleFa && !containsPersian(item.nameFa)) item.nameFa = titleFa;

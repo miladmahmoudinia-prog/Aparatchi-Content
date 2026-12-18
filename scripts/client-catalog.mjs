@@ -477,7 +477,7 @@ const seriesHasUsableClientMedia = (item) =>
   );
 
 const isClientVisibleItem = (item) => {
-  if (!item || !item.id || !item.type) return false;
+  if (!item || !item.id || !item.type || item.availabilityAuditStatus === 'confirmed-unavailable') return false;
   if (item.type === 'movie') {
     if (item.mediaAuditStatus === 'confirmed-unavailable') return false;
     // Never publish a movie detail that has no usable play/download
@@ -756,12 +756,14 @@ export function buildClientCatalogArtifacts(catalog) {
     stableDetailFiles.push({ path: stableDetailPath, serialized: stableDetailSerialized });
   }
 
+  const visibleIds = new Set(items.map(item => String(item.id)));
+  const visibleSchedule = entries => (Array.isArray(entries) ? entries : []).filter(entry => visibleIds.has(String(entry?.itemId)));
   const index = {
     version: catalog?.version || 'client-index',
     updatedAt: catalog?.updatedAt || new Date(0).toISOString(),
     items,
-    iranianSchedule: Array.isArray(catalog?.iranianSchedule) ? catalog.iranianSchedule : [],
-    weeklySchedule: Array.isArray(catalog?.weeklySchedule) ? catalog.weeklySchedule : [],
+    iranianSchedule: visibleSchedule(catalog?.iranianSchedule),
+    weeklySchedule: visibleSchedule(catalog?.weeklySchedule),
     featuredPeople: Array.isArray(catalog?.featuredPeople) ? catalog.featuredPeople : [],
     peopleWorks,
     ...(catalog?.imdbTop100 ? { imdbTop100: catalog.imdbTop100 } : {}),

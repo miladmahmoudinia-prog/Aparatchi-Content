@@ -178,7 +178,14 @@ function needsPriorityMetadataRepair(item, cached) {
   return incomplete && Number(cached?.metadataRetryVersion || 0) < METADATA_RETRY_VERSION;
 }
 
-for (const item of catalog.items) {
+const castPriority = item => {
+  const people = Array.isArray(item?.people) ? item.people : [];
+  return !people.some(person => person?.role === 'actor') ? 0
+    : !people.some(person => person?.role === 'director') ? 1 : 2;
+};
+const enrichmentOrder = [...catalog.items].sort((a, b) => castPriority(a) - castPriority(b) ||
+  String(a?.tmdbEnrichedAt || '').localeCompare(String(b?.tmdbEnrichedAt || '')));
+for (const item of enrichmentOrder) {
   if (!item || typeof item !== 'object') continue;
   report.considered += 1;
 
@@ -196,7 +203,7 @@ for (const item of catalog.items) {
     Number(cached?.metadata?.validationVersion || 0) >= 7 &&
     Number(cached?.metadata?.overviewAuditVersion || 0) >= 2
   );
-  if (cached && cached.signature === signature && cachedMetadataCurrent && !isCacheStale(cached.fetchedAt, refreshDays)) {
+  if (cached && cached.signature === signature && cachedMetadataCurrent && !isCacheStale(cached.fetchedAt, castPriority(item) === 0 && cached.tmdb === null ? 1 : refreshDays)) {
     report.cacheApplied += 1;
 
     if (cached.tmdb === null && !needsPriorityMetadataRepair(item, cached)) {
@@ -1618,8 +1625,8 @@ function nationalityFromPlaceOfBirth(value) {
 function compactFeaturedPerson(candidate, details) {
   const tmdbId = positiveInt(details?.id || candidate?.tmdbId, 0);
   const name = cleanText(details?.name || candidate?.name || candidate?.nameFa);
-  const image = tmdbProfileUrl(details?.profile_path) || cleanText(candidate?.image);
-  if (!tmdbId || !name || !isHttpUrl(image)) return null;
+  const image = isLocalMirroredImage(candidate?.image) ? cleanText(candidate.image) : tmdbProfileUrl(details?.profile_path) || cleanText(candidate?.image);
+  if (!tmdbId || !name || (!isHttpUrl(image) && !isLocalMirroredImage(image))) return null;
   const birthday = cleanText(details?.birthday);
   const deathday = cleanText(details?.deathday);
   const placeOfBirth = cleanText(details?.place_of_birth);
@@ -1671,7 +1678,7 @@ async function buildFeaturedPeople(itemsValue, peopleCacheValue) {
       current.itemIds.add(String(item.id));
       current.bestOrder = Math.min(current.bestOrder, nonNegativeInt(person.order, 999));
       current.popularity = Math.max(current.popularity, Number(person.popularity || 0));
-      current.image = current.image || cleanText(person.image);
+      current.image = isLocalMirroredImage(person.image) ? cleanText(person.image) : current.image || cleanText(person.image);
       current.name = current.name || cleanText(person.name || person.nameFa);
       current.nameFa = current.nameFa || cleanText(person.nameFa || person.name);
       if (iranianWork) current.iranianWorks += 1;
@@ -1704,7 +1711,7 @@ async function buildFeaturedPeople(itemsValue, peopleCacheValue) {
         peopleCache[cacheKey] = { fetchedAt: new Date().toISOString(), details };
         report.featuredPersonApiCalls += 1;
       } catch (error) {
-        if (!details) continue;
+        if (!details && !candidate.image) continue;
       }
     }
     const person = compactFeaturedPerson(candidate, details);
@@ -1781,8 +1788,8 @@ function hasCompleteTmdbPeople(peopleValue) {
   const actors = people.filter((person) => person?.role === 'actor');
   const directors = people.filter((person) => person?.role === 'director');
   const tmdbPeople = people.filter((person) => cleanText(person?.source) === 'tmdb');
-  const actorPortraits = actors.filter((person) => isHttpUrl(person?.image)).length;
-  const directorPortraits = directors.filter((person) => isHttpUrl(person?.image)).length;
+  const actorPortraits = actors.filter((person) => isHttpUrl(person?.image) || isLocalMirroredImage(person?.image)).length;
+  const directorPortraits = directors.filter((person) => isHttpUrl(person?.image) || isLocalMirroredImage(person?.image)).length;
   return tmdbPeople.length >= Math.min(people.length, Math.max(1, actors.length)) &&
     actorPortraits >= Math.min(6, Math.max(1, actors.length)) &&
     (directors.length === 0 || directorPortraits >= 1);
@@ -2107,6 +2114,12 @@ async function mirrorCatalogImages(targetCatalog) {
     (priority ? priorityJobs : regularJobs).push({ owner, field, kind, value });
   };
 
+  for (const person of Array.isArray(targetCatalog.featuredPeople) ? targetCatalog.featuredPeople : []) {
+    pushJob(person, 'image', 'people', true);
+  }
+  for (const entry of [...(targetCatalog.imdbTop100?.movies || []), ...(targetCatalog.imdbTop100?.series || [])]) {
+    pushJob(entry, 'poster', 'posters', true);
+  }
   // Only an actively used TMDB poster/backdrop is mirrored. An unused TMDB fallback
   // stays remote until the Upera poster validator actually activates it.
   for (const item of Array.isArray(targetCatalog.items) ? targetCatalog.items : []) {
@@ -2118,9 +2131,6 @@ async function mirrorCatalogImages(targetCatalog) {
   }
   for (const entry of Array.isArray(targetCatalog.iranianSchedule) ? targetCatalog.iranianSchedule : []) {
     pushJob(entry, 'poster', 'posters', true);
-  }
-  for (const person of Array.isArray(targetCatalog.featuredPeople) ? targetCatalog.featuredPeople : []) {
-    pushJob(person, 'image', 'people', true);
   }
 
   const sortedItems = [...(Array.isArray(targetCatalog.items) ? targetCatalog.items : [])]
