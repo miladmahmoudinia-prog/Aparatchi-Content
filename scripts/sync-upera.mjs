@@ -1417,7 +1417,7 @@ async function syncMovieMediaHealthAudit() {
   // Try refreshing a bounded number of confirmed-dead titles from the
   // upstream API. Retain the old record when that request fails, and allow
   // changed links to be verified on the next health sweep.
-  const repairs = items.filter(item => item.availabilityAuditStatus === 'confirmed-unavailable')
+  const repairs = items.filter(item => item.availabilityAuditStatus === 'confirmed-unavailable' || item.sourceAvailabilityStatus === 'confirmed-unavailable')
     .sort((a,b) => String(a.availabilityRepairAt || '').localeCompare(String(b.availabilityRepairAt || '')))
     .slice(0, 2);
   for (const item of repairs) {

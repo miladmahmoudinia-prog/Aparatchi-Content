@@ -477,7 +477,7 @@ const seriesHasUsableClientMedia = (item) =>
   );
 
 const isClientVisibleItem = (item) => {
-  if (!item || !item.id || !item.type || item.availabilityAuditStatus === 'confirmed-unavailable') return false;
+  if (!item || !item.id || !item.type || (item.availabilityAuditStatus === 'confirmed-unavailable' || item.sourceAvailabilityStatus === 'confirmed-unavailable')) return false;
   if (item.type === 'movie') {
     if (item.mediaAuditStatus === 'confirmed-unavailable') return false;
     // Never publish a movie detail that has no usable play/download

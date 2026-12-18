@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import {createHash} from 'node:crypto';
+import {sourceAvailabilitySignature, applyAvailability} from './title-availability.mjs';
 import {pathToFileURL} from 'node:url';
 const DAY=86400000, publicApi='https://seeko.film/api/v1/ghost/get/', panel='https://panel-api.upera.tv/api/v1/owner/';
 const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
@@ -23,7 +23,44 @@ export async function audit(item,deadline){const id=String(item.sourceContentId|
  check(detail.ok && !j.error && j.success!==false);const data=j?.data??j;const record=data?.[item.type]??data?.[item.type+'s']??data;check(String((Array.isArray(record)?record[0]:record)?.id)===id);if(item.type==='movie')return freshDead(id,'movie',deadline);
  const ids=new Set();let page=1,last;do{check(Date.now()<deadline);const j=await panelJson('get/series/season/'+id+'?page='+page,'POST');const p=j?.data?.season??j?.data;check(Array.isArray(p?.data)&&Number(p.current_page)===page&&Number.isInteger(Number(p.last_page))&&Number(p.last_page)>=page&&Number.isInteger(p.total)&&p.total>=0);last=Number(p.last_page);for(const row of p.data){check(uuid.test(row?.id));ids.add(row.id)}if(page===last)check(ids.size===p.total);page++}while(page<=last);
  for(const g of item.downloads||[]){check(uuid.test(g.sourceEpisodeId));ids.add(g.sourceEpisodeId)}for(const ep of ids){check(Date.now()<deadline);if(!await freshDead(ep,'episode',deadline))return false}return true}
-export async function run(){const file='cleanup-state.json',catalog=JSON.parse(await fs.readFile('catalog.json'));let state;try{state=JSON.parse(await fs.readFile(file))}catch(e){if(e.code!=='ENOENT')throw e;state={seen:{},suspect:{},removed:[]}}const now=Date.now(),deadline=now+90000;
- const items=catalog.items.filter(i=>['movie','series'].includes(i.type));const weight=i=>(state.seen[i.id]||0);const ordered=items.sort((a,b)=>weight(a)-weight(b)||Number(!!b.categoryKeys?.includes('iranian-series'))-Number(!!a.categoryKeys?.includes('iranian-series')));const due=ordered.filter(i=>state.suspect[i.id]?.first<=now-DAY);const batch=[...new Set([...due.slice(0,3),...ordered])];let removed=new Set(),checked=0;for(const item of batch){if(Date.now()>=deadline||checked>=48||removed.size>=2)break;state.seen[item.id]=now;checked++;let dead=false;try{dead=await audit(item,deadline)}catch{/* network/shape/budget failures cannot confirm removal */}if(!dead){delete state.suspect[item.id];continue}const key=createHash('sha256').update(JSON.stringify([item.type,item.sourceContentId,stored(item),item.downloads?.map(g=>g.sourceEpisodeId)])).digest('hex');const prev=state.suspect[item.id];if(confirmed(prev,key,now)){removed.add(item.id);state.removed.push({id:item.id,at:now,key});delete state.suspect[item.id]}else if(prev?.key!==key)state.suspect[item.id]={key,first:now}}
- if(removed.size){catalog.items=catalog.items.filter(i=>!removed.has(i.id));catalog.updatedAt=new Date().toISOString();await fs.writeFile('catalog.json',JSON.stringify(catalog,null,2)+'\n')}await fs.writeFile(file,JSON.stringify(state,null,2)+'\n');console.log(JSON.stringify({checked,suspects:Object.keys(state.suspect).length,removed:[...removed]}))}
+export async function run(){
+ const file='cleanup-state.json',catalog=JSON.parse(await fs.readFile('catalog.json'));let state;
+ try{state=JSON.parse(await fs.readFile(file))}catch(e){if(e.code!=='ENOENT')throw e;state={seen:{},suspect:{},removed:[]}}
+ state.seen ||= {}; state.suspect ||= {}; state.removed ||= []; state.hidden ||= [];
+ const now=Date.now(),deadline=now+90000;
+ const items=catalog.items.filter(i=>['movie','series'].includes(i.type));
+ const byAge=(a,b)=>(state.seen[a.id]||0)-(state.seen[b.id]||0);
+ const ordered=[...items].sort(byAge);
+ const iranian=ordered.filter(i=>i.type==='series'&&(i.ir||i.categoryKeys?.includes('iranian-series')));
+ const due=ordered.filter(i=>state.suspect[i.id]?.first<=now-DAY);
+ // Give the known Iranian-series problem a reserved lane before the broad
+ // archive rotation. Source checks are still bounded to the existing job.
+ const batch=[...new Set([...due.slice(0,6),...iranian.slice(0,12),...ordered])];
+ let changed=false,checked=0;const hidden=[];
+ for(const item of batch){
+   if(Date.now()>=deadline||checked>=48||hidden.length>=12)break;
+   state.seen[item.id]=now;checked++;
+   let dead=false;try{dead=await audit(item,deadline)}catch{/* network/shape/budget errors are not removal evidence */}
+   if(!dead){delete state.suspect[item.id];continue}
+   const key=sourceAvailabilitySignature(item),prev=state.suspect[item.id];
+   if(confirmed(prev,key,now)){
+     if(item.sourceAvailabilityStatus!=='confirmed-unavailable'||item.sourceAvailabilitySignature!==key){
+       // Retain full credits, metadata and link history for restoration; only
+       // the generated public catalog excludes confirmed unavailable titles.
+       item.sourceAvailabilityStatus='confirmed-unavailable';
+       item.sourceAvailabilitySignature=key;
+       hidden.push(item.id);state.hidden.push({id:item.id,at:now,key});changed=true;
+     }
+     delete state.suspect[item.id];
+   }else if(prev?.key!==key)state.suspect[item.id]={key,first:now};
+ }
+ // A changed source link is a new piece of evidence: retry instead of
+ // perpetuating an old tombstone after a legitimate catalog refresh.
+ const before=items.filter(i=>i.sourceAvailabilityStatus==='confirmed-unavailable').length;
+ applyAvailability(items,{});
+ if(items.filter(i=>i.sourceAvailabilityStatus==='confirmed-unavailable').length!==before)changed=true;
+ if(changed){catalog.updatedAt=new Date().toISOString();await fs.writeFile('catalog.json',JSON.stringify(catalog,null,2)+'\n')}
+ await fs.writeFile(file,JSON.stringify(state,null,2)+'\n');
+ console.log(JSON.stringify({checked,suspects:Object.keys(state.suspect).length,hidden}));
+}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await run();

@@ -49,3 +49,7 @@ test('HTTP 404 and 410 only are deletion evidence, 200 HTML unknown',async()=>{
     assert.equal(await probeMedia(a,async()=>({status,headers:new Map([['content-type',type]])})),want);
   }
 });
+test('Upera explicit short removed-video response is deletion evidence, not playable',async()=>{
+  assert.equal(await probeMedia('https://cdn.upera.tv/x.mp4', async()=>new Response('This Video is Not For Streaming',{status:200,headers:{'content-type':'text/plain'}})), 'dead');
+  assert.equal(await probeMedia('https://cdn.upera.tv/x.mp4', async()=>new Response('Temporary error',{status:200,headers:{'content-type':'text/plain'}})), 'unknown');
+});

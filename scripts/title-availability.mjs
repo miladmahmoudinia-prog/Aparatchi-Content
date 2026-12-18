@@ -10,7 +10,7 @@ const keyFor = item => `${item.type}:${item.id}`;
 // alternative is dead. Operator/portal links cannot be judged from CI.
 export function titleMedia(item) {
   const values = [item?.streamUrl, ...(item?.downloads || []).flatMap(group =>
-    (group?.files || []).filter(file => !/purchase|paid/i.test(String(file?.mode || ''))).map(file => file?.url)
+    [group?.streamUrl, ...(group?.files || []).filter(file => !/purchase|paid/i.test(String(file?.mode || ''))).map(file => file?.url)]
   )].filter(value => typeof value === 'string' && value.trim()).map(value => value.trim());
   const urls = [...new Set(values.filter(url => DIRECT.test(url)))].sort();
   const unknownAlternative = values.some(url => !DIRECT.test(url)) ||
@@ -27,11 +27,35 @@ export async function probeMedia(url, fetcher = fetch) {
       headers: { Range: 'bytes=0-2047', Accept: '*/*' } });
     const status = response.status;
     const type = response.headers?.get('content-type') || '';
+    if (status === 404 || status === 410) {
+      try { await response.body?.cancel(); } catch {}
+      return 'dead';
+    }
+    const successful = status === 200 || status === 206;
+    const provider = /(^|\.)(upera\.tv|upera\.ir|upera\.net)$/i.test(new URL(url).hostname);
+    // Upera sometimes returns a short explicit deletion message with HTTP
+    // 200. Inspect only a bounded prefix, never download the whole video.
+    if (successful && provider && response.body && (!type || /text\/plain|octet-stream/i.test(type))) {
+      const reader = response.body.getReader();
+      try {
+        const parts = []; let size = 0;
+        while (size < 128) {
+          const { value, done } = await reader.read();
+          if (done) {
+            const message = Buffer.concat(parts).toString().trim();
+            if (/^This Video is Not For Streaming[.!]?$/i.test(message)) return 'dead';
+            if (/^#EXTM3U/.test(message)) return 'healthy';
+            return 'unknown';
+          }
+          size += value.length;
+          if (size >= 128) return /octet-stream/i.test(type) ? 'healthy' : 'unknown';
+          parts.push(Buffer.from(value));
+        }
+      } finally { await reader.cancel().catch(() => {}); }
+    }
     try { await response.body?.cancel(); } catch {}
-    if (status === 404 || status === 410) return 'dead';
-    // Some removed assets redirect to an HTML error page with HTTP 200.
-    // Treat that as unknown, never as positive media or deletion evidence.
-    if ((status === 200 || status === 206) && !/text\/html|application\/json/i.test(type)) return 'healthy';
+    // Other text or API error documents are not proof of playable media.
+    if (successful && !/text\/|application\/json/i.test(type)) return 'healthy';
     return 'unknown';
   } catch { return 'unknown'; }
   finally { clearTimeout(timeout); }
@@ -60,16 +84,29 @@ export function updateAvailability(previous, media, statuses, now) {
   return next;
 }
 
+export function sourceAvailabilitySignature(item) {
+  const urls = [...new Set([item.streamUrl, ...(item.downloads || []).flatMap(g => [g.streamUrl, ...(g.files || []).map(f => f.url)])].filter(Boolean))].sort();
+  return createHash('sha256').update(JSON.stringify([item.type, item.sourceContentId, urls, item.downloads?.map(g => g.sourceEpisodeId)])).digest('hex');
+}
 export function applyAvailability(items, records) {
   for (const item of items) {
     const record = records[keyFor(item)];
+    if (item.sourceAvailabilityStatus === 'confirmed-unavailable' &&
+        item.sourceAvailabilitySignature !== sourceAvailabilitySignature(item)) {
+      delete item.sourceAvailabilityStatus;
+      delete item.sourceAvailabilitySignature;
+    }
     if (!record) continue;
     const media = titleMedia(item);
     const matching = record.fingerprint === media.fingerprint && !media.unknownAlternative;
     if (matching && record.hidden) item.availabilityAuditStatus = 'confirmed-unavailable';
     else {
       delete item.availabilityAuditStatus;
-      if (matching && record.outcome === 'healthy' && item.mediaAuditStatus === 'confirmed-unavailable') item.mediaAuditStatus = 'ok';
+      if (matching && record.outcome === 'healthy') {
+        if (item.mediaAuditStatus === 'confirmed-unavailable') item.mediaAuditStatus = 'ok';
+        delete item.sourceAvailabilityStatus;
+        delete item.sourceAvailabilitySignature;
+      }
     }
   }
 }
