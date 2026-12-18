@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: '34 3,15 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/backfill-missing-content.yml'
 permissions:
   contents: write
 concurrency:
@@ -11,7 +15,7 @@ concurrency:
 jobs:
   archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 42
     steps:
       - uses: actions/checkout@v6
         with:
@@ -19,23 +23,34 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - name: Resume movie and series archive cursors
+      - name: Test archive rotation
+        run: node --test scripts/test-archive-sweep.mjs
+      - name: Discover older titles and complete missing episodes
         env:
           UPERA_SYNC_MODE: 'ARCHIVE'
           UPERA_OPERATOR_DISCOVERY_ENABLED: 'false'
           UPERA_REF_ID: ${{ secrets.UPERA_REF_ID }}
           UPERA_TOKEN: ${{ secrets.UPERA_TOKEN }}
           UPERA_PANEL_TOKEN: ${{ secrets.UPERA_PANEL_TOKEN }}
-          UPERA_MAX_REQUESTS_PER_RUN: '160'
-          UPERA_ARCHIVE_MOVIE_REQUEST_QUOTA: '70'
-          UPERA_ARCHIVE_SERIES_REQUEST_QUOTA: '90'
-          APARATCHI_RUN_TIME_LIMIT_MINUTES: '12'
+          UPERA_MAX_REQUESTS_PER_RUN: '440'
+          UPERA_REQUEST_DELAY_MS: '850'
+          UPERA_ARCHIVE_MOVIE_REQUEST_QUOTA: '140'
+          UPERA_ARCHIVE_SERIES_REQUEST_QUOTA: '120'
+          UPERA_ARCHIVE_COMPLETION_REQUEST_QUOTA: '180'
+          MOVIE_PAGES_PER_RUN: '20'
+          SERIES_PAGES_PER_RUN: '20'
+          UPERA_SERIES_TITLES_PER_RUN: '100'
+          UPERA_ARCHIVE_DISCOVERY_EPISODES: '10'
+          UPERA_ARCHIVE_COMPLETION_EPISODES: '24'
+          UPERA_ARCHIVE_COMPLETION_TITLES: '60'
+          APARATCHI_RUN_TIME_LIMIT_MINUTES: '28'
+          APARATCHI_EPISODE_FRAME_CAPTURES_PER_RUN: '0'
           APARATCHI_SYNC_MAX_MIRRORED_IMAGES: '0'
         run: node scripts/sync-upera.mjs
       - name: Publish archive progress
         run: |
           set -euo pipefail
-          node -e 'const r=require("./sync-report-archive.json"); if(r.effectiveSyncMode!=="ARCHIVE") process.exit(1); console.log(JSON.stringify({discovered:r.archiveDiscovered, requests:r.affiliateRequests}))'
+          node -e 'const r=require("./sync-report-archive.json"); if(r.effectiveSyncMode!=="ARCHIVE") process.exit(1); console.log(JSON.stringify({discovered:r.archiveDiscovered, requests:r.affiliateRequests, moviePages:r.moviePagesProcessed, seriesPages:r.seriesPagesProcessed, completed:r.archiveCompletionFinished, newlyPublished:r.archiveCompletionNewlyPublished, episodes:r.archiveCompletionEpisodesAdded, remaining:r.backfillBacklogRemaining}))'
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           node scripts/rebuild-client-catalog.mjs

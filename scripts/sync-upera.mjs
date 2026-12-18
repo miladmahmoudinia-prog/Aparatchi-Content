@@ -163,6 +163,15 @@ const archiveSeriesRequestQuota = Math.min(
   positiveInt(process.env.UPERA_ARCHIVE_SERIES_REQUEST_QUOTA, 8),
 );
 
+// ARCHIVE discovery and completion use separate request pools.
+const archiveCompletionRequestQuota = Math.min(
+  240,
+  positiveInt(process.env.UPERA_ARCHIVE_COMPLETION_REQUEST_QUOTA, 8),
+);
+const archiveDiscoveryEpisodeLimit = Math.min(20, positiveInt(process.env.UPERA_ARCHIVE_DISCOVERY_EPISODES, 8));
+const archiveCompletionEpisodeLimit = Math.min(60, positiveInt(process.env.UPERA_ARCHIVE_COMPLETION_EPISODES, 24));
+const archiveCompletionTitleLimit = Math.min(120, positiveInt(process.env.UPERA_ARCHIVE_COMPLETION_TITLES, 40));
+
 const iranianSeriesRequestQuota = Math.min(
   240,
   positiveInt(process.env.UPERA_IRANIAN_SERIES_REQUEST_QUOTA, 6),
@@ -419,6 +428,7 @@ const defaultState = {
   archiveCompletionOrderVersion: ARCHIVE_COMPLETION_ORDER_VERSION,
   archiveBackfillOffset: 0,
   archiveBackfillNoProgress: {},
+  archiveCompletionCheckedAt: {},
   archiveBackfillCompleted: {},
   archiveEpisodeFailures: {},
   peopleEnrichmentOffset: 0,
@@ -801,6 +811,15 @@ const stats = {
   finalCount: items.length,
   requestedSyncMode: syncModeSetting,
   effectiveSyncMode: '',
+  archiveMovieKnownSkipped: 0,
+  archiveSeriesKnownSkipped: 0,
+  archiveSeriesDiscoveryVisited: 0,
+  archiveSeriesDiscoveryPartial: 0,
+  archiveCompletionVisited: 0,
+  archiveCompletionEpisodesAdded: 0,
+  archiveCompletionFinished: 0,
+  archiveCompletionNewlyPublished: 0,
+  archiveCompletionDue: 0,
   backfillQueueTotal: 0,
   backfillBacklogRemaining: 0,
   backfillBlockedTotal: 0,
@@ -961,8 +980,13 @@ if (effectiveSyncMode !== 'PEOPLE' && effectiveSyncMode !== 'ARTWORK' && operato
 
 if (effectiveSyncMode === 'ARCHIVE') {
   const archiveIdsBefore = new Set(items.map(item => String(item.id)));
-  await withAffiliateRequestScope('archive-movies', archiveMovieRequestQuota, syncMovieArchive);
-  if (!affiliateBudgetExhausted) await withAffiliateRequestScope('archive-series', archiveSeriesRequestQuota, syncSeriesArchive);
+  // The cursor sweep never waits for a full series. Give existing incomplete
+  // titles their own fair rotation, independent of the legacy single-title lock.
+  const movieDeadline = runStartedAtMs + Math.floor((runDeadlineAtMs - runStartedAtMs) * 0.30);
+  const seriesDeadline = runStartedAtMs + Math.floor((runDeadlineAtMs - runStartedAtMs) * 0.65);
+  await withAffiliateRequestScope('archive-movies', archiveMovieRequestQuota, () => syncMovieArchive(movieDeadline));
+  if (!affiliateBudgetExhausted) await withAffiliateRequestScope('archive-series', archiveSeriesRequestQuota, () => syncArchiveSeriesDiscovery(seriesDeadline));
+  if (!affiliateBudgetExhausted) await withAffiliateRequestScope('archive-completion', archiveCompletionRequestQuota, syncArchiveCompletionLane);
   stats.archiveDiscovered = items.filter(item => !archiveIdsBefore.has(String(item.id))).map(({id, type, name}) => ({id, type, name}));
 } else if (effectiveSyncMode === 'ARTWORK') {
   // A dedicated bounded lane keeps expensive ffmpeg frame extraction away
@@ -2870,12 +2894,14 @@ async function syncOperatorMovieArchive() {
   }
 }
 
-async function syncMovieArchive() {
+async function syncMovieArchive(deadlineMs = Infinity) {
   let completedPages = 0;
+  const archiveSweep = effectiveSyncMode === 'ARCHIVE';
 
   while (
     completedPages < moviePagesPerRun &&
-    !affiliateBudgetExhausted
+    !affiliateBudgetExhausted &&
+    (!archiveSweep || (!affiliateScopeLimitReached() && Date.now() < deadlineMs))
   ) {
     const page = positiveInt(state.moviePage, 1);
 
@@ -2914,9 +2940,20 @@ async function syncMovieArchive() {
 
     while (
       offset < movies.length &&
-      !affiliateBudgetExhausted
+      !affiliateBudgetExhausted &&
+      (!archiveSweep || (!affiliateScopeLimitReached() && Date.now() < deadlineMs))
     ) {
       const movie = movies[offset];
+      if (archiveSweep) {
+        const existing = findExistingItem(movie, 'movie');
+        // NORMAL media-repair and health audit already revalidate stored links.
+        // Reserve historical discovery for titles the catalog does not have.
+        if (existing?.type === 'movie' && movieHasUsableMedia(existing)) {
+          state.movieOffset = ++offset;
+          stats.archiveMovieKnownSkipped += 1;
+          continue;
+        }
+      }
       let retryLater = false;
 
       try {
@@ -2953,6 +2990,110 @@ async function syncMovieArchive() {
       stats.moviePagesProcessed += 1;
     } else {
       break;
+    }
+  }
+}
+
+async function syncArchiveSeriesDiscovery(deadlineMs) {
+  let completedPages = 0;
+  let visitedTitles = 0;
+  const canContinue = () =>
+    !affiliateBudgetExhausted && !affiliateScopeLimitReached() &&
+    Date.now() < deadlineMs && visitedTitles < seriesTitlesPerRun;
+
+  while (completedPages < seriesPagesPerRun && canContinue()) {
+    const page = positiveInt(state.seriesPage, 1);
+    let payload;
+    try {
+      payload = await fetchSeriesPage(page);
+    } catch (error) {
+      rememberError(`archive-series-page-${page}`, error);
+      break;
+    }
+    const seriesList = [...payload.items].sort((a, b) => Number(inferIranian(b)) - Number(inferIranian(a)));
+    let offset = nonNegativeInt(state.seriesOffset, 0);
+    if (offset >= seriesList.length) offset = 0;
+    state.seriesOffset = offset;
+
+    // Fetch each page just once, rather than refetching it before every title.
+    while (offset < seriesList.length && canContinue()) {
+      const candidate = seriesList[offset];
+      const existing = findExistingItem(candidate, 'series');
+      if (existing?.type === 'series' && (Array.isArray(existing.downloads) ? existing.downloads : []).some(episodeGroupHasUsableMedia)) {
+        // Already discovered. Its missing episodes are handled by completion;
+        // even a deleted or incomplete title cannot pin the page cursor.
+        stats.archiveSeriesKnownSkipped += 1;
+      } else {
+        try {
+          const result = await processSeries(candidate, 'backfill', {
+            onlyMissing: true,
+            episodeStrategy: 'missing',
+            archiveSweep: true,
+            episodeLimit: archiveDiscoveryEpisodeLimit,
+          });
+          if (result?.retryLater) return;
+          stats.archiveSeriesDiscoveryVisited += 1;
+          if (result?.added && !result.archiveComplete) stats.archiveSeriesDiscoveryPartial += 1;
+        } catch (error) {
+          rememberError(`archive-series-${candidate?.id || candidate?.t_id || 'unknown'}`, error);
+          if (isRunTimeBudgetError(error) || affiliateBudgetExhausted || affiliateScopeLimitReached()) return;
+        }
+        stats.seriesTitlesProcessed += 1;
+      }
+      visitedTitles += 1;
+      state.seriesOffset = ++offset;
+    }
+    if (offset < seriesList.length) break;
+    state.seriesPage = nextPage(page, payload.lastPage);
+    state.seriesOffset = 0;
+    completedPages += 1;
+    stats.seriesPagesProcessed += 1;
+  }
+}
+
+async function syncArchiveCompletionLane() {
+  const prior = state.archiveCompletionCheckedAt;
+  const checkedAt = prior && typeof prior === 'object' && !Array.isArray(prior) ? prior : {};
+  // Keep the rotation small and only retain entries for actual pending series.
+  const queue = items
+    .filter(item => item?.type === 'series' && catalogVariant(item) === 'standard' && baseCatalogId(item))
+    .map(item => ({ item, id: baseCatalogId(item), deficit: seriesArchiveDeficit(item).total }))
+    .filter(({item, deficit}) => deficit > 0 || !hasSeriesArchiveMetadata(item) ||
+      item.archiveComplete !== true || item.publicationStatus !== 'published');
+  const currentChecks = {};
+  for (const {id} of queue) {
+    if (Object.prototype.hasOwnProperty.call(checkedAt, id)) currentChecks[id] = checkedAt[id];
+  }
+  state.archiveCompletionCheckedAt = currentChecks;
+  // Oldest checked first guarantees even very long/blocked archives cannot
+  // monopolize the run. Prefer Iranian and almost-finished titles on ties.
+  const due = queue.filter(({item}) =>
+    item.archiveAuditStatus !== 'blocked' || blockedSeriesRetryDue(item)
+  ).sort((a, b) =>
+    (Date.parse(currentChecks[a.id] || '') || 0) - (Date.parse(currentChecks[b.id] || '') || 0) ||
+    Number(inferIranian(b.item)) - Number(inferIranian(a.item)) ||
+    a.deficit - b.deficit || archiveItemYear(a.item) - archiveItemYear(b.item) ||
+    a.id.localeCompare(b.id)
+  );
+  stats.archiveCompletionDue = due.length;
+  for (const {item, id} of due.slice(0, archiveCompletionTitleLimit)) {
+    if (affiliateBudgetExhausted || affiliateScopeLimitReached() || runTimeBudgetReached('archive-completion')) break;
+    currentChecks[id] = new Date().toISOString();
+    stats.archiveCompletionVisited += 1;
+    try {
+      const result = await processSeries({ id, type: 'series' }, 'fast-backfill', {
+        onlyMissing: true,
+        episodeStrategy: 'missing',
+        archiveSweep: true,
+        episodeLimit: archiveCompletionEpisodeLimit,
+      });
+      stats.archiveCompletionEpisodesAdded += nonNegativeInt(result?.addedEpisodes, 0);
+      if (result?.archiveComplete) stats.archiveCompletionFinished += 1;
+      if (result?.newlyPublished) stats.archiveCompletionNewlyPublished += 1;
+      if (result?.retryLater) break;
+    } catch (error) {
+      rememberError(`archive-completion-${id}`, error);
+      if (isRunTimeBudgetError(error) || affiliateBudgetExhausted || affiliateScopeLimitReached()) break;
     }
   }
 }
@@ -3487,7 +3628,13 @@ async function processSeries(
   } else if (options.onlyMissing === true && options.episodeStrategy !== 'latest') {
     // Historical backfill must not re-request already playable episodes.
     // Latest refresh deliberately has its own bounded revalidation below.
-    selectedEpisodes = missingEpisodes.slice(0, positiveInt(options.episodeLimit, priorityEpisodesPerSeries));
+    const orderedMissing = options.archiveSweep === true
+      ? [...missingEpisodes].sort((a, b) =>
+          nonNegativeInt(state.archiveEpisodeFailures[archiveEpisodeKey(id, a)], 0) -
+          nonNegativeInt(state.archiveEpisodeFailures[archiveEpisodeKey(id, b)], 0) ||
+          compareEpisodes(a, b))
+      : missingEpisodes;
+    selectedEpisodes = orderedMissing.slice(0, positiveInt(options.episodeLimit, priorityEpisodesPerSeries));
   } else if (options.episodeStrategy === 'latest') {
     const limit = positiveInt(options.episodeLimit, priorityEpisodesPerSeries);
     // Latest sync must also revalidate existing media (including size/quality
