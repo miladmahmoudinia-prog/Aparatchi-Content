@@ -1,66 +1,319 @@
 import fs from 'node:fs/promises';
-import {sourceAvailabilitySignature, applyAvailability} from './title-availability.mjs';
-import {pathToFileURL} from 'node:url';
-const DAY=86400000, publicApi='https://seeko.film/api/v1/ghost/get/', panel='https://panel-api.upera.tv/api/v1/owner/';
-const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
-const unknown=()=>{throw Error('unconfirmed')};
-const check=x=>x||unknown();
-export function stored(item){return [...new Set([item.streamUrl,...(item.downloads||[]).flatMap(g=>[g.streamUrl,...(g.files||[]).map(f=>f.url)])].filter(Boolean))].sort()}
-export function confirmed(previous,key,now){return previous?.key===key && Number.isFinite(previous.first) && now-previous.first>=DAY}
-async function request(url,opts={}){return fetch(url,{...opts,redirect:'error',signal:AbortSignal.timeout(4500)})}
-const headers={Accept:'application/json'};
-async function json(url,opts){const r=await request(url,opts);check(r.ok && r.headers.get('content-type')?.includes('json'));const j=await r.json();check(j && j.success!==false && !j.error);return j}
-async function panelJson(route,method='GET'){const token=check(process.env.UPERA_PANEL_TOKEN);return json(panel+route,{method,headers:{...headers,Authorization:/^Bearer /i.test(token)?token:'Bearer '+token}})}
-async function deadUrl(raw){const u=new URL(raw);if(u.protocol!=='https:'||!/(^|\.)(upera\.tv|upera\.ir|upera\.net)$/i.test(u.hostname))return false;
- const r=await request(u,{headers:{Range:'bytes=0-2047'}});if([404,410].includes(r.status)){await r.body?.cancel();return true}
- if(!r.ok||!r.body){await r.body?.cancel();return false}const reader=r.body.getReader();try{let parts=[],n=0;while(n<128){const {value,done}=await reader.read();if(done)return /^This Video is Not For Streaming[.!]?$/i.test(Buffer.concat(parts).toString().trim());n+=value.length;if(n>=128)return false;parts.push(value)}return false}finally{await reader.cancel().catch(()=>{})}}
-// Reject unknown payload shapes rather than interpreting them as an empty link set.
-function linkRows(j){const a=j?.data?.links??j?.links??j?.data;check(Array.isArray(a));return a.map(row=>check(typeof row==='string'?row:row?.link||row?.url))}
-async function freshDead(id,type,deadline){const routes=[()=>panelJson('show_links/'+type+'/'+id)];for(const traffic of [0,1])for(const free of [false,true])routes.push(()=>{const q=new URLSearchParams({id,type,traffic:String(traffic),ref:check(process.env.UPERA_REF_ID),token:check(process.env.UPERA_TOKEN)});if(free)q.set('free','1');return json(publicApi+'getaffiliatelinks?'+q,{method:'POST',headers})});
- for(const route of routes){check(Date.now()<deadline);for(const link of linkRows(await route())){check(Date.now()<deadline);if(!await deadUrl(link))return false}}return true}
-export async function audit(item,deadline){const id=String(item.sourceContentId||item.id).replace(/--operator$/,'');check(uuid.test(id));const urls=stored(item);for(const url of urls){check(Date.now()<deadline);if(!await deadUrl(url))return false}
- const detail=await request(publicApi+item.type+'/'+id+(item.type==='series'?'?affiliate=1':''),{headers});check(detail.headers.get('content-type')?.includes('json'));const j=await detail.json();if([404,410].includes(detail.status)&&/^(movie|series|title) (not found|removed)\.?$/i.test(j?.message||''))return true;
- check(detail.ok && !j.error && j.success!==false);const data=j?.data??j;const record=data?.[item.type]??data?.[item.type+'s']??data;check(String((Array.isArray(record)?record[0]:record)?.id)===id);if(item.type==='movie')return freshDead(id,'movie',deadline);
- const ids=new Set();let page=1,last;do{check(Date.now()<deadline);const j=await panelJson('get/series/season/'+id+'?page='+page,'POST');const p=j?.data?.season??j?.data;check(Array.isArray(p?.data)&&Number(p.current_page)===page&&Number.isInteger(Number(p.last_page))&&Number(p.last_page)>=page&&Number.isInteger(p.total)&&p.total>=0);last=Number(p.last_page);for(const row of p.data){check(uuid.test(row?.id));ids.add(row.id)}if(page===last)check(ids.size===p.total);page++}while(page<=last);
- for(const g of item.downloads||[]){check(uuid.test(g.sourceEpisodeId));ids.add(g.sourceEpisodeId)}for(const ep of ids){check(Date.now()<deadline);if(!await freshDead(ep,'episode',deadline))return false}return true}
-export async function run(){
- const file='cleanup-state.json',catalog=JSON.parse(await fs.readFile('catalog.json'));let state;
- try{state=JSON.parse(await fs.readFile(file))}catch(e){if(e.code!=='ENOENT')throw e;state={seen:{},suspect:{},removed:[]}}
- state.seen ||= {}; state.suspect ||= {}; state.removed ||= []; state.hidden ||= [];
- const now=Date.now(),deadline=now+90000;
- const items=catalog.items.filter(i=>['movie','series'].includes(i.type));
- const byAge=(a,b)=>(state.seen[a.id]||0)-(state.seen[b.id]||0);
- const ordered=[...items].sort(byAge);
- const iranian=ordered.filter(i=>i.type==='series'&&(i.ir||i.categoryKeys?.includes('iranian-series')));
- const due=ordered.filter(i=>state.suspect[i.id]?.first<=now-DAY);
- // Give the known Iranian-series problem a reserved lane before the broad
- // archive rotation. Source checks are still bounded to the existing job.
- const batch=[...new Set([...due.slice(0,6),...iranian.slice(0,12),...ordered])];
- let changed=false,checked=0;const hidden=[];
- for(const item of batch){
-   if(Date.now()>=deadline||checked>=48||hidden.length>=12)break;
-   state.seen[item.id]=now;checked++;
-   let dead=false;try{dead=await audit(item,deadline)}catch{/* network/shape/budget errors are not removal evidence */}
-   if(!dead){delete state.suspect[item.id];continue}
-   const key=sourceAvailabilitySignature(item),prev=state.suspect[item.id];
-   if(confirmed(prev,key,now)){
-     if(item.sourceAvailabilityStatus!=='confirmed-unavailable'||item.sourceAvailabilitySignature!==key){
-       // Retain full credits, metadata and link history for restoration; only
-       // the generated public catalog excludes confirmed unavailable titles.
-       item.sourceAvailabilityStatus='confirmed-unavailable';
-       item.sourceAvailabilitySignature=key;
-       hidden.push(item.id);state.hidden.push({id:item.id,at:now,key});changed=true;
-     }
-     delete state.suspect[item.id];
-   }else if(prev?.key!==key)state.suspect[item.id]={key,first:now};
- }
- // A changed source link is a new piece of evidence: retry instead of
- // perpetuating an old tombstone after a legitimate catalog refresh.
- const before=items.filter(i=>i.sourceAvailabilityStatus==='confirmed-unavailable').length;
- applyAvailability(items,{});
- if(items.filter(i=>i.sourceAvailabilityStatus==='confirmed-unavailable').length!==before)changed=true;
- if(changed){catalog.updatedAt=new Date().toISOString();await fs.writeFile('catalog.json',JSON.stringify(catalog,null,2)+'\n')}
- await fs.writeFile(file,JSON.stringify(state,null,2)+'\n');
- console.log(JSON.stringify({checked,suspects:Object.keys(state.suspect).length,hidden}));
+import { sourceAvailabilitySignature, applyAvailability, applySourceAvailability } from './title-availability.mjs';
+import { pathToFileURL } from 'node:url';
+
+const DAY = 86400000;
+const publicApi = 'https://seeko.film/api/v1/ghost/get/';
+const panel = 'https://panel-api.upera.tv/api/v1/owner/';
+const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+const absentMessage = /^(?:movie|series|episode|title|content|video|links?) (?:not found|removed)\.?$/i;
+const check = value => { if (!value) throw Error('unconfirmed provider response'); return value; };
+const headers = { Accept: 'application/json' };
+const keyFor = item => `${item.type}:${item.id}`;
+const positive = (value, fallback, max) => Math.min(max, Math.max(1, Number.parseInt(value, 10) || fallback));
+
+export function stored(item) {
+  return [...new Set([item.streamUrl, ...(item.downloads || []).flatMap(g =>
+    [g.streamUrl, ...(g.files || []).map(f => f.url)])].filter(Boolean))].sort();
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await run();
+export function confirmed(previous, key, now) {
+  return previous?.key === key && Number.isFinite(previous.first) && now - previous.first >= DAY;
+}
+
+function makeLimiter({ deadline, maxRequests = Infinity, delayMs = 0, fetcher = fetch }) {
+  let requests = 0, next = 0;
+  let limited = false;
+  return {
+    get requests() { return requests; },
+    get limited() { return limited; },
+    async request(url, opts = {}) {
+      check(!limited && Date.now() < deadline && requests < maxRequests);
+      const slot = Math.max(Date.now(), next);
+      next = slot + delayMs;
+      requests++;
+      if (slot > Date.now()) await new Promise(resolve => setTimeout(resolve, slot - Date.now()));
+      check(Date.now() < deadline);
+      const result = await fetcher(url, { ...opts, redirect: 'error',
+        signal: AbortSignal.timeout(Math.max(1, Math.min(4500, deadline - Date.now()))) });
+      // Stop this sweep on provider throttling; don't treat it as deletion.
+      if (result.status === 429) limited = true;
+      return result;
+    },
+  };
+}
+
+async function json(request, url, opts, { permitAbsent = false } = {}) {
+  const r = await request(url, opts);
+  check(r.headers.get('content-type')?.includes('json'));
+  const j = await r.json();
+  if (permitAbsent && [400, 404, 410].includes(r.status) && absentMessage.test(String(j?.message || ''))) {
+    return { explicitAbsent: true };
+  }
+  check(r.ok && j && j.success !== false && !j.error && j.status !== false);
+  return j;
+}
+async function panelJson(request, route, method = 'GET', permitAbsent = false) {
+  const token = check(process.env.UPERA_PANEL_TOKEN);
+  return json(request, panel + route, {
+    method, headers: { ...headers, Authorization: /^Bearer /i.test(token) ? token : 'Bearer ' + token },
+  }, { permitAbsent });
+}
+
+// Only an explicit provider 404/410 or short deletion message is a dead link.
+// Access restrictions and redirects are UNKNOWN, never deletion evidence.
+async function mediaStatus(request, raw) {
+  let u;
+  try { u = new URL(raw); } catch { return 'unknown'; }
+  if (u.protocol !== 'https:' || !/(^|\.)(upera\.tv|upera\.ir|upera\.net)$/i.test(u.hostname)) return 'unknown';
+  try {
+    const r = await request(u, { headers: { Range: 'bytes=0-2047', Accept: '*/*' } });
+    if ([404, 410].includes(r.status)) { await r.body?.cancel(); return 'dead'; }
+    if (!r.ok || !r.body) { await r.body?.cancel(); return 'unknown'; }
+    const type = r.headers.get('content-type') || '';
+    if (/^video\//i.test(type) || /mpegurl/i.test(type)) { await r.body.cancel(); return 'healthy'; }
+    const reader = r.body.getReader();
+    try {
+      const parts = []; let n = 0;
+      while (n < 128) {
+        const { value, done } = await reader.read();
+        if (done) {
+          const message = Buffer.concat(parts).toString().trim();
+          if (/^This Video is Not For Streaming[.!]?$/i.test(message)) return 'dead';
+          if (/^#EXTM3U/.test(message)) return 'healthy';
+          return 'unknown';
+        }
+        n += value.length;
+        if (n >= 128) return /octet-stream/i.test(type) ? 'healthy' : 'unknown';
+        parts.push(Buffer.from(value));
+      }
+      return 'unknown';
+    } finally { await reader.cancel().catch(() => {}); }
+  } catch { return 'unknown'; }
+}
+
+// Accept explicit empty arrays only. Unknown/nested payloads are not empty.
+function linkRows(j) {
+  if (j.explicitAbsent) return [];
+  const rows = j?.data?.links ?? j?.links ?? j?.data;
+  if (Array.isArray(rows) && rows.length === 0) return [];
+  // The provider may group qualities/languages under nested objects. Such a
+  // payload can protect a title, but an unrecognized empty structure cannot
+  // be treated as deletion evidence.
+  const found = [];
+  const visit = (value, depth = 0) => {
+    if (depth > 8 || value == null) return;
+    if (typeof value === 'string') {
+      if (/^https?:\/\//i.test(value)) found.push(value);
+      return;
+    }
+    if (Array.isArray(value)) { value.forEach(v => visit(v, depth + 1)); return; }
+    if (typeof value === 'object') {
+      // Inspect every nested URL, including a portal/player URL whose key
+      // is unfamiliar. An extra URL can only protect, not remove, a title.
+      for (const v of Object.values(value)) visit(v, depth + 1);
+    }
+  };
+  if (Array.isArray(rows)) {
+    for (const row of rows) {
+      const before = found.length;
+      visit(row);
+      check(found.length > before);
+    }
+  } else visit(rows);
+  check(found.length);
+  return [...new Set(found)];
+}
+
+// The owner panel and all public traffic/free variants must independently
+// confirm absence. An offered link that cannot be probed is still protected.
+async function freshStatus(id, type, request) {
+  const routes = [() => panelJson(request, 'show_links/' + type + '/' + id, 'GET', true)];
+  for (const traffic of [0, 1]) for (const free of [false, true]) routes.push(() => {
+    const q = new URLSearchParams({ id, type, traffic: String(traffic),
+      ref: check(process.env.UPERA_REF_ID), token: check(process.env.UPERA_TOKEN) });
+    if (free) q.set('free', '1');
+    return json(request, publicApi + 'getaffiliatelinks?' + q, { method: 'POST', headers }, { permitAbsent: true });
+  });
+  const seen = new Set();
+  for (const route of routes) {
+    for (const link of linkRows(await route())) {
+      if (seen.has(link)) continue;
+      seen.add(link);
+      const status = await mediaStatus(request, link);
+      if (status !== 'dead') return status === 'healthy' ? 'healthy' : 'offered';
+    }
+  }
+  return 'absent';
+}
+
+async function detailStatus(item, id, request) {
+  const j = await json(request, publicApi + item.type + '/' + id +
+    (item.type === 'series' ? '?affiliate=1' : ''), { headers }, { permitAbsent: true });
+  if (j.explicitAbsent) return 'absent';
+  const data = j?.data ?? j;
+  const record = data?.[item.type] ?? data?.[item.type + 's'] ?? data;
+  const row = Array.isArray(record) ? record[0] : Array.isArray(record?.data) ? record.data[0] : record;
+  check(String(row?.id) === id);
+  return 'present';
+}
+
+async function panelEpisodes(id, request) {
+  const ids = new Set();
+  let page = 1, last;
+  do {
+    const j = await panelJson(request, 'get/series/season/' + id + '?page=' + page, 'POST', true);
+    if (j.explicitAbsent) { check(page === 1); return { ids, absent: true }; }
+    const p = j?.data?.season ?? j?.data;
+    check(Array.isArray(p?.data) && Number(p.current_page) === page &&
+      Number.isInteger(Number(p.last_page)) && Number(p.last_page) >= page &&
+      Number.isInteger(Number(p.total)) && Number(p.total) >= 0);
+    last = Number(p.last_page);
+    for (const row of p.data) { check(uuid.test(row?.id)); ids.add(row.id); }
+    if (page === last) check(ids.size === Number(p.total));
+    page++;
+  } while (page <= last);
+  return { ids, absent: ids.size === 0 };
+}
+
+// A source-first audit handles CDN 403/geoblocking without pretending 403
+// means deletion. Before hiding, require explicit upstream absence; a stored
+// healthy alternative still wins. Full long-series checks are bounded.
+export async function inspect(item, deadline, request = makeLimiter({ deadline }).request) {
+  const id = String(item.sourceContentId || item.id).replace(/--operator$/, '');
+  check(uuid.test(id));
+  let used = 0;
+  const limitedRequest = (...args) => { check(++used <= 48 && Date.now() < deadline); return request(...args); };
+  let detail = 'unknown';
+  try { detail = await detailStatus(item, id, limitedRequest); } catch {}
+  if (item.type === 'movie') {
+    const fresh = await freshStatus(id, 'movie', limitedRequest);
+    if (fresh !== 'absent') return fresh;
+    // A validated detail response plus independently confirmed empty affiliate
+    // feeds is enough even if old URLs return 403. Ambiguous detail is not.
+    if (detail === 'unknown') return 'unknown';
+  } else {
+    const { ids, absent } = await panelEpisodes(id, limitedRequest);
+    if (!(detail === 'absent' && absent)) {
+      if (detail !== 'present') return 'unknown';
+      for (const g of item.downloads || []) {
+        check(uuid.test(g.sourceEpisodeId)); ids.add(g.sourceEpisodeId);
+      }
+      for (const ep of ids) {
+        const fresh = await freshStatus(ep, 'episode', limitedRequest);
+        if (fresh !== 'absent') return fresh;
+      }
+    }
+  }
+  // Old active links protect a title even when its listing was removed.
+  // Check all stored links for a conclusive result; large/ambiguous series
+  // are deferred rather than hidden based on just a few episode probes.
+  for (const link of stored(item)) {
+    if (await mediaStatus(limitedRequest, link) === 'healthy') return 'storedHealthy';
+    check(used <= 48 && Date.now() < deadline);
+  }
+  return 'absent';
+}
+
+export async function audit(item, deadline, request) {
+  return (await inspect(item, deadline, request)) === 'absent';
+}
+
+// All-negative/unauthenticated feeds cannot mass-hide titles. Require a
+// positive offered/healthy source response in the SAME sweep before removal.
+export async function run({
+  now = Date.now(),
+  maxTitles = positive(process.env.APARATCHI_AVAILABILITY_TITLES, 260, 1000),
+  maxRequests = positive(process.env.APARATCHI_AVAILABILITY_REQUESTS, 1100, 2000),
+  durationMs = positive(process.env.APARATCHI_AVAILABILITY_SECONDS, 480, 900) * 1000,
+  delayMs = positive(process.env.APARATCHI_AVAILABILITY_DELAY_MS, 300, 3000),
+  workers = 4,
+} = {}) {
+  const file = 'cleanup-state.json', catalog = JSON.parse(await fs.readFile('catalog.json'));
+  let state;
+  try { state = JSON.parse(await fs.readFile(file)); }
+  catch (e) { if (e.code !== 'ENOENT') throw e; state = {}; }
+  state.seen ||= {}; state.suspect ||= {}; state.hidden ||= []; state.confirmed ||= {};
+  const deadline = now + durationMs;
+  const limiter = makeLimiter({ deadline, maxRequests, delayMs });
+  const items = catalog.items.filter(i => ['movie', 'series'].includes(i.type));
+  const eligible = items.filter(i => stored(i).length &&
+    (i.type === 'movie' || i.publicationStatus === 'published' || i.visibilityLocked ||
+      i.sourceAvailabilityStatus === 'confirmed-unavailable' || state.confirmed[keyFor(i)]));
+  const byAge = (a, b) => (state.seen[keyFor(a)] || 0) - (state.seen[keyFor(b)] || 0);
+  const ordered = [...eligible].sort(byAge);
+  const due = ordered.filter(i => state.suspect[keyFor(i)]?.first <= now - DAY);
+  const iranian = ordered.filter(i => i.type === 'series' && (i.ir || i.categoryKeys?.includes('iranian-series')));
+  const movies = ordered.filter(i => i.type === 'movie');
+  const batch = [...new Set([...due.slice(0, 48), ...iranian.slice(0, 35), ...movies.slice(0, 100), ...ordered])].slice(0, maxTitles);
+  const results = [];
+  let cursor = 0;
+  await Promise.all(Array.from({ length: workers }, async () => {
+    while (cursor < batch.length && Date.now() < deadline && !limiter.limited && limiter.requests < maxRequests) {
+      const item = batch[cursor++], key = keyFor(item);
+      let outcome = 'unknown';
+      try { outcome = await inspect(item, deadline, limiter.request); } catch {}
+      state.seen[key] = now;
+      results.push({ item, key, outcome });
+    }
+  }));
+  const positiveSource = results.some(x => x.outcome === 'healthy' || x.outcome === 'offered');
+  const report = { startedAt: new Date(now).toISOString(), candidates: eligible.length, checked: results.length,
+    requests: limiter.requests, throttled: limiter.limited, healthy: 0, storedHealthy: 0, offered: 0, unknown: 0, absent: 0,
+    corroboratedSource: positiveSource, suspects: 0, hidden: [], restored: [] };
+  let changed = false;
+  for (const { item, key, outcome } of results) {
+    report[outcome]++;
+    const signature = sourceAvailabilitySignature(item);
+    const prev = state.suspect[key];
+    if (outcome === 'healthy' || outcome === 'storedHealthy' || outcome === 'offered') {
+      delete state.suspect[key];
+      // Only a genuinely healthy media response restores the SAME old links.
+      // Changed links automatically invalidate old confirmations at rebuild.
+      if ((outcome === 'healthy' || outcome === 'storedHealthy') && (item.sourceAvailabilityStatus === 'confirmed-unavailable' || state.confirmed[key])) {
+        delete state.confirmed[key]; delete item.sourceAvailabilityStatus; delete item.sourceAvailabilitySignature;
+        report.restored.push(item.id); changed = true;
+      }
+      continue;
+    }
+    // Unknowns do not confirm or erase the earlier evidence. A subsequent
+    // explicit absence still requires a full day with the same signature.
+    if (outcome !== 'absent' || !positiveSource || limiter.limited) continue;
+    if (confirmed(prev, signature, now)) {
+      if (report.hidden.length >= 30) continue;
+      if (item.sourceAvailabilityStatus !== 'confirmed-unavailable' || item.sourceAvailabilitySignature !== signature) {
+        item.sourceAvailabilityStatus = 'confirmed-unavailable';
+        item.sourceAvailabilitySignature = signature;
+        state.confirmed[key] = { signature, at: now };
+        report.hidden.push(item.id); changed = true;
+      }
+      state.confirmed[key] ||= { signature, at: now };
+      delete state.suspect[key];
+    } else if (prev?.key !== signature) state.suspect[key] = { key: signature, first: now };
+  }
+  const keys = new Map(items.map(item => [keyFor(item), item]));
+  for (const [key, record] of Object.entries(state.confirmed)) {
+    const item = keys.get(key);
+    if (!item || sourceAvailabilitySignature(item) !== record.signature) delete state.confirmed[key];
+  }
+  // Keep the state bounded; old IDs and pre-v2 keys aren't needed.
+  for (const map of [state.seen, state.suspect]) {
+    for (const key of Object.keys(map)) if (!keys.has(key)) delete map[key];
+  }
+  state.hidden = [...state.hidden, ...report.hidden.map(id => ({ id, at: now }))].slice(-100);
+  report.suspects = Object.keys(state.suspect).length;
+  report.confirmedUnavailable = Object.keys(state.confirmed).length;
+  report.finishedAt = new Date().toISOString();
+  const before = items.filter(i => i.sourceAvailabilityStatus === 'confirmed-unavailable').length;
+  applyAvailability(items, {});
+  applySourceAvailability(items, state);
+  if (items.filter(i => i.sourceAvailabilityStatus === 'confirmed-unavailable').length !== before) changed = true;
+  if (changed) {
+    catalog.updatedAt = report.finishedAt;
+    await fs.writeFile('catalog.json', JSON.stringify(catalog) + '\n');
+  }
+  await fs.writeFile(file, JSON.stringify(state, null, 2) + '\n');
+  await fs.writeFile('availability-report.json', JSON.stringify(report, null, 2) + '\n');
+  console.log(JSON.stringify(report));
+  return report;
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await run();

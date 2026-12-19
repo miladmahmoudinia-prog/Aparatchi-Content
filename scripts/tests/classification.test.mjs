@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classifyCatalogItem } from '../classification.mjs';
+import { classifyCatalogItem, sourceRegionalMetadata, repairKoreanShelf } from '../classification.mjs';
 
 const classify = (overrides = {}) => classifyCatalogItem({
   type: 'movie',
@@ -194,4 +194,28 @@ test('animated child-song titles stay in Kids instead of generic Animation', () 
   assert.ok(result.categoryKeys.includes('kids'));
   assert.ok(!result.categoryKeys.includes('animation-movies'));
   assert.ok(!result.categoryKeys.includes('iranian-movies'));
+});
+
+test('Korean region handles language aliases, missing metadata and country names', () => {
+  for (const metadata of [
+    {originalLanguage:'ko-KR',countryCodes:[]},
+    {originalLanguage:'kor',countryCodes:['KR']},
+    {originalLanguage:'unknown',countryCodes:['KOR']},
+    {originalLanguage:'en',countryCodes:['KR']},
+    {originalLanguage:'',countryCodes:[],countryNames:['South Korea']},
+    {originalLanguage:'',countryCodes:[],sourceCountryCodes:['KR']},
+    {originalLanguage:'en',countryCodes:['US','KR'],originCountryCodes:['KR']},
+  ]) {
+    assert.ok(classify({...metadata,type:'series'}).categoryKeys.includes('korean-series'),JSON.stringify(metadata));
+    assert.ok(classify(metadata).categoryKeys.includes('korean-movies'),JSON.stringify(metadata));
+  }
+  assert.ok(classify({originalLanguage:'en',countryCodes:['US','KR']}).categoryKeys.includes('foreign-movies'));
+  assert.ok(classify({originalLanguage:'en',countryCodes:['TH','KR']}).categoryKeys.includes('foreign-movies'));
+  assert.deepEqual(sourceRegionalMetadata({country:{name:'Republic of Korea'}},null),{sourceCountryCodes:['KR']});
+});
+test('published Korean shelf repair preserves operator and other custom categories',()=>{
+  const item={type:'movie',name:'Sample',originalLanguage:'en',countryCodes:['KR'],categoryKeys:['movies','foreign-movies','mobile-operator'],categoryLabels:['فیلم‌ها','فیلم خارجی','ویژه اینترنت همراه']};
+  assert.equal(repairKoreanShelf(item),true);
+  assert.deepEqual(item.categoryKeys,['movies','mobile-operator','korean-movies']);
+  assert.equal(repairKoreanShelf(item),false);
 });

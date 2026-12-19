@@ -4,11 +4,12 @@ import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { writeClientCatalogArtifacts } from './client-catalog.mjs';
-import { auditTitleAvailability, applyAvailability } from './title-availability.mjs';
+import { auditTitleAvailability, applyAvailability, applySourceAvailability } from './title-availability.mjs';
 import { applyVerifiedPersianTitleOverrides } from './persian-title-overrides.mjs';
 import { applyOperatorMetadataRepair } from './operator-metadata-repair.mjs';
 import {
   classifyCatalogItem as classifyCatalogRules,
+  sourceRegionalMetadata,
   classicComedyCollectionFor,
   isManagedCategoryKey as managedCategoryKey,
   isManagedCategoryLabel as managedCategoryLabel,
@@ -443,6 +444,7 @@ const defaultState = {
 
 const catalog = await readJson(catalogPath, defaultCatalog);
 const state = await readJson(statePath, defaultState);
+const sourceAvailabilityState = await readJson(path.join(root, 'cleanup-state.json'), {});
 
 const isTrustedGeneratedEpisodeArtwork = (value) =>
   /^(?:\.\/)?assets\/media\/episodes\/[a-f0-9]{24}\.jpg$/i.test(cleanText(value));
@@ -6322,7 +6324,7 @@ function normalizeMovie(
       {
         nameFa: sourcePersianTitle(movie) || movie.name,
         name: movie.name || movie.name_fa,
-        existing,
+        existing: { ...existing, ...sourceRegionalMetadata(movie, existing) },
       },
     );
 
@@ -6349,6 +6351,7 @@ function normalizeMovie(
 
   return {
     ...(existing || {}),
+    ...sourceRegionalMetadata(movie, existing),
 
     id,
     slug: `movie-${id}`,
@@ -6496,7 +6499,7 @@ function normalizeSeries(
       {
         nameFa: sourcePersianTitle(series) || series.name,
         name: series.name || series.name_fa,
-        existing,
+        existing: { ...existing, ...sourceRegionalMetadata(series, existing) },
       },
     );
 
@@ -6534,6 +6537,7 @@ function normalizeSeries(
 
   return {
     ...(existing || {}),
+    ...sourceRegionalMetadata(series, existing),
 
     id,
     slug: `series-${id}`,
@@ -9202,6 +9206,7 @@ async function writeJson(
 
 async function writeCatalogAndManifest(value) {
   applyAvailability(value.items, state.titleAvailabilityAudit || {});
+  applySourceAvailability(value.items, sourceAvailabilityState, state.titleAvailabilityAudit || {});
   applyVerifiedPersianTitleOverrides(value);
   const serialized = `${JSON.stringify(value)}\n`;
   const clientArtifacts = await writeClientCatalogArtifacts(root, value);

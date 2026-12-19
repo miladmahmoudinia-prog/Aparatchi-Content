@@ -1,0 +1,51 @@
+name: Audit unavailable movies and series
+on:
+  schedule:
+    - cron: '42 4,16 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/audit-title-availability.yml'
+permissions:
+  contents: write
+concurrency:
+  group: aparatchi-content-write-lock
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Test availability and regional classification
+        run: |
+          node --check scripts/audit-unavailable.mjs
+          node --check scripts/sync-upera.mjs
+          node --check scripts/enrich-tmdb.mjs
+          node --test scripts/tests/audit-unavailable.test.mjs scripts/tests/title-availability.test.mjs scripts/tests/classification.test.mjs scripts/tests/iranian-series-lane-workflow.test.mjs scripts/test-archive-sweep.mjs
+      - name: Rotate source availability checks
+        env:
+          UPERA_REF_ID: ${{ secrets.UPERA_REF_ID }}
+          UPERA_TOKEN: ${{ secrets.UPERA_TOKEN }}
+          UPERA_PANEL_TOKEN: ${{ secrets.UPERA_PANEL_TOKEN }}
+          APARATCHI_AVAILABILITY_TITLES: '260'
+          APARATCHI_AVAILABILITY_REQUESTS: '1100'
+          APARATCHI_AVAILABILITY_SECONDS: '480'
+          APARATCHI_AVAILABILITY_DELAY_MS: '300'
+        run: node scripts/audit-unavailable.mjs
+      - name: Publish availability and Korean shelf repairs
+        run: |
+          set -euo pipefail
+          node scripts/rebuild-client-catalog.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'chore: audit provider availability and repair Korean shelves'
+          git push origin HEAD:main

@@ -3,13 +3,24 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { writeClientCatalogArtifacts } from './client-catalog.mjs';
 
-import { reviewedGeneralDocs } from './classification.mjs';
+import { reviewedGeneralDocs, repairKoreanShelf } from './classification.mjs';
+import { applyAvailability, applySourceAvailability } from './title-availability.mjs';
 const root = process.cwd();
 const catalogPath = path.join(root, 'catalog.json');
 const manifestPath = path.join(root, 'catalog-manifest.json');
 const previousCatalog = await fs.readFile(catalogPath, 'utf8');
 const catalog = JSON.parse(previousCatalog);
+async function readOptionalState(name) {
+  try { return JSON.parse(await fs.readFile(path.join(root, name), 'utf8')); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; return {}; }
+}
+const sourceState = await readOptionalState('cleanup-state.json');
+const syncState = await readOptionalState('sync-state.json');
+applyAvailability(catalog.items, syncState.titleAvailabilityAudit || {});
+applySourceAvailability(catalog.items, sourceState, syncState.titleAvailabilityAudit || {});
+let koreanShelvesRepaired = 0;
 for (const item of catalog.items) {
+  if (repairKoreanShelf(item)) koreanShelvesRepaired++;
   if (!reviewedGeneralDocs.has(item.id)) continue;
   const fields = { isDocumentary: true, isWildlife: false, contentKind: 'documentary',
     categoryKeys: [...new Set([...(item.categoryKeys || []).filter(k => k !== 'wildlife'), 'documentaries'])],
@@ -19,6 +30,10 @@ for (const item of catalog.items) {
   }
 }
 // Lossless compaction: never delete titles, metadata or playable links to fit GitHub.
+if (koreanShelvesRepaired) {
+  catalog.updatedAt = new Date().toISOString();
+  console.log(`Korean shelf repairs: ${koreanShelvesRepaired}`);
+}
 const catalogSerialized = `${JSON.stringify(catalog)}\n`;
 if (Buffer.byteLength(catalogSerialized) >= 100 * 1024 * 1024) {
   throw new Error('Canonical catalog exceeds GitHub 100 MiB limit even after lossless compaction. Preserve existing published catalog; migrate storage to shards.');

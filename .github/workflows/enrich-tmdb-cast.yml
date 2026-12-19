@@ -1,9 +1,6 @@
 name: Enrich cast images from TMDB
 
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/enrich-tmdb-cast.yml']
   schedule:
     # Run after the twice-daily sync, archive and episode artwork windows.
     - cron: '14 5,17 * * *'

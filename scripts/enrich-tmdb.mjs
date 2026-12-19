@@ -3,7 +3,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { classifyCatalogItem as classifyCatalogRules } from './classification.mjs';
+import { classifyCatalogItem as classifyCatalogRules, normalizeRegionalCountry, normalizeOriginalLanguage, regionalCountryCodes } from './classification.mjs';
 
 const root = process.cwd();
 const catalogPath = path.join(root, 'catalog.json');
@@ -468,20 +468,19 @@ async function fetchTitleDetails(mediaType, id) {
 }
 
 function normalizeCountryCode(value) {
-  const code = cleanText(value).toUpperCase();
-  return /^[A-Z]{2}$/.test(code) ? code : '';
+  return normalizeRegionalCountry(value);
 }
 
 function buildTmdbMetadata(details, mediaType, item) {
   const productionCountries = Array.isArray(details?.production_countries)
     ? details.production_countries
     : [];
-  const originCountry = mediaType === 'tv' && Array.isArray(details?.origin_country)
+  const originCountry = Array.isArray(details?.origin_country)
     ? details.origin_country
     : [];
   const countryCodes = [...new Set([
-    ...productionCountries.map((country) => normalizeCountryCode(country?.iso_3166_1)),
     ...originCountry.map(normalizeCountryCode),
+    ...productionCountries.map((country) => normalizeCountryCode(country?.iso_3166_1)),
   ].filter(Boolean))];
   const namesByCode = new Map(
     productionCountries
@@ -564,6 +563,7 @@ function buildTmdbMetadata(details, mediaType, item) {
 
   return {
     countryCodes,
+    originCountryCodes: regionalCountryCodes(originCountry),
     countryLabels: countryCodes.map((code) => COUNTRY_LABELS_FA[code] || namesByCode.get(code) || code),
     countryNames: countryCodes.map((code) => namesByCode.get(code) || COUNTRY_NAMES_EN[code] || code),
     originalLanguage,
@@ -624,6 +624,7 @@ function applyTmdbMetadata(item, metadataValue) {
 
   const before = JSON.stringify({
     countryCodes: item.countryCodes,
+    originCountryCodes: item.originCountryCodes,
     countryLabels: item.countryLabels,
     countryNames: item.countryNames,
     originalLanguage: item.originalLanguage,
@@ -652,6 +653,7 @@ function applyTmdbMetadata(item, metadataValue) {
   });
 
   item.countryCodes = effectiveCodes;
+  if (Array.isArray(metadata.originCountryCodes)) item.originCountryCodes = regionalCountryCodes(metadata.originCountryCodes);
   item.countryLabels = effectiveCodes.map((code, index) =>
     cleanText(metadata.countryLabels?.[index]) || COUNTRY_LABELS_FA[code] || code,
   );
@@ -729,6 +731,7 @@ function applyTmdbMetadata(item, metadataValue) {
 
   const after = JSON.stringify({
     countryCodes: item.countryCodes,
+    originCountryCodes: item.originCountryCodes,
     countryLabels: item.countryLabels,
     countryNames: item.countryNames,
     originalLanguage: item.originalLanguage,
@@ -805,10 +808,9 @@ function localTitleText(item) {
 
 function applyLocalClassification(item) {
   const forcedForeign = String(item?.id || '') === '2fa8a430-d3de-11f1-b3f6-d5747067b29a';
-  const codes = Array.isArray(item?.countryCodes)
-    ? item.countryCodes.map(normalizeCountryCode).filter((code) => !forcedForeign || code !== 'IR')
-    : [];
-  const originalLanguage = cleanText(item?.originalLanguage).toLowerCase();
+  const explicitCodes = regionalCountryCodes(item.countryCodes);
+  const codes = (explicitCodes.length ? explicitCodes : regionalCountryCodes(item.originCountryCodes, item.countryLabels, item.countryNames, item.sourceCountryCodes)).filter(code => !forcedForeign || code !== 'IR');
+  const originalLanguage = normalizeOriginalLanguage(item.originalLanguage) || normalizeOriginalLanguage(item.sourceOriginalLanguage);
   if (forcedForeign) item.ir = false;
   if (isIranianCatalogItem(item) && !codes.includes('IR')) codes.push('IR');
   if (originalLanguage === 'ko' && !codes.includes('KR')) codes.push('KR');
@@ -930,6 +932,7 @@ function sanitizeInvalidTmdbData(item) {
     tmdb: item.tmdb,
     tmdbEnrichedAt: item.tmdbEnrichedAt,
     countryCodes: item.countryCodes,
+    originCountryCodes: item.originCountryCodes,
     countryLabels: item.countryLabels,
     countryNames: item.countryNames,
     originalLanguage: item.originalLanguage,
@@ -958,6 +961,7 @@ function sanitizeInvalidTmdbData(item) {
     tmdb: item.tmdb,
     tmdbEnrichedAt: item.tmdbEnrichedAt,
     countryCodes: item.countryCodes,
+    originCountryCodes: item.originCountryCodes,
     countryLabels: item.countryLabels,
     countryNames: item.countryNames,
     originalLanguage: item.originalLanguage,

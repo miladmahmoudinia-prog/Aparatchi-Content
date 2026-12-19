@@ -1,8 +1,69 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {audit,confirmed} from '../audit-unavailable.mjs';
-const id='11111111-2222-3333-4444-555555555555', movie={id,type:'movie'},url='https://cdn.upera.tv/media/x';
-function reply(j,status=200){return Response.json(j,{status})}
-async function probe(item,fetcher){const save=global.fetch;global.fetch=fetcher;try{return await audit(item,Date.now()+10000)}finally{global.fetch=save}}
-test('one surviving episode protects series',async()=>{let calls=0;assert.equal(await probe({id,type:'series',downloads:[{files:[{url},{url:url+'2'}]}]},async()=>++calls===1?reply({},410):new Response('video')),false);assert.equal(calls,2)});
-test('provider explicitly removed title; ambiguous errors never authorize',async()=>{assert.equal(await probe(movie,()=>reply({message:'Movie not found'},404)),true);await assert.rejects(probe(movie,()=>reply({},503)));assert.equal(await probe({...movie,streamUrl:url},()=>reply({},403)),false)});
-test('all sources explicitly empty vs fresh replacement',async()=>{for(const k of ['UPERA_PANEL_TOKEN','UPERA_REF_ID','UPERA_TOKEN'])process.env[k]='test';for(const replacement of [false,true]){let variants=0;const result=await probe(movie,async u=>{u=String(u);if(u===url)return new Response('mp4');if(u.includes('/get/movie/'))return reply({data:{movie:{id}}});if(u.includes('getaffiliatelinks'))variants++;return reply({data:{links:replacement&&variants===4?[{url}]:[]}})});assert.equal(variants,4);assert.equal(result,!replacement)}});
-test('time and unchanged link signature both required',()=>{const p={key:'x',first:100};assert.equal(confirmed(p,'x',1000),false);assert.equal(confirmed(p,'y',86400100),false);assert.equal(confirmed(p,'x',86400100),true)});
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { audit, inspect, confirmed } from '../audit-unavailable.mjs';
+import { sourceAvailabilitySignature, applySourceAvailability } from '../title-availability.mjs';
+
+const id='11111111-2222-3333-4444-555555555555';
+const ep='aaaa1111-2222-3333-4444-555555555555';
+const url='https://cdn.upera.tv/media/x.mp4';
+const movie={id,type:'movie',streamUrl:url};
+for(const k of ['UPERA_PANEL_TOKEN','UPERA_REF_ID','UPERA_TOKEN']) process.env[k]='test';
+const reply=(j,status=200)=>Response.json(j,{status});
+const linkReply=links=>reply({data:{links}});
+const video=()=>new Response('valid video bytes',{status:206,headers:{'content-type':'video/mp4'}});
+const probe=(item,fetcher)=>inspect(item,Date.now()+10000,async(u,opts)=>fetcher(String(u),opts));
+function movieRoute(u,{detailStatus=200,links=[],storedStatus=403}={}) {
+  if(u===url)return storedStatus===206?video():new Response('',{status:storedStatus});
+  if(u.includes('/get/movie/'))return detailStatus===200?reply({data:{movie:{id}}}):reply({message:detailStatus===404?'Movie not found':'ambiguous'},detailStatus);
+  return linkReply(links);
+}
+test('source-first confirmation handles removed media when GitHub is forbidden',async()=>{
+  let sourceChecks=0;
+  const result=await probe(movie,u=>{if(u.includes('getaffiliatelinks')||u.includes('show_links'))sourceChecks++;return movieRoute(u)});
+  assert.equal(result,'absent'); assert.equal(sourceChecks,5);
+});
+test('explicit removed title with empty feeds vs live stored alternative',async()=>{
+  assert.equal(await probe(movie,u=>movieRoute(u,{detailStatus:404})),'absent');
+  assert.equal(await probe(movie,u=>movieRoute(u,{detailStatus:404,storedStatus:206})),'storedHealthy');
+});
+test('a provider-offered link protects a title even with CDN 403',async()=>{
+  assert.equal(await probe(movie,u=>movieRoute(u,{links:[{url}]})),'offered');
+  assert.equal(await probe(movie,u=>movieRoute(u,{links:[{url}],storedStatus:206})),'healthy');
+});
+test('ambiguous detail, API authentication errors, malformed shapes and throttles cannot hide',async()=>{
+  assert.equal(await probe(movie,u=>movieRoute(u,{detailStatus:400})),'unknown');
+  for(const status of [403,429,503]){
+    await assert.rejects(probe(movie,u=>u.includes('show_links')?reply({},status):movieRoute(u)));
+  }
+  await assert.rejects(probe(movie,u=>u.includes('show_links')?reply({data:{unexpected:[]}}):movieRoute(u)));
+});
+test('one surviving series episode protects the whole series',async()=>{
+  const series={id,type:'series',downloads:[{sourceEpisodeId:ep,files:[{url}]}]};
+  const outcome=await probe(series,u=>{
+    if(u.includes('/get/series/season/'))return reply({data:{season:{data:[{id:ep}],current_page:1,last_page:1,total:1}}});
+    if(u.includes('/get/series/'))return reply({data:{series:{id}}});
+    if(u===url)return video();
+    return linkReply([{url}]);
+  });
+  assert.equal(outcome,'healthy');
+});
+test('time and unchanged link signature both required',()=>{
+  const p={key:'x',first:100};
+  assert.equal(confirmed(p,'x',1000),false);
+  assert.equal(confirmed(p,'y',86400100),false);
+  assert.equal(confirmed(p,'x',86400100),true);
+});
+test('source tombstones survive sync but cannot hide replacement links',()=>{
+  const item=structuredClone(movie);
+  const state={confirmed:{['movie:'+id]:{signature:sourceAvailabilitySignature(item),at:100}}};
+  applySourceAvailability([item],state);
+  assert.equal(item.sourceAvailabilityStatus,'confirmed-unavailable');
+  const next={...movie,streamUrl:url+'?new'};
+  applySourceAvailability([next],state);
+  assert.equal(next.sourceAvailabilityStatus,undefined);
+});
+test('explicit 400 removed message requires separate empty source confirmations',async()=>{
+  const result=await probe(movie,u=>u.includes('/get/movie/')?reply({message:'Movie removed'},400):movieRoute(u));
+  assert.equal(result,'absent');
+  assert.equal(await probe(movie,u=>u.includes('/get/movie/')?reply({message:'Movie removed'},400):movieRoute(u,{links:[{url}]})),'offered');
+});

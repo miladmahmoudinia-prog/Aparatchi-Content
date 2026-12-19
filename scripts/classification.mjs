@@ -42,6 +42,51 @@ const includesWholeTerms = (textValue, terms) => {
 
 const unique = (values) => [...new Set(values.filter(Boolean))];
 
+
+/** Normalize explicit regional identity metadata, never audio/dubbing tags. */
+export function normalizeRegionalCountry(value) {
+  const name = normalize(value);
+  if (/^(?:kr|kor|south korea|republic of korea|korea, republic of|korea republic|korea|کره جنوبی|کره جنوبى|کره ای|کره|جمهوری کره|대한민국|한국)$/.test(name)) return 'KR';
+  if (/^[a-z]{2}$/.test(name)) return name.toUpperCase();
+  if (/^(?:iran|ایران|irn)$/.test(name)) return 'IR';
+  if (/^(?:united states|usa|امریکا|ایالات متحده)$/.test(name)) return 'US';
+  if (/^(?:india|هند|ind)$/.test(name)) return 'IN';
+  if (/^(?:japan|ژاپن|jpn)$/.test(name)) return 'JP';
+  return '';
+}
+export function normalizeOriginalLanguage(value) {
+  const name = normalize(value);
+  if (!name || /^(?:und|unknown|n\/a|none|null|mul|zxx|نامشخص)$/.test(name)) return '';
+  if (/^(?:ko|kor|korean|ko[-_]kr|کره ای|کره|한국어)$/.test(name)) return 'ko';
+  return name;
+}
+export function regionalCountryCodes(...values) {
+  const result = [];
+  const visit = value => {
+    if (Array.isArray(value)) { value.forEach(visit); return; }
+    if (value && typeof value === 'object') {
+      visit(value.iso_3166_1 || value.country_code || value.code || value.name || value.name_fa);
+      return;
+    }
+    const country = normalizeRegionalCountry(value);
+    if (country) { result.push(country); return; }
+    if (typeof value === 'string') value.split(/[,،;|/]/).filter(v => v !== value).forEach(visit);
+  };
+  values.forEach(visit);
+  return unique(result);
+}
+export function sourceRegionalMetadata(source, previous = {}) {
+  previous = previous || {};
+  const codes = regionalCountryCodes(source?.sourceCountryCodes, source?.country_code, source?.countryCode,
+    source?.country, source?.countries, source?.country_fa, source?.country_name, source?.countryName,
+    source?.origin_country, source?.production_countries);
+  const language = normalizeOriginalLanguage(source?.original_language || source?.originalLanguage);
+  return {
+    ...(codes.length ? { sourceCountryCodes: codes } : previous.sourceCountryCodes?.length ? { sourceCountryCodes: previous.sourceCountryCodes } : {}),
+    ...(language ? { sourceOriginalLanguage: language } : previous.sourceOriginalLanguage ? { sourceOriginalLanguage: previous.sourceOriginalLanguage } : {}),
+  };
+}
+
 const MANAGED_KEYS = new Set([
   'movies', 'series', 'iranian-movies', 'foreign-movies', 'iranian-series', 'foreign-series',
   'animation-movies', 'animation-series', 'anime-movies', 'anime-series',
@@ -359,9 +404,15 @@ export function classifyCatalogItem(input = {}) {
     includesWholeTerms(`${titleText} ${genreText}`, religiousTerms)
   );
 
-  const originalLanguage = normalize(input.originalLanguage);
-  const countryCodes = (Array.isArray(input.countryCodes) ? input.countryCodes : [])
-    .map((code) => clean(code).toUpperCase()).filter(Boolean);
+  const originalLanguage = normalizeOriginalLanguage(input.originalLanguage) ||
+    normalizeOriginalLanguage(input.sourceOriginalLanguage);
+  const explicitCountries = regionalCountryCodes(input.countryCodes);
+  const originCountries = regionalCountryCodes(input.originCountryCodes, input.origin_country);
+  const labelCountries = regionalCountryCodes(input.countryLabels, input.countryNames);
+  const sourceCountries = regionalCountryCodes(input.sourceCountryCodes, input.country, input.countries,
+    input.country_fa, input.country_code, input.country_name);
+  const countryCodes = explicitCountries.length ? explicitCountries :
+    originCountries.length ? originCountries : labelCountries.length ? labelCountries : sourceCountries;
   // Country arrays include co-production partners. A title must not enter a
   // nationality shelf merely because KR/IN appears somewhere in that array
   // (for example Jexi, Past Lives or The Medium). Original language is the
@@ -372,11 +423,15 @@ export function classifyCatalogItem(input = {}) {
     ? false
     : hasCountryIdentity
     ? countryCodes.includes('IR')
-    : (originalLanguage === 'fa' || input.ir === true);
+    : (originalLanguage ? originalLanguage === 'fa' : input.ir === true);
   const primaryCountry = countryCodes[0] || '';
-  const koreanIdentity = originalLanguage
-    ? originalLanguage === 'ko'
-    : primaryCountry === 'KR';
+  // Sole verified Korean origin or production country still qualifies if
+  // language is missing/malformed or another language is the original audio.
+  // A minority Korean co-production alone must not relabel a foreign work.
+  const soleKoreanOrigin = originCountries.length === 1 && originCountries[0] === 'KR';
+  const soleKoreanCountry = countryCodes.length === 1 && primaryCountry === 'KR';
+  const koreanIdentity = originalLanguage === 'ko' || soleKoreanOrigin || soleKoreanCountry ||
+    (!originalLanguage && (originCountries[0] || primaryCountry) === 'KR');
   const indianIdentity = originalLanguage
     ? indianLanguages.has(originalLanguage)
     : primaryCountry === 'IN';
@@ -492,4 +547,23 @@ export function classifyCatalogItem(input = {}) {
     koreanIdentity,
     indianIdentity,
   };
+}
+
+/** Targeted shelf repair for already published catalog entries. Use only
+ * verified regional evidence and preserve every non-regional category. */
+export function repairKoreanShelf(item) {
+  if (!item || !['movie', 'series'].includes(item.type)) return false;
+  const type = item.type === 'series' ? 'series' : 'movies';
+  const foreignKey = 'foreign-' + type;
+  const koreanKey = 'korean-' + type;
+  const koreanLabel = item.type === 'series' ? 'سریال کره‌ای' : 'فیلم کره‌ای';
+  const foreignLabel = item.type === 'series' ? 'سریال خارجی' : 'فیلم خارجی';
+  const classification = classifyCatalogItem(item);
+  if (!classification.categoryKeys.includes(koreanKey)) return false;
+  const previousKeys = Array.isArray(item.categoryKeys) ? item.categoryKeys : [];
+  const previousLabels = Array.isArray(item.categoryLabels) ? item.categoryLabels : [];
+  if (previousKeys.includes(koreanKey) && !previousKeys.includes(foreignKey) && previousLabels.includes(koreanLabel)) return false;
+  item.categoryKeys = unique([...previousKeys.filter(key => key !== foreignKey), koreanKey]);
+  item.categoryLabels = unique([...previousLabels.filter(label => label !== foreignLabel), koreanLabel]);
+  return true;
 }

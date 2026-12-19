@@ -162,3 +162,22 @@ export async function auditTitleAvailability(items, records, { now = Date.now(),
   applyAvailability(items, records);
   return report;
 }
+
+/** Reapply verified source tombstones after any sync/enrichment replaces an
+ * item. A changed link fingerprint never inherits old removal evidence. */
+export function applySourceAvailability(items, sourceState = {}, directRecords = {}) {
+  for (const item of items) {
+    const record = sourceState?.confirmed?.[keyFor(item)];
+    if (!record || record.signature !== sourceAvailabilitySignature(item)) continue;
+    const direct = directRecords[keyFor(item)];
+    const media = titleMedia(item);
+    if (direct?.outcome === 'healthy' && direct.fingerprint === media.fingerprint &&
+        direct.checkedAt >= record.at) {
+      delete item.sourceAvailabilityStatus;
+      delete item.sourceAvailabilitySignature;
+      continue;
+    }
+    item.sourceAvailabilityStatus = 'confirmed-unavailable';
+    item.sourceAvailabilitySignature = record.signature;
+  }
+}
