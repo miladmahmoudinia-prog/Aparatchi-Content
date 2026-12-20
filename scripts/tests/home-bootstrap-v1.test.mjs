@@ -78,7 +78,7 @@ test('bootstrap contains the complete navigation catalog, IMDb and bounded first
   assert.ok(count(artifacts.bootstrap, 'foreign-movies') >= 10);
   assert.ok(count(artifacts.bootstrap, 'iranian-movies') >= 10);
   assert.ok(count(artifacts.bootstrap, 'foreign-series') >= 10);
-  assert.ok(artifacts.bootstrap.items.some((item) => item.id === 'operator-1'));
+  assert.ok(!artifacts.bootstrap.items.some((item) => item.id === 'operator-1'));
   assert.ok(artifacts.bootstrap.items.some((item) => item.id === 'animation-1'));
   assert.deepEqual(artifacts.bootstrap.peopleWorks, {});
   assert.equal(artifacts.bootstrap.imdbTop100.movies.length, 1);

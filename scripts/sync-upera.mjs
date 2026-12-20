@@ -13,6 +13,7 @@ import {
   classifyCatalogItem as classifyCatalogRules,
   sourceRegionalMetadata,
   repairAnimationShelf,
+  repairKoreanShelf,
   classicComedyCollectionFor,
   isManagedCategoryKey as managedCategoryKey,
   isManagedCategoryLabel as managedCategoryLabel,
@@ -182,7 +183,7 @@ const iranianSeriesRequestQuota = Math.min(
 );
 
 const operatorDiscoveryEnabled = String(
-  process.env.UPERA_OPERATOR_DISCOVERY_ENABLED || 'true',
+  process.env.UPERA_OPERATOR_DISCOVERY_ENABLED || 'false',
 ).trim().toLowerCase() !== 'false';
 
 const operatorMovieRequestQuota = Math.min(
@@ -1002,7 +1003,7 @@ if (effectiveSyncMode === 'ARCHIVE') {
   // PEOPLE mode exists primarily to repair cast/director metadata. Do that first
   // so a large episode-artwork queue cannot consume the entire run budget.
   await syncPeopleMetadata();
-  if (!runTimeBudgetReached('before-operator-overviews', 45000)) {
+  if (operatorDiscoveryEnabled && !runTimeBudgetReached('before-operator-overviews', 45000)) {
     await enrichMissingOperatorOverviews();
   }
   if (!runTimeBudgetReached('before-episode-artwork-metadata', 60000)) {
@@ -1210,7 +1211,7 @@ const activeIds = new Set(
 // discovered episode has a usable link. Already-published airing series stay
 // visible while a newly released tail episode is being fetched, but historical
 // gaps still hide them.
-if (!runTimeBudgetReached('before-operator-classification', 35000)) {
+if (operatorDiscoveryEnabled && !runTimeBudgetReached('before-operator-classification', 35000)) {
   await enrichOperatorClassificationMetadata();
 }
 items = items.map(reclassifyCatalogItem).map((item) => withSeriesPublicationState(item));
@@ -9225,7 +9226,7 @@ async function writeJson(
 async function writeCatalogAndManifest(value) {
   applyAvailability(value.items, state.titleAvailabilityAudit || {});
   applySourceAvailability(value.items, sourceAvailabilityState, state.titleAvailabilityAudit || {});
-  for (const item of value.items) repairAnimationShelf(item);
+  for (const item of value.items) { repairAnimationShelf(item); repairKoreanShelf(item); }
   applyVerifiedPersianTitleOverrides(value);
   const serialized = `${JSON.stringify(value)}\n`;
   const clientArtifacts = await writeClientCatalogArtifacts(root, value);

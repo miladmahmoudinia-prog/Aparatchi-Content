@@ -1,4 +1,4 @@
-name: Repair animation classification and check public content
+name: Repair strict shelves and retire mobile operator
 on:
   push:
     branches: [main]
@@ -27,7 +27,7 @@ jobs:
           node --check scripts/sync-upera.mjs
           node --check scripts/enrich-tmdb.mjs
           node --check scripts/rebuild-client-catalog.mjs
-          node --test scripts/tests/animation-evidence.test.mjs scripts/tests/classification.test.mjs scripts/tests/iranian-series-lane-workflow.test.mjs scripts/test-archive-sweep.mjs
+          node --test scripts/tests/animation-evidence.test.mjs scripts/tests/classification.test.mjs scripts/tests/strict-shelf-retirement.test.mjs scripts/tests/smart-categories-v38.test.mjs scripts/tests/client-catalog.test.mjs scripts/tests/iranian-series-lane-workflow.test.mjs scripts/test-archive-sweep.mjs
       - name: Check tracked public files for configured credentials
         env:
           UPERA_TOKEN: ${{ secrets.UPERA_TOKEN }}
@@ -37,6 +37,7 @@ jobs:
         run: node scripts/check-public-secrets.mjs
       - name: Reclassify titles using verified TMDB metadata
         env:
+          APARATCHI_REBUILD_RETIRED_OPERATOR: '1'
           APARATCHI_LEGACY_ANIMATION_REF: 'b507ccd35ade907b65413f90e8b6c2e4e0f1a3cb'
         run: |
           git cat-file -e "${APARATCHI_LEGACY_ANIMATION_REF}^{commit}" || git fetch --depth=1 origin "$APARATCHI_LEGACY_ANIMATION_REF"
@@ -55,5 +56,6 @@ jobs:
           git add -A
           node scripts/check-public-secrets.mjs --staged
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'chore: verify animation shelves and publish corrected catalog'
+          git commit -m 'chore: retire mobile operator and verify exclusive regional shelves'
           git push origin HEAD:main
+

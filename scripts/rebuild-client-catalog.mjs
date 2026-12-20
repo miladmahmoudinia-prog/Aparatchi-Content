@@ -32,7 +32,7 @@ for (const item of catalog.items) {
   }
 }
 // Lossless compaction: never delete titles, metadata or playable links to fit GitHub.
-if (animationReport.changed || koreanShelvesRepaired) {
+if (animationReport.changed || koreanShelvesRepaired || process.env.APARATCHI_REBUILD_RETIRED_OPERATOR === '1') {
   catalog.updatedAt = new Date().toISOString();
   console.log(`Korean shelf repairs: ${koreanShelvesRepaired}`);
 }
@@ -45,6 +45,23 @@ if (Buffer.byteLength(catalogSerialized) >= 90 * 1024 * 1024) {
 }
 if (previousCatalog !== catalogSerialized) await fs.writeFile(catalogPath, catalogSerialized);
 const result = await writeClientCatalogArtifacts(root, catalog);
+const publicItems = result.index.items;
+const operatorLeak = publicItems.filter(item => item.operatorOnly || item.access === 'operator' || /--operator$/i.test(String(item.id)) || (item.categoryKeys || []).includes('mobile-operator'));
+const regionalLeak = publicItems.filter(item => item.type === 'series' && (item.categoryKeys || []).includes('foreign-series') &&
+  (item.isAnimation || item.isAnime || item.animationClassificationPending || (item.categoryKeys || []).some(k => ['korean-series','animation-series','anime-series'].includes(k))));
+if (operatorLeak.length || regionalLeak.length) throw Error('Retired operator or incompatible regional shelf leaked into public index');
+const report = {
+  sourceItems: catalog.items.length, visibleItems: publicItems.length,
+  operatorSourceEditions: catalog.items.filter(item => item.operatorOnly || item.access === 'operator' || /--operator$/i.test(String(item.id))).length,
+  operatorLeak: operatorLeak.length, regionalLeak: regionalLeak.length,
+  koreanShelvesRepaired, pendingAnimatedSeries: publicItems.filter(item => item.type === 'series' && item.animationClassificationPending && !item.isAnimation).length,
+  koreanSeries: publicItems.filter(item => (item.categoryKeys || []).includes('korean-series')).length,
+  animationSeries: publicItems.filter(item => (item.categoryKeys || []).includes('animation-series')).length,
+  animeSeries: publicItems.filter(item => (item.categoryKeys || []).includes('anime-series')).length,
+  rookieCops: publicItems.filter(item => item.type === 'series' && Number(item.year) === 2022 && /rookie cops|پلیس.{0,8}تازه.{0,2}کار/i.test([item.name,item.nameFa].join(' '))).map(item => ({id:item.id,name:item.nameFa,categoryKeys:item.categoryKeys})),
+};
+console.log('Public shelf audit: ' + JSON.stringify(report));
+if (process.env.APARATCHI_REBUILD_RETIRED_OPERATOR === '1') await fs.writeFile('public-shelf-audit.json', JSON.stringify(report, null, 2) + '\n');
 
 // Rebuilding the compact client artifacts can change the visible item count,
 // client revision and bootstrap revision without touching catalog.json. Keep

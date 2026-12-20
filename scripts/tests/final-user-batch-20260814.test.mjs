@@ -46,20 +46,18 @@ test('unverified operator-only records are hidden', () => {
   assert.equal(index.items.length, 0);
 });
 
-test('identified operator-only records stay visible and keep their badge category', () => {
+test('identified operator-only records are retired together with their badge category', () => {
   const item = base({ operatorOnly: true, tmdbId: 12345, categoryKeys: ['mobile-operator'], downloads: [{ id: 'o', files: [
     { id: 'p', mode: 'operator-play', operatorOnly: true, panelVerified: true, trafficOo: 1, url: 'https://video.upera.tv/x' },
   ]}] });
   const { index } = buildClientCatalogArtifacts({ items: [item] });
-  assert.equal(index.items.length, 1);
-  assert.equal(index.items[0].operatorOnly, true);
-  assert.ok(index.items[0].categoryKeys.includes('mobile-operator'));
+  assert.equal(index.items.length, 0);
 });
 
 
-test('operator URL truth uses an actual HTTPS boolean check', async () => {
+test('retired operator mode cannot be admitted based on a URL', async () => {
   const { readFile } = await import('node:fs/promises');
   const source = await readFile(new URL('../client-catalog.mjs', import.meta.url), 'utf8');
-  assert.ok(source.includes("startsWith('https://')"));
+  assert.ok(source.includes('if (retiredOperatorFile(file)) return [];'));
   assert.ok(!source.includes('/^https:///i.test'));
 });

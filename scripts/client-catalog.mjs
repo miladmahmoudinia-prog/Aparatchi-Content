@@ -1,10 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { repairAnimationShelf, repairKoreanShelf } from './classification.mjs';
 
 const SUMMARY_FIELDS = [
   'id', 'slug', 'type', 'ir', 'year', 'nameFa', 'name', 'imdb', 'imdbVotes',
-  'countryCodes', 'countryLabels', 'countryNames', 'originalLanguage',
+  'countryCodes', 'countryLabels', 'countryNames', 'originalLanguage', 'originCountryCodes', 'sourceCountryCodes', 'sourceOriginalLanguage',
   'collectionId', 'collectionNameFa', 'collectionName', 'collectionOrder',
   'poster', 'posterFallback', 'backdrop', 'backdropFallback', 'overview', 'genres', 'rate',
   'access', 'operatorOnly', 'operatorAccess', 'supportedOperators', 'availableLanguages',
@@ -12,7 +13,7 @@ const SUMMARY_FIELDS = [
   'nextEpisodeSeasonNumber', 'nextEpisodeNumber', 'isAiring', 'publicationStatus', 'archiveComplete',
   'archivePendingEpisodeCount', 'sourceEpisodeCount', 'archiveAuditStatus',
   'archiveEpisodeDiscoveryComplete', 'updateLabel', 'meaningfulUpdatedAt',
-  'categoryKeys', 'categoryLabels', 'contentKind', 'isAnimation', 'isAnime', 'isTalkShow',
+  'categoryKeys', 'categoryLabels', 'contentKind', 'isAnimation', 'isAnime', 'animationClassificationPending', 'isTalkShow',
   'isDocumentary', 'isWildlife', 'mediaAuditStatus', 'publishedAt', 'firstSeenAt', 'createdAt', 'updatedAt', 'sourceCreatedAt', 'sourceUpdatedAt',
   'tmdbValidationVersion',
 ];
@@ -112,21 +113,19 @@ const clientFileLanguage = (file, section) => {
   return clientLanguageFromText([section?.title, section?.badge, section?.language, file?.label].filter(Boolean).join(' '));
 };
 
-const verifiedOperatorOnlyFile = (file) => Boolean(
-  file?.mode === 'operator-play' && file?.operatorOnly === true && file?.panelVerified === true &&
-  Number(file?.trafficOo) === 1 && String(file?.url || '').trim().toLowerCase().startsWith('https://')
-);
-
-const verifiedPublicPanelFile = (file) => Boolean(
-  file?.mode === 'operator-play' && file?.operatorOnly === false && file?.panelVerified === true &&
-  Number(file?.trafficOo) === 0 && String(file?.url || '').trim().toLowerCase().startsWith('https://')
+// The operator product has been retired. Exclude its legacy portal actions
+// (including old public-panel aliases) rather than expose the carrier gate.
+// Independent normal direct play/download files remain untouched.
+const retiredOperatorFile = file => Boolean(file) && (
+  String(file.mode || '').toLowerCase().startsWith('operator-') ||
+  file.operatorOnly === true || Number(file.trafficOo) === 1
 );
 
 const clientSeriesFileIsUsable = (file) => {
   const url = typeof file?.url === 'string' ? file.url.trim() : '';
   if (!/^https?:\/\//i.test(url)) return false;
   const mode = String(file?.mode || 'download');
-  if (mode === 'operator-download' || mode === 'operator-play') return true;
+  if (retiredOperatorFile(file)) return false;
   if (mode === 'play') return /\.(?:m3u8|mp4)(?:$|[?#])/i.test(url);
   return /\.(?:mp4|m4v|mov|webm|mkv)(?:$|[?#])/i.test(url);
 };
@@ -162,26 +161,12 @@ const deriveClientSeriesMediaTruth = (downloads) => {
 const sanitizeClientMediaItem = (item) => {
   if (!item || !['movie', 'series'].includes(item.type)) return item;
   const iranian = item.ir === true || (Array.isArray(item.countryCodes) && item.countryCodes.includes('IR'));
-  const operatorVariant = item.operatorOnly === true;
-  const verifiedOperatorIdentity = Boolean(
-    Number(item?.tmdbId || item?.tmdb?.id || 0) > 0 ||
-    /tt\d{6,12}/i.test(String(item?.imdb || item?.imdbId || item?.imdb_id || ''))
-  );
-  // Owner-panel rows often arrive as transport-only shells: a Persian title,
-  // poster and playable operator URL, but no trustworthy content identity.
-  // They are retried by the bounded TMDB/donor classifier on every eligible
-  // sync. Do not expose them in Movies, Iranian Movies, or Mobile Operator
-  // until that classifier has positively resolved their real category.
-  if (operatorVariant && !verifiedOperatorIdentity) return null;
+  if (/--operator$/i.test(String(item.id || '')) || /^operator(?:-|$)/i.test(String(item.contentVariant || ''))) return null;
   const prepared = (Array.isArray(item.downloads) ? item.downloads : []).map((section) => ({
     ...section,
     files: (Array.isArray(section?.files) ? section.files : []).flatMap((file) => {
       if (!file || typeof file !== 'object') return [];
-      if (String(file.mode || '').startsWith('operator-')) {
-        if (operatorVariant) return verifiedOperatorOnlyFile(file) ? [{ ...file }] : [];
-        return verifiedPublicPanelFile(file) ? [{ ...file }] : [];
-      }
-      if (operatorVariant) return [];
+      if (retiredOperatorFile(file)) return [];
       const language = clientFileLanguage(file, section);
       // Missing language metadata is not proof that a real Upera file is bad.
       // Preserve it neutrally; the mobile UI must not invent dubbed/subtitled
@@ -195,7 +180,7 @@ const sanitizeClientMediaItem = (item) => {
   // episode proves one different language. In that one-language case the HLS
   // stream follows the episode's concrete files. This prevents a fake second
   // playback option while preserving the real online stream.
-  if (!iranian && !operatorVariant) {
+  if (!iranian) {
     for (const section of prepared) {
       if (!Number(section?.episodeNumber || 0)) continue;
       const concreteLanguages = [...new Set((section.files || [])
@@ -215,7 +200,7 @@ const sanitizeClientMediaItem = (item) => {
   // Aparatchi exposes foreign media only when the source positively proves
   // Persian dubbing or Persian subtitles. Native Iranian titles keep their
   // ordinary Persian media without a redundant language badge.
-  const preparedForClient = (iranian || operatorVariant)
+  const preparedForClient = iranian
     ? prepared
     : prepared.map((section) => ({
         ...section,
@@ -289,7 +274,7 @@ const sanitizeClientMediaItem = (item) => {
       }
     }
 
-    if (neutralFiles.length && !operatorVariant) {
+    if (neutralFiles.length) {
       result.push({
         ...section,
         id: `${String(section?.id || "media")}-neutral`,
@@ -309,7 +294,7 @@ const sanitizeClientMediaItem = (item) => {
       .filter((value) => value === 'dubbed' || value === 'subtitled')
   ))];
   // Foreign titles without proven Persian dub/sub are not part of the app catalog.
-  if (!iranian && !operatorVariant && !availableLanguages.length && conflicts.size === 0) return null;
+  if (!iranian && !availableLanguages.length && conflicts.size === 0) return null;
   const languageCategoryKeys = [...new Set([
     ...(Array.isArray(item.categoryKeys) ? item.categoryKeys : [])
       .map((key) => String(key || '').trim())
@@ -322,9 +307,6 @@ const sanitizeClientMediaItem = (item) => {
     ...(availableLanguages.includes('dubbed') ? ['دوبله فارسی'] : []),
     ...(availableLanguages.includes('subtitled') ? ['زیرنویس فارسی'] : []),
   ])];
-  const hasVerifiedOperator = downloads.some((section) => (section.files || []).some(verifiedOperatorOnlyFile));
-  if (operatorVariant && !hasVerifiedOperator) return null;
-
   const next = {
     ...item,
     downloads,
@@ -334,20 +316,15 @@ const sanitizeClientMediaItem = (item) => {
       seasonCount: seriesMediaTruth.seasonCount,
       latestEpisode: seriesMediaTruth.latestEpisode,
     } : {}),
-    ...(operatorVariant ? {
-      access: 'operator',
-      operatorOnly: true,
-      categoryKeys: [...new Set([...languageCategoryKeys.filter((key) => key !== 'mobile-operator'), 'mobile-operator'])],
-      categoryLabels: [...new Set([...languageCategoryLabels.filter((label) => label !== 'ویژه اینترنت همراه'), 'ویژه اینترنت همراه'])],
-    } : {
-      operatorOnly: false,
-      operatorAccess: undefined,
-      supportedOperators: undefined,
-      categoryKeys: languageCategoryKeys.filter((key) => key !== 'mobile-operator'),
-      categoryLabels: languageCategoryLabels.filter((label) => label !== 'ویژه اینترنت همراه'),
-    }),
+    access: item.access === 'operator' ? 'free' : item.access,
+    operatorOnly: false,
+    operatorAccess: undefined,
+    supportedOperators: undefined,
+    categoryKeys: languageCategoryKeys.filter(key => key !== 'mobile-operator'),
+    categoryLabels: languageCategoryLabels.filter(label => !/ویژه\s*(?:اینترنت\s*)?همراه|mobile\s*operator/i.test(label)),
+
   };
-  if (!iranian && !operatorVariant) {
+  if (!iranian) {
     delete next.streamUrl;
     delete next.streamMode;
   }
@@ -458,7 +435,7 @@ const isStructurallyUsableMediaFile = (file) => {
   const url = typeof file?.url === 'string' ? file.url.trim() : '';
   if (!/^https?:\/\//i.test(url)) return false;
   const mode = String(file?.mode || 'download');
-  if (mode === 'operator-download' || mode === 'operator-play') return true;
+  if (retiredOperatorFile(file)) return false;
   if (mode === 'play') return /\.(?:m3u8|mp4)(?:$|[?#])/i.test(url);
   return /\.(?:mp4|m4v|mov|webm|mkv)(?:$|[?#])/i.test(url);
 };
@@ -556,13 +533,13 @@ const clientCatalogFreshness = (item) => {
 
 const BOOTSTRAP_NAVIGATION_FIELDS = [
   'id', 'slug', 'type', 'ir', 'year', 'nameFa', 'name', 'imdb',
-  'countryCodes', 'countryLabels', 'countryNames', 'originalLanguage',
+  'countryCodes', 'countryLabels', 'countryNames', 'originalLanguage', 'originCountryCodes', 'sourceCountryCodes', 'sourceOriginalLanguage',
   'collectionId', 'collectionNameFa', 'collectionName', 'collectionOrder',
   'poster', 'posterFallback', 'backdrop', 'backdropFallback', 'overview', 'genres', 'rate', 'access', 'operatorOnly', 'availableLanguages',
   'episodeCount', 'seasonCount', 'latestEpisode', 'isAiring', 'publicationStatus',
   'updateLabel', 'meaningfulUpdatedAt', 'categoryKeys', 'categoryLabels',
-  'contentKind', 'isAnimation', 'isAnime', 'isTalkShow', 'isDocumentary', 'isWildlife',
-  'publishedAt', 'firstSeenAt', 'createdAt', 'updatedAt', 'sourceCreatedAt', 'sourceUpdatedAt', 'detailPath',
+  'contentKind', 'isAnimation', 'isAnime', 'animationClassificationPending', 'isTalkShow', 'isDocumentary', 'isWildlife',
+  'publishedAt', 'firstSeenAt', 'createdAt', 'updatedAt', 'sourceCreatedAt', 'sourceUpdatedAt', 'detailPath', 'tmdbValidationVersion',
 ];
 
 const compactBootstrapMovieFile = (file) => ({
@@ -735,7 +712,10 @@ export function buildClientCatalogArtifacts(catalog) {
 
   for (const sourceItem of sourceItems) {
     const item = sanitizeClientMediaItem(sourceItem);
-    if (!item || !isClientVisibleItem(item)) continue;
+    if (!item) continue;
+    repairAnimationShelf(item);
+    repairKoreanShelf(item);
+    if (!isClientVisibleItem(item)) continue;
     const { summary, detailSerialized, stableDetailPath, stableDetailSerialized } = clientSummaryForItem(item);
     // Every series admitted to the lightweight client index is intentionally
     // visible. Normalize this bit so an older catalog missing the field cannot

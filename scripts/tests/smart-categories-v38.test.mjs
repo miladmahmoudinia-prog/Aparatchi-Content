@@ -56,7 +56,7 @@ test('unknown operator shells stay server-side until automatic classification re
   assert.equal(artifacts.bootstrap.items.length, 0);
 });
 
-test('verified operator titles publish in their resolved specialized category', () => {
+test('even verified retired operator titles do not publish', () => {
   const verified = {
     id: 'verified-operator-documentary',
     type: 'movie',
@@ -76,10 +76,11 @@ test('verified operator titles publish in their resolved specialized category', 
     }] }],
   };
   const artifacts = buildClientCatalogArtifacts({ version: 'test', updatedAt: 'now', items: [verified] });
-  assert.deepEqual(artifacts.index.items[0].categoryKeys, ['documentaries', 'mobile-operator']);
+  assert.equal(artifacts.index.items.length, 0);
+  assert.equal(artifacts.detailFiles.length, 0);
 });
 
-test('operator identity, not optional cast or overview completeness, controls publication', () => {
+test('retired operator editions never publish regardless of metadata completeness', () => {
   const media = [{ files: [{
     mode: 'operator-play', operatorOnly: true, panelVerified: true, trafficOo: 1,
     url: 'https://cdn.test/operator-famous.mp4',
@@ -93,9 +94,8 @@ test('operator identity, not optional cast or overview completeness, controls pu
     operatorClassificationStatus: 'verified', people: [{ nameFa: 'بازیگر نمایشی', role: 'actor' }],
   };
   const artifacts = buildClientCatalogArtifacts({ version: 'test', updatedAt: 'now', items: [identified, unidentified] });
-  assert.deepEqual(artifacts.index.items.map((item) => item.id), ['known-famous-title']);
-  assert.equal(artifacts.index.items[0].overview, undefined);
-  assert.equal(artifacts.index.items[0].people, undefined);
+  assert.equal(artifacts.index.items.length, 0);
+  assert.equal(artifacts.bootstrap.items.length, 0);
 });
 
 test('operator sync searches TMDB classification before final publish', () => {

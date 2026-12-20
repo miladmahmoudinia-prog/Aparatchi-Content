@@ -64,13 +64,13 @@ test('reported operator documentary samples use documentary identity without bro
 
 test('bootstrap carries overview, genres and an immediate bounded people preview before detail opens', () => {
   const item = {
-    id: 'operator-doc', type: 'movie', year: 2024, nameFa: 'مستند تست', name: 'Test Doc', ir: true,
+    id: 'ordinary-doc', type: 'movie', year: 2024, nameFa: 'مستند تست', name: 'Test Doc', ir: true,
     contentKind: 'documentary', isDocumentary: true, genres: ['مستند'], countryCodes: ['IR'], countryLabels: ['ایران'],
     overview: 'خلاصه‌ای که باید از همان نمایش اول صفحه جزئیات حاضر باشد.',
-    categoryKeys: ['documentaries', 'mobile-operator'], categoryLabels: ['مستند', 'ویژه اینترنت همراه'],
-    operatorOnly: true, tmdbId: 12345,
+    categoryKeys: ['documentaries'], categoryLabels: ['مستند'],
+    operatorOnly: false, tmdbId: 12345,
     people: Array.from({ length: 10 }, (_, index) => ({ id: `p${index}`, nameFa: `نفر ${index}`, role: index === 0 ? 'director' : 'actor' })),
-    downloads: [{ id: 'operator', files: [operatorFile] }],
+    downloads: [{ id: 'direct', files: [{mode:'download',url:'https://cdn.test/documentary.mp4'}] }],
   };
   const artifacts = buildClientCatalogArtifacts({ version: 'v34', updatedAt: 'now', items: [item] });
   assert.equal(artifacts.index.items.length, 1);
@@ -79,5 +79,5 @@ test('bootstrap carries overview, genres and an immediate bounded people preview
   assert.deepEqual(bootstrap.genres, ['مستند']);
   assert.deepEqual(bootstrap.countryLabels, ['ایران']);
   assert.equal(bootstrap.people.length, 4);
-  assert.ok(bootstrap.categoryKeys.includes('mobile-operator'));
+  assert.ok(!bootstrap.categoryKeys.includes('mobile-operator'));
 });

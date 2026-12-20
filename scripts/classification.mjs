@@ -44,6 +44,20 @@ const includesWholeTerms = (textValue, terms) => {
 
 const unique = (values) => [...new Set(values.filter(Boolean))];
 
+// Reviewed exact identity: Rookie Cops (2022), Disney+ Korean original.
+// Never apply this to another film, a remake, or a loosely similar title.
+export function reviewedKoreanSeries(item = {}) {
+  const aliases = new Set(['rookie cops', 'پلیس های تازه کار', 'پلیس تازه کار', 'پلیس های تازهکار', '너와 나의 경찰수업']);
+  return item.type === 'series' && Number(item.year || 0) === 2022 &&
+    [item.name, item.nameFa].some(name => aliases.has(searchable(name)));
+}
+
+function classificationAnimationIdentity(item) {
+  return reviewedKoreanSeries(item)
+    ? { animated: false, anime: false, pending: false, verified: true }
+    : animationIdentity(item);
+}
+
 
 /** Normalize explicit regional identity metadata, never audio/dubbing tags. */
 export function normalizeRegionalCountry(value) {
@@ -296,7 +310,7 @@ export function classifyCatalogItem(input = {}) {
   // A known foreign identity must beat that legacy flag everywhere.
   if (forcedForeignTitle) input = { ...input, ir: false, isIranian: false, is_iranian: false };
 
-  const animation = animationIdentity(input);
+  const animation = classificationAnimationIdentity(input);
   const isAnimation = animation.animated;
   const isAnime = animation.anime;
 
@@ -421,7 +435,8 @@ export function classifyCatalogItem(input = {}) {
   // strongest identity signal for Korean/Indian shelves; primary country is
   // only a fallback when language metadata is missing.
   const hasCountryIdentity = countryCodes.length > 0;
-  const iranianIdentity = forcedForeignTitle
+  const reviewedKorean = reviewedKoreanSeries(input);
+  const iranianIdentity = forcedForeignTitle || reviewedKorean
     ? false
     : hasCountryIdentity
     ? countryCodes.includes('IR')
@@ -432,8 +447,14 @@ export function classifyCatalogItem(input = {}) {
   // A minority Korean co-production alone must not relabel a foreign work.
   const soleKoreanOrigin = originCountries.length === 1 && originCountries[0] === 'KR';
   const soleKoreanCountry = countryCodes.length === 1 && primaryCountry === 'KR';
-  const koreanIdentity = originalLanguage === 'ko' || soleKoreanOrigin || soleKoreanCountry ||
-    (!originalLanguage && (originCountries[0] || primaryCountry) === 'KR');
+  // Korean source identity can rescue a stale non-Korean language/country row,
+  // but must not override a genuinely validated foreign co-production.
+  const sourceKorean = normalizeOriginalLanguage(input.sourceOriginalLanguage) === 'ko' ||
+    (sourceCountries.length === 1 && sourceCountries[0] === 'KR');
+  const koreanIdentity = reviewedKorean || originalLanguage === 'ko' || soleKoreanOrigin || soleKoreanCountry ||
+    (!originalLanguage && (originCountries[0] || primaryCountry) === 'KR') ||
+    (!trustedTmdb && sourceKorean && !originCountries.length);
+
   const indianIdentity = originalLanguage
     ? indianLanguages.has(originalLanguage)
     : primaryCountry === 'IN';
@@ -448,9 +469,12 @@ export function classifyCatalogItem(input = {}) {
   const categoryKeys = specialized ? [] : [type === 'movie' ? 'movies' : 'series'];
   const categoryLabels = specialized ? [] : [type === 'movie' ? 'فیلم‌ها' : 'مجموعه‌ها'];
 
-  const regionalEligible = !isAnimation && !isDocumentary && !isShortFilm && !isProgram && !isReligiousProgram && !operatorClassificationPending;
+  // A suspect series must not masquerade as foreign live-action while TMDB
+  // is resolving its identity. It remains in the general/search catalog.
+  const unresolvedAnimatedSeries = type === 'series' && animation.pending && !animation.animated;
+  const regionalEligible = !isAnimation && !unresolvedAnimatedSeries && !isDocumentary && !isShortFilm && !isProgram && !isReligiousProgram && !operatorClassificationPending;
   if (regionalEligible) {
-    if (iranianIdentity) {
+    if (iranianIdentity && !koreanIdentity) {
       categoryKeys.push(type === 'movie' ? 'iranian-movies' : 'iranian-series');
       categoryLabels.push(type === 'movie' ? 'فیلم ایرانی' : 'سریال ایرانی');
     } else if (koreanIdentity) {
@@ -546,7 +570,7 @@ export function classifyCatalogItem(input = {}) {
     isTalkShow,
     isRealityCompetition,
     isProgram,
-    ir: iranianIdentity,
+    ir: iranianIdentity && !koreanIdentity,
     koreanIdentity,
     indianIdentity,
   };
@@ -563,11 +587,17 @@ export function repairKoreanShelf(item) {
   const foreignLabel = item.type === 'series' ? 'سریال خارجی' : 'فیلم خارجی';
   const classification = classifyCatalogItem(item);
   if (!classification.categoryKeys.includes(koreanKey)) return false;
+  const wasReviewed = reviewedKoreanSeries(item);
+  const oldMetadata = JSON.stringify([item.countryCodes, item.countryNames, item.countryLabels, item.originalLanguage, item.ir]);
+  if (wasReviewed) Object.assign(item, { countryCodes: ['KR'], countryNames: ['South Korea'], countryLabels: ['کره جنوبی'], originalLanguage: 'ko', ir: false });
+  const correctedMetadata = oldMetadata !== JSON.stringify([item.countryCodes, item.countryNames, item.countryLabels, item.originalLanguage, item.ir]);
   const previousKeys = Array.isArray(item.categoryKeys) ? item.categoryKeys : [];
   const previousLabels = Array.isArray(item.categoryLabels) ? item.categoryLabels : [];
-  if (previousKeys.includes(koreanKey) && !previousKeys.includes(foreignKey) && previousLabels.includes(koreanLabel)) return false;
-  item.categoryKeys = unique([...previousKeys.filter(key => key !== foreignKey), koreanKey]);
-  item.categoryLabels = unique([...previousLabels.filter(label => label !== foreignLabel), koreanLabel]);
+  const conflicting = new Set([foreignKey, 'iranian-' + type, 'indian-' + type]);
+  const conflictingLabels = new Set([foreignLabel, item.type === 'series' ? 'سریال ایرانی' : 'فیلم ایرانی', item.type === 'series' ? 'سریال هندی' : 'فیلم هندی']);
+  if (previousKeys.includes(koreanKey) && !previousKeys.some(key => conflicting.has(key)) && previousLabels.includes(koreanLabel) && !previousLabels.some(label => conflictingLabels.has(label))) return correctedMetadata;
+  item.categoryKeys = unique([...previousKeys.filter(key => !conflicting.has(key)), koreanKey]);
+  item.categoryLabels = unique([...previousLabels.filter(label => !conflictingLabels.has(label)), koreanLabel]);
   return true;
 }
 
@@ -578,13 +608,13 @@ export function repairAnimationShelf(item, cacheEntry) {
   if (!item || !['movie', 'series'].includes(item.type)) return null;
   const existingEvidence = verifiedAnimationEvidence(item);
   const cacheEvidence = cachedAnimationEvidence(item, cacheEntry);
-  if (!animationCandidate(item) && !existingEvidence && !cacheEvidence?.animated) return null;
+  if (!animationCandidate(item) && !existingEvidence && !cacheEvidence?.animated && !reviewedKoreanSeries(item)) return null;
   const before = JSON.stringify([item.isAnimation, item.isAnime, item.animationClassificationPending, item.animationEvidence, item.animationLegacyShelf,
     item.contentKind, item.categoryKeys, item.categoryLabels, item.genres, item.sourceGenres]);
   const previouslyAnimated = Boolean(item.isAnimation || item.isAnime ||
     (item.categoryKeys || []).some(key => /^(?:animation|anime)-(?:movies|series)$/.test(key)));
   if (cacheEvidence && !existingEvidence) item.animationEvidence = cacheEvidence;
-  const decision = animationIdentity(item);
+  const decision = classificationAnimationIdentity(item);
   const rules = classifyCatalogItem({ ...item, operatorClassificationPending: item.operatorClassificationStatus === 'pending' });
   if (!decision.animated && (item.genres || []).some(hasAnimationGenre)) {
     item.sourceGenres = unique([...(item.sourceGenres || []), ...(item.genres || [])]);
