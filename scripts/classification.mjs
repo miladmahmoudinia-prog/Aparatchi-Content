@@ -579,7 +579,7 @@ export function repairAnimationShelf(item, cacheEntry) {
   const existingEvidence = verifiedAnimationEvidence(item);
   const cacheEvidence = cachedAnimationEvidence(item, cacheEntry);
   if (!animationCandidate(item) && !existingEvidence && !cacheEvidence?.animated) return null;
-  const before = JSON.stringify([item.isAnimation, item.isAnime, item.animationClassificationPending, item.animationEvidence,
+  const before = JSON.stringify([item.isAnimation, item.isAnime, item.animationClassificationPending, item.animationEvidence, item.animationLegacyShelf,
     item.contentKind, item.categoryKeys, item.categoryLabels, item.genres, item.sourceGenres]);
   const previouslyAnimated = Boolean(item.isAnimation || item.isAnime ||
     (item.categoryKeys || []).some(key => /^(?:animation|anime)-(?:movies|series)$/.test(key)));
@@ -589,18 +589,19 @@ export function repairAnimationShelf(item, cacheEntry) {
   if (!decision.animated && (item.genres || []).some(hasAnimationGenre)) {
     item.sourceGenres = unique([...(item.sourceGenres || []), ...(item.genres || [])]);
     item.genres = withoutAnimationGenres(item.genres);
-  } else if (decision.verified && decision.animated && !(item.genres || []).some(hasAnimationGenre)) {
+  } else if (decision.animated && !(item.genres || []).some(hasAnimationGenre)) {
     item.genres = unique([...(item.genres || []), decision.anime ? 'انیمه' : 'انیمیشن']);
   }
   item.isAnimation = rules.isAnimation;
   item.isAnime = rules.isAnime;
   if (decision.pending) item.animationClassificationPending = true;
   else delete item.animationClassificationPending;
+  if (decision.verified) delete item.animationLegacyShelf;
   item.contentKind = rules.contentKind;
   item.categoryKeys = unique([...rules.categoryKeys, ...(item.categoryKeys || []).filter(key => !isManagedCategoryKey(key))]);
   item.categoryLabels = unique([...rules.categoryLabels, ...(item.categoryLabels || []).filter(label => !isManagedCategoryLabel(label))]);
   if (decision.verified) { item.ir = rules.ir; }
-  const after = JSON.stringify([item.isAnimation, item.isAnime, item.animationClassificationPending, item.animationEvidence,
+  const after = JSON.stringify([item.isAnimation, item.isAnime, item.animationClassificationPending, item.animationEvidence, item.animationLegacyShelf,
     item.contentKind, item.categoryKeys, item.categoryLabels, item.genres, item.sourceGenres]);
   return { changed: before !== after, movedOut: previouslyAnimated && !decision.animated, verified: decision.verified, pending: decision.pending, animated: decision.animated };
 }
@@ -614,4 +615,25 @@ export function repairAnimationCatalog(catalog, cache = {}) {
     if (result.movedOut && report.samples.length < 25) report.samples.push({ id: item.id, name: item.name, nameFa: item.nameFa, verified: result.verified });
   }
   return report;
+}
+
+/** A conservative migration of previously visible animations. Retain the old
+ * shelf until an independent match proves otherwise, never for new imports. */
+export function restorePendingAnimationShelves(catalog, previousCatalog) {
+  const prior = new Map((previousCatalog.items || []).map(item => [String(item.id), item]));
+  let restored = 0;
+  for (const item of catalog.items || []) {
+    if (!item.animationClassificationPending || verifiedAnimationEvidence(item)) continue;
+    const old = prior.get(String(item.id));
+    if (!old || old.type !== item.type || Number(old.year || 0) !== Number(item.year || 0) ||
+        String(old.imdb || '') !== String(item.imdb || '') || String(old.name || '') !== String(item.name || '')) continue;
+    const keys = old.categoryKeys || [];
+    const anime = old.isAnime === true || keys.some(k => /^anime-(?:movies|series)$/.test(k));
+    const animated = anime || old.isAnimation === true || keys.some(k => /^animation-(?:movies|series)$/.test(k));
+    if (!animated) continue;
+    item.animationLegacyShelf = anime ? 'anime' : 'animation';
+    item.sourceGenres = unique([...(item.sourceGenres || []), ...(old.genres || [])]);
+    restored++;
+  }
+  return restored;
 }

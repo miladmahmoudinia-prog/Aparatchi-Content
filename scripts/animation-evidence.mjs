@@ -65,8 +65,11 @@ export function animationIdentity(item) {
     /^(?:انیمیشن|انیمه|پویانمایی)\s+[^:]+[:：]/i.test(title) ||
     /^(?:این|یک)\s+(?:انیمیشن|انیمه|پویانمایی)(?:\s|$)/i.test(overview);
   const liveAction = /^(?:(?:این|یک)\s+)?(?:فیلم|سریال|مجموعه)\s+(?:لایو[‌ -]?اکشن|زنده)|^(?:an? |the )?live[- ]action\s+(?:film|movie|series)/i.test(overview);
-  const animated = tagged && explicitWorkDescription && !liveAction;
+  // Existing published animated works retain their previous shelf while a
+  // verification is pending. A new source tag alone cannot create a shelf.
+  const legacy = ['anime', 'animation'].includes(item?.animationLegacyShelf) ? item.animationLegacyShelf : '';
+  const animated = !liveAction && (Boolean(legacy) || (tagged && explicitWorkDescription));
   const language = clean(item?.originalLanguage || item?.sourceOriginalLanguage).toLowerCase();
   const japanese = language === 'ja' || (Array.isArray(item?.countryCodes) && item.countryCodes.includes('JP'));
-  return { animated, anime: animated && (japanese || /^(?:انیمه|anime)$/i.test(genres.find(g => /^(?:انیمه|anime)$/i.test(clean(g))) || '')), pending: animationCandidate(item) && !animated, verified: false };
+  return { animated, anime: animated && (legacy === 'anime' || japanese || /^(?:انیمه|anime)$/i.test(genres.find(g => /^(?:انیمه|anime)$/i.test(clean(g))) || '')), pending: Boolean(legacy) || (animationCandidate(item) && !animated), verified: false };
 }

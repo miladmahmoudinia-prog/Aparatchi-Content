@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { animationIdentity, animationCacheSignature, animationEvidenceFromTmdb, cachedAnimationEvidence } from '../animation-evidence.mjs';
-import { classifyCatalogItem, repairAnimationShelf, repairAnimationCatalog } from '../classification.mjs';
+import { classifyCatalogItem, repairAnimationShelf, repairAnimationCatalog, restorePendingAnimationShelves } from '../classification.mjs';
 
 const movie = {id:'sample-film',type:'movie',name:'A narrative film',nameFa:'یک فیلم داستانی',year:2025,imdb:'tt1234567',countryCodes:['KR'],originalLanguage:'ko',genres:['درام','انیمیشن'],isAnimation:true,categoryKeys:['animation-movies','mobile-operator'],categoryLabels:['انیمیشن سینمایی','ویژه اینترنت همراه'],contentKind:'animation-movie'};
 const tmdb = {id:123,mediaType:'movie',source:'imdb'};
@@ -73,4 +73,21 @@ test('compound genre strings cannot trick the installed mobile app through the o
   repairAnimationShelf(item,verified(item,false));
   assert.deepEqual(item.genres,['درام','Action','Comedy & Adventure']);
   assert.ok(item.sourceGenres.includes('Animation / Action'));
+});
+
+test('uncertain previously published animations retain the old shelf until verified',()=>{
+  const prior={...movie,originalLanguage:'ja',countryCodes:['JP'],isAnimation:true,isAnime:true,categoryKeys:['anime-movies']};
+  const item={...prior,isAnimation:false,isAnime:false,animationClassificationPending:true,categoryKeys:['foreign-movies'],genres:['درام'],sourceGenres:['درام','انیمیشن']};
+  const catalog={items:[item]};
+  assert.equal(restorePendingAnimationShelves(catalog,{items:[prior]}),1);
+  repairAnimationCatalog(catalog);
+  assert.equal(item.isAnimation,true);
+  assert.equal(item.isAnime,true);
+  assert.equal(item.animationClassificationPending,true);
+  assert.ok(item.categoryKeys.includes('anime-movies'));
+  repairAnimationShelf(item,verified(item,false));
+  assert.equal(item.isAnimation,false);
+  assert.equal(item.animationLegacyShelf,undefined);
+  assert.equal(item.animationClassificationPending,undefined);
+  assert.ok(item.categoryKeys.includes('foreign-movies'));
 });

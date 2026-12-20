@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
+          fetch-depth: 3
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
@@ -35,7 +36,10 @@ jobs:
           TMDB_BEARER_TOKEN: ${{ secrets.TMDB_BEARER_TOKEN }}
         run: node scripts/check-public-secrets.mjs
       - name: Reclassify titles using verified TMDB metadata
+        env:
+          APARATCHI_LEGACY_ANIMATION_REF: 'b507ccd35ade907b65413f90e8b6c2e4e0f1a3cb'
         run: |
+          git cat-file -e "${APARATCHI_LEGACY_ANIMATION_REF}^{commit}" || git fetch --depth=1 origin "$APARATCHI_LEGACY_ANIMATION_REF"
           node scripts/repair-animation-catalog.mjs
           node scripts/rebuild-client-catalog.mjs
       - name: Publish corrected catalog
