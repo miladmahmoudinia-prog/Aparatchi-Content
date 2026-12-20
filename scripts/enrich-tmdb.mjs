@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { classifyCatalogItem as classifyCatalogRules, normalizeRegionalCountry, normalizeOriginalLanguage, regionalCountryCodes } from './classification.mjs';
+import { animationIdentity, animationCandidate, verifiedAnimationEvidence, cachedAnimationEvidence, animationEvidenceFromTmdb, animationCacheSignature } from './animation-evidence.mjs';
 
 const root = process.cwd();
 const catalogPath = path.join(root, 'catalog.json');
@@ -183,7 +184,14 @@ const castPriority = item => {
   return !people.some(person => person?.role === 'actor') ? 0
     : !people.some(person => person?.role === 'director') ? 1 : 2;
 };
-const enrichmentOrder = [...catalog.items].sort((a, b) => castPriority(a) - castPriority(b) ||
+const needsAnimationReview = (item, cached) => {
+  if (!animationCandidate(item) || verifiedAnimationEvidence(item) || cachedAnimationEvidence(item, cached)) return false;
+  return cached?.tmdb !== null || Number(cached?.animationAuditVersion || 0) < 1 ||
+    isCacheStale(cached?.fetchedAt, 7);
+};
+const animationPriority = item => needsAnimationReview(item, cache.items[String(item.id || item.slug || itemSignature(item))]) ? 0 : 1;
+const enrichmentOrder = [...catalog.items].sort((a, b) => animationPriority(a) - animationPriority(b) ||
+  castPriority(a) - castPriority(b) ||
   String(a?.tmdbEnrichedAt || '').localeCompare(String(b?.tmdbEnrichedAt || '')));
 for (const item of enrichmentOrder) {
   if (!item || typeof item !== 'object') continue;
@@ -206,7 +214,7 @@ for (const item of enrichmentOrder) {
   if (cached && cached.signature === signature && cachedMetadataCurrent && !isCacheStale(cached.fetchedAt, castPriority(item) === 0 && cached.tmdb === null ? 1 : refreshDays)) {
     report.cacheApplied += 1;
 
-    if (cached.tmdb === null && !needsPriorityMetadataRepair(item, cached)) {
+    if (cached.tmdb === null && !needsPriorityMetadataRepair(item, cached) && !needsAnimationReview(item, cached)) {
       const sanitized = sanitizeInvalidTmdbData(item);
       const localPeople = removeTmdbPeople(item.people);
       const restoredPeople = Array.isArray(cached.people)
@@ -226,7 +234,7 @@ for (const item of enrichmentOrder) {
       const localPeople = removeTmdbPeople(item.people);
       const merged = mergeTmdbPeople(localPeople, cached.people);
       const peopleChanged = !deepEqualPeople(item.people, merged);
-      const metadataChanged = applyTmdbMetadata(item, cached.metadata);
+      const metadataChanged = applyTmdbMetadata(item, cached.metadata, cached.tmdb);
       const nextTmdb = compactTmdbRef(cached.tmdb);
       const tmdbChanged = JSON.stringify(item.tmdb || null) !== JSON.stringify(nextTmdb || null);
       if (peopleChanged || metadataChanged || tmdbChanged) {
@@ -246,6 +254,7 @@ for (const item of enrichmentOrder) {
   if (
     hasCompleteTmdbPeople(item.people) &&
     hasCompleteTmdbMetadata(item) &&
+    !needsAnimationReview(item, cached) &&
     Number(item.tmdbValidationVersion || 0) >= 5 &&
     (!isMissingOverview(item.overview) || Number(cached?.metadata?.overviewAuditVersion || 0) >= 2)
   ) {
@@ -288,6 +297,7 @@ for (const item of enrichmentOrder) {
         tmdb: null,
         people: peopleWithImages,
         metadata: null,
+        animationAuditVersion: animationCandidate(item) ? 1 : Number(cached?.animationAuditVersion || 0),
         metadataRetryVersion: needsPriorityMetadataRepair(item, cached)
           ? METADATA_RETRY_VERSION
           : Number(cached?.metadataRetryVersion || 0),
@@ -307,7 +317,7 @@ for (const item of enrichmentOrder) {
     const localPeople = removeTmdbPeople(item.people);
     const merged = mergeTmdbPeople(localPeople, tmdbPeople);
     const peopleChanged = !deepEqualPeople(item.people, merged);
-    const metadataChanged = applyTmdbMetadata(item, metadata);
+    const metadataChanged = applyTmdbMetadata(item, metadata, match);
 
     cache.items[cacheKey] = {
       signature,
@@ -590,7 +600,7 @@ function buildTmdbMetadata(details, mediaType, item) {
   };
 }
 
-function applyTmdbMetadata(item, metadataValue) {
+function applyTmdbMetadata(item, metadataValue, tmdbRef) {
   const metadata = metadataValue && typeof metadataValue === 'object' ? metadataValue : {};
   const validationVersion = Number(metadata.validationVersion || 0);
   const trustedClassification = validationVersion >= 7;
@@ -635,6 +645,8 @@ function applyTmdbMetadata(item, metadataValue) {
     backdropFallback: item.backdropFallback,
     isAnimation: item.isAnimation,
     isAnime: item.isAnime,
+    animationEvidence: item.animationEvidence,
+    animationClassificationPending: item.animationClassificationPending,
     isDocumentary: item.isDocumentary,
     isWildlife: item.isWildlife,
     categoryKeys: item.categoryKeys,
@@ -678,6 +690,8 @@ function applyTmdbMetadata(item, metadataValue) {
     if (!isUsableArtworkUrl(item.backdrop)) item.backdrop = backdropFallback;
   }
 
+  const animationEvidence = animationEvidenceFromTmdb(item, metadata, tmdbRef);
+  if (animationEvidence) item.animationEvidence = animationEvidence;
   // TMDB v7 classification is authoritative. Older local/stale flags are never
   // allowed to keep a title in a wrong category after this audit pass.
   if (trustedClassification) {
@@ -713,6 +727,7 @@ function applyTmdbMetadata(item, metadataValue) {
 
   const classification = classifyCatalogRules({
     ...item,
+    ...(animationEvidence ? { tmdb: tmdbRef } : {}),
     type,
     countryCodes: effectiveCodes,
     originalLanguage,
@@ -721,6 +736,8 @@ function applyTmdbMetadata(item, metadataValue) {
   item.ir = classification.ir;
   item.isAnimation = classification.isAnimation;
   item.isAnime = classification.isAnime;
+  if (classification.animationClassificationPending) item.animationClassificationPending = true;
+  else delete item.animationClassificationPending;
   item.isDocumentary = classification.isDocumentary;
   item.isWildlife = classification.isWildlife;
   item.contentKind = classification.contentKind;
@@ -742,6 +759,8 @@ function applyTmdbMetadata(item, metadataValue) {
     backdropFallback: item.backdropFallback,
     isAnimation: item.isAnimation,
     isAnime: item.isAnime,
+    animationEvidence: item.animationEvidence,
+    animationClassificationPending: item.animationClassificationPending,
     isDocumentary: item.isDocumentary,
     isWildlife: item.isWildlife,
     categoryKeys: item.categoryKeys,
@@ -822,18 +841,9 @@ function applyLocalClassification(item) {
   const genreText = (Array.isArray(item?.genres) ? item.genres : []).map(cleanText).join(' ');
   const contentKind = cleanText(item?.contentKind).toLowerCase();
   const titleText = [cleanText(item?.nameFa), cleanText(item?.name)].join(' ');
-  const explicitAnimation = /(?:انیمیشن|animation|anime|انیمه)/i.test(genreText) ||
-    /^(?:anime|animation)-(?:movie|series)$/.test(contentKind);
-  const isAnimation = Boolean(explicitAnimation);
-  const isAnime = Boolean(
-    isAnimation && (
-      /^anime-/.test(contentKind) ||
-      codes.includes('JP') ||
-      originalLanguage === 'ja' ||
-      /(?:انیمه|anime|jujutsu\s*kaisen|جوجوتسو|demon\s*slayer|kimetsu|شیطان\s*کش|attack\s*on\s*titan|one\s*piece|naruto|bleach|chainsaw\s*man|spy\s*[x×]\s*family|solo\s*leveling)/i.test(titleText) ||
-      /[\u3040-\u30ff\u31f0-\u31ff]/.test(titleText)
-    )
-  );
+  const animation = animationIdentity(item);
+  const isAnimation = animation.animated;
+  const isAnime = animation.anime;
   const isDocumentary = Boolean(
     /(?:^|\s)(?:مستند|documentary)(?:\s|$)/i.test(genreText) ||
     /(?:^|\s)مرد\s+ابدی(?:\s|$)/i.test(cleanText(item?.nameFa))
@@ -944,6 +954,7 @@ function sanitizeInvalidTmdbData(item) {
   item.people = removeTmdbPeople(item.people);
   delete item.tmdb;
   delete item.tmdbEnrichedAt;
+  delete item.animationEvidence;
 
   if (isIranianCatalogItem(item)) {
     item.ir = true;
@@ -1834,14 +1845,7 @@ function compactTmdbRef(value) {
 }
 
 function itemSignature(item) {
-  return [
-    'tmdb-v8-poster-people-names',
-    cleanText(item.id || item.slug),
-    item.type === 'series' ? 'series' : 'movie',
-    normalizeImdbId(item.imdb || item.imdbId || item.imdb_id),
-    normalizeTitle(item.name || item.nameFa),
-    positiveInt(item.year, 0),
-  ].join('|');
+  return animationCacheSignature(item);
 }
 
 function normalizeImdbId(value) {

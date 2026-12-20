@@ -1,0 +1,55 @@
+name: Repair animation classification and check public content
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/repair-animation-classification.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: aparatchi-content-write-lock
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Validate animation classification and sync schedules
+        run: |
+          node --check scripts/sync-upera.mjs
+          node --check scripts/enrich-tmdb.mjs
+          node --check scripts/rebuild-client-catalog.mjs
+          node --test scripts/tests/animation-evidence.test.mjs scripts/tests/classification.test.mjs scripts/tests/iranian-series-lane-workflow.test.mjs scripts/test-archive-sweep.mjs
+      - name: Check tracked public files for configured credentials
+        env:
+          UPERA_TOKEN: ${{ secrets.UPERA_TOKEN }}
+          UPERA_PANEL_TOKEN: ${{ secrets.UPERA_PANEL_TOKEN }}
+          TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
+          TMDB_BEARER_TOKEN: ${{ secrets.TMDB_BEARER_TOKEN }}
+        run: node scripts/check-public-secrets.mjs
+      - name: Reclassify titles using verified TMDB metadata
+        run: |
+          node scripts/repair-animation-catalog.mjs
+          node scripts/rebuild-client-catalog.mjs
+      - name: Publish corrected catalog
+        env:
+          UPERA_TOKEN: ${{ secrets.UPERA_TOKEN }}
+          UPERA_PANEL_TOKEN: ${{ secrets.UPERA_PANEL_TOKEN }}
+          TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
+          TMDB_BEARER_TOKEN: ${{ secrets.TMDB_BEARER_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -A
+          node scripts/check-public-secrets.mjs --staged
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'chore: verify animation shelves and publish corrected catalog'
+          git push origin HEAD:main

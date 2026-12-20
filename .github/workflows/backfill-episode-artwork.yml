@@ -46,12 +46,18 @@ jobs:
           APARATCHI_SYNC_MAX_MIRRORED_IMAGES: '0'
         run: node scripts/sync-upera.mjs
       - name: Commit generated artwork and catalogs
+        env:
+          UPERA_TOKEN: ${{ secrets.UPERA_TOKEN }}
+          UPERA_PANEL_TOKEN: ${{ secrets.UPERA_PANEL_TOKEN }}
+          TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
+          TMDB_BEARER_TOKEN: ${{ secrets.TMDB_BEARER_TOKEN }}
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           node scripts/rebuild-client-catalog.mjs
           git add -A
           if git diff --cached --quiet; then exit 0; fi
+          node scripts/check-public-secrets.mjs --staged
           git commit -m "content: backfill episode artwork"
           git pull --rebase origin main
           git push origin HEAD:main

@@ -4,7 +4,7 @@ name: Sync Upera Catalog
 
 on:
   schedule:
-    - cron: '17 2,14 * * *'
+    - cron: '17 2,8,14,20 * * *'
   workflow_dispatch:
     inputs:
       movie_pages:
@@ -129,6 +129,11 @@ jobs:
       - name: Commit new-content progress
         if: always()
         shell: bash
+        env:
+          UPERA_TOKEN: ${{ secrets.UPERA_TOKEN }}
+          UPERA_PANEL_TOKEN: ${{ secrets.UPERA_PANEL_TOKEN }}
+          TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
+          TMDB_BEARER_TOKEN: ${{ secrets.TMDB_BEARER_TOKEN }}
         run: |
           set -euo pipefail
           rm -f .git/index.lock
@@ -139,6 +144,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No new-content changes."
           else
+            node scripts/check-public-secrets.mjs --staged
             git commit -m "chore: discover new movies and series"
             PUSHED=0
             for attempt in 1 2 3 4 5; do
@@ -268,6 +274,11 @@ jobs:
         id: commit_iranian
         if: always()
         shell: bash
+        env:
+          UPERA_TOKEN: ${{ secrets.UPERA_TOKEN }}
+          UPERA_PANEL_TOKEN: ${{ secrets.UPERA_PANEL_TOKEN }}
+          TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
+          TMDB_BEARER_TOKEN: ${{ secrets.TMDB_BEARER_TOKEN }}
         run: |
           set -euo pipefail
           pkill -f 'scripts/.sync-upera-iranian-runtime.mjs' >/dev/null 2>&1 || true
@@ -280,6 +291,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No Iranian-series changes."
           else
+            node scripts/check-public-secrets.mjs --staged
             git commit -m "chore: advance Iranian series sequentially"
             PUSHED=0
             for attempt in 1 2 3 4 5; do
@@ -287,6 +299,7 @@ jobs:
               rm -f .git/index.lock scripts/.sync-upera-iranian-runtime.mjs
               git add -A
               if ! git diff --cached --quiet; then
+                node scripts/check-public-secrets.mjs --staged
                 git commit --amend --no-edit
               fi
               if git pull --rebase origin main && git push origin HEAD:main; then

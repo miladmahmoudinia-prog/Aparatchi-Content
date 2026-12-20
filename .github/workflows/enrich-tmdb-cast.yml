@@ -2,8 +2,8 @@ name: Enrich cast images from TMDB
 
 on:
   schedule:
-    # Run after the twice-daily sync, archive and episode artwork windows.
-    - cron: '14 5,17 * * *'
+    # Stagger metadata catch-up between bounded content writer runs.
+    - cron: '14 5,9,17,21 * * *'
   workflow_dispatch:
 
 permissions:
@@ -73,6 +73,11 @@ jobs:
         run: node scripts/update-imdb-top.mjs
 
       - name: Commit enriched catalog
+        env:
+          UPERA_TOKEN: ${{ secrets.UPERA_TOKEN }}
+          UPERA_PANEL_TOKEN: ${{ secrets.UPERA_PANEL_TOKEN }}
+          TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
+          TMDB_BEARER_TOKEN: ${{ secrets.TMDB_BEARER_TOKEN }}
         run: |
           set -euo pipefail
           git config user.name "aparatchi-content-bot"
@@ -88,6 +93,7 @@ jobs:
             echo "No TMDB enrichment changes to commit."
             exit 0
           fi
+          node scripts/check-public-secrets.mjs --staged
           git commit -m "Enrich cast, countries and Persian metadata from TMDB"
           PUSHED=0
           for attempt in 1 2 3 4 5; do

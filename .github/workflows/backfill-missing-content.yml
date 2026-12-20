@@ -1,7 +1,7 @@
 name: Backfill missing movies and series
 on:
   schedule:
-    - cron: '34 3,15 * * *'
+    - cron: '34 3,7,11,15,19,23 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -44,6 +44,11 @@ jobs:
           APARATCHI_SYNC_MAX_MIRRORED_IMAGES: '0'
         run: node scripts/sync-upera.mjs
       - name: Publish archive progress
+        env:
+          UPERA_TOKEN: ${{ secrets.UPERA_TOKEN }}
+          UPERA_PANEL_TOKEN: ${{ secrets.UPERA_PANEL_TOKEN }}
+          TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
+          TMDB_BEARER_TOKEN: ${{ secrets.TMDB_BEARER_TOKEN }}
         run: |
           set -euo pipefail
           node -e 'const r=require("./sync-report-archive.json"); if(r.effectiveSyncMode!=="ARCHIVE") process.exit(1); console.log(JSON.stringify({discovered:r.archiveDiscovered, requests:r.affiliateRequests, moviePages:r.moviePagesProcessed, seriesPages:r.seriesPagesProcessed, completed:r.archiveCompletionFinished, newlyPublished:r.archiveCompletionNewlyPublished, episodes:r.archiveCompletionEpisodesAdded, remaining:r.backfillBacklogRemaining}))'
@@ -52,5 +57,6 @@ jobs:
           node scripts/rebuild-client-catalog.mjs
           git add -A
           git diff --cached --quiet && exit 0
+          node scripts/check-public-secrets.mjs --staged
           git commit -m 'chore: advance missing movie and series archive'
           git push origin HEAD:main

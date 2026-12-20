@@ -42,13 +42,14 @@ test('repair workflow is manual fallback only, so it cannot replace pending sche
   assert.match(repairPatch, /processSeries\(\{ id, type: "series" \}, "iranian-visible-repair"/);
 });
 
-test('catalog updates run twice daily in staggered non-overlapping windows', () => {
+test('catalog catch-up runs in bounded staggered windows', () => {
   const expected = [
-    ['sync-upera.yml', '17 2,14 * * *'],
-    ['backfill-missing-content.yml', '34 3,15 * * *'],
+    ['sync-upera.yml', '17 2,8,14,20 * * *'],
+    ['backfill-missing-content.yml', '34 3,7,11,15,19,23 * * *'],
     ['backfill-episode-artwork.yml', '7 4,16 * * *'],
-    ['enrich-tmdb-cast.yml', '14 5,17 * * *'],
+    ['enrich-tmdb-cast.yml', '14 5,9,17,21 * * *'],
     ['publish-public-catalog.yml', '3 6,18 * * *'],
+    ['audit-title-availability.yml', '42 0,6,12,18 * * *'],
   ];
   for (const [file, cron] of expected) {
     const workflow = fs.readFileSync('.github/workflows/' + file, 'utf8');

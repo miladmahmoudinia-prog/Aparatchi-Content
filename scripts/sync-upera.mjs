@@ -5,11 +5,13 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { writeClientCatalogArtifacts } from './client-catalog.mjs';
 import { auditTitleAvailability, applyAvailability, applySourceAvailability } from './title-availability.mjs';
+import { animationEvidenceFromTmdb } from './animation-evidence.mjs';
 import { applyVerifiedPersianTitleOverrides } from './persian-title-overrides.mjs';
 import { applyOperatorMetadataRepair } from './operator-metadata-repair.mjs';
 import {
   classifyCatalogItem as classifyCatalogRules,
   sourceRegionalMetadata,
+  repairAnimationShelf,
   classicComedyCollectionFor,
   isManagedCategoryKey as managedCategoryKey,
   isManagedCategoryLabel as managedCategoryLabel,
@@ -5315,7 +5317,16 @@ async function enrichOperatorClassificationMetadata() {
       if (overviewFa && /[\u0600-\u06ff]/.test(overviewFa)) item.overview = overviewFa;
       const genreIds = new Set(genreObjects.map((genre) => Number(genre?.id || 0)));
       if (genreIds.has(99) || genres.some((genre) => /documentary/i.test(genre))) item.isDocumentary = true;
-      if (genreIds.has(16) || genres.some((genre) => /animation/i.test(genre))) item.isAnimation = true;
+      // Record both positive AND negative verified animation evidence.
+      // An old true flag must not survive a verified live-action title.
+      if (genreObjects.length && (!item.tmdb?.id || Number(item.tmdb.id) === Number(title.id))) {
+        const isAnimation = genreIds.has(16) || genres.some(genre => /^animation$/i.test(genre));
+        item.isAnimation = isAnimation;
+        item.isAnime = isAnimation && (originalLanguage === 'ja' || countryCodes.includes('JP'));
+        item.animationEvidence = animationEvidenceFromTmdb(item, {
+          validationVersion: 8, isAnimation, isAnime: item.isAnime,
+        }, title);
+      }
       item.tmdbId = Number(title.id);
       item.tmdbValidationVersion = Math.max(8, Number(item.tmdbValidationVersion || 0));
       item.operatorClassificationSource = 'tmdb';
@@ -6324,7 +6335,7 @@ function normalizeMovie(
       {
         nameFa: sourcePersianTitle(movie) || movie.name,
         name: movie.name || movie.name_fa,
-        existing: { ...existing, ...sourceRegionalMetadata(movie, existing) },
+        existing: { ...existing, ...sourceRegionalMetadata(movie, existing), sourceGenres: genres },
       },
     );
 
@@ -6381,6 +6392,7 @@ function normalizeMovie(
     overview: sourceOverview(movie),
 
     genres,
+    sourceGenres: genres,
 
     people: mergePeople(existing?.people, extractSourcePeople(movie)),
 
@@ -6499,7 +6511,7 @@ function normalizeSeries(
       {
         nameFa: sourcePersianTitle(series) || series.name,
         name: series.name || series.name_fa,
-        existing: { ...existing, ...sourceRegionalMetadata(series, existing) },
+        existing: { ...existing, ...sourceRegionalMetadata(series, existing), sourceGenres: genres },
       },
     );
 
@@ -6567,6 +6579,7 @@ function normalizeSeries(
     overview: sourceOverview(series),
 
     genres,
+    sourceGenres: genres,
 
     people: mergePeople(existing?.people, extractSourcePeople(series)),
 
@@ -6738,6 +6751,7 @@ function classifyContent(
     contentKind: rules.contentKind,
     isAnimation: rules.isAnimation,
     isAnime: rules.isAnime,
+    animationClassificationPending: rules.animationClassificationPending,
     isTalkShow: rules.isTalkShow,
     isDocumentary: rules.isDocumentary,
     isWildlife: rules.isWildlife,
@@ -6797,6 +6811,7 @@ function reclassifyCatalogItem(item) {
     contentKind: classification.contentKind,
     isAnimation: classification.isAnimation,
     isAnime: classification.isAnime,
+    animationClassificationPending: classification.animationClassificationPending,
     isDocumentary: classification.isDocumentary,
     isShortFilm: classification.isShortFilm,
     isWildlife: classification.isWildlife,
@@ -9207,6 +9222,7 @@ async function writeJson(
 async function writeCatalogAndManifest(value) {
   applyAvailability(value.items, state.titleAvailabilityAudit || {});
   applySourceAvailability(value.items, sourceAvailabilityState, state.titleAvailabilityAudit || {});
+  for (const item of value.items) repairAnimationShelf(item);
   applyVerifiedPersianTitleOverrides(value);
   const serialized = `${JSON.stringify(value)}\n`;
   const clientArtifacts = await writeClientCatalogArtifacts(root, value);

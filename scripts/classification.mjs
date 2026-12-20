@@ -1,3 +1,5 @@
+import { animationIdentity, animationCandidate, cachedAnimationEvidence, hasAnimationGenre, withoutAnimationGenres, verifiedAnimationEvidence } from './animation-evidence.mjs';
+
 const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 const normalize = (value) => clean(value)
   .toLowerCase()
@@ -294,9 +296,9 @@ export function classifyCatalogItem(input = {}) {
   // A known foreign identity must beat that legacy flag everywhere.
   if (forcedForeignTitle) input = { ...input, ir: false, isIranian: false, is_iranian: false };
 
-  const genreSaysAnimation = includesAny(genreText, ['انیمیشن', 'animation']);
-  const isAnimation = trustedTmdb ? Boolean(input.isAnimation) : Boolean(genreSaysAnimation || input.isAnimation === true);
-  const isAnime = Boolean(isAnimation && input.isAnime === true);
+  const animation = animationIdentity(input);
+  const isAnimation = animation.animated;
+  const isAnime = animation.anime;
 
   const narrativeGenre = includesAny(genreText, narrativeTerms);
   const documentaryGenre = includesAny(genreText, documentaryTerms);
@@ -536,6 +538,7 @@ export function classifyCatalogItem(input = {}) {
     contentKind,
     isAnimation,
     isAnime,
+    animationClassificationPending: animation.pending,
     isDocumentary,
     isShortFilm,
     isWildlife,
@@ -566,4 +569,49 @@ export function repairKoreanShelf(item) {
   item.categoryKeys = unique([...previousKeys.filter(key => key !== foreignKey), koreanKey]);
   item.categoryLabels = unique([...previousLabels.filter(label => label !== foreignLabel), koreanLabel]);
   return true;
+}
+
+/** Correct only animation-related titles; preserve playable media and custom
+ * categories. The original source tags remain available for future review,
+ * but a contradictory or unverified tag must not reach the mobile filters. */
+export function repairAnimationShelf(item, cacheEntry) {
+  if (!item || !['movie', 'series'].includes(item.type)) return null;
+  const existingEvidence = verifiedAnimationEvidence(item);
+  const cacheEvidence = cachedAnimationEvidence(item, cacheEntry);
+  if (!animationCandidate(item) && !existingEvidence && !cacheEvidence?.animated) return null;
+  const before = JSON.stringify([item.isAnimation, item.isAnime, item.animationClassificationPending, item.animationEvidence,
+    item.contentKind, item.categoryKeys, item.categoryLabels, item.genres, item.sourceGenres]);
+  const previouslyAnimated = Boolean(item.isAnimation || item.isAnime ||
+    (item.categoryKeys || []).some(key => /^(?:animation|anime)-(?:movies|series)$/.test(key)));
+  if (cacheEvidence && !existingEvidence) item.animationEvidence = cacheEvidence;
+  const decision = animationIdentity(item);
+  const rules = classifyCatalogItem({ ...item, operatorClassificationPending: item.operatorClassificationStatus === 'pending' });
+  if (!decision.animated && (item.genres || []).some(hasAnimationGenre)) {
+    item.sourceGenres = unique([...(item.sourceGenres || []), ...(item.genres || [])]);
+    item.genres = withoutAnimationGenres(item.genres);
+  } else if (decision.verified && decision.animated && !(item.genres || []).some(hasAnimationGenre)) {
+    item.genres = unique([...(item.genres || []), decision.anime ? 'انیمه' : 'انیمیشن']);
+  }
+  item.isAnimation = rules.isAnimation;
+  item.isAnime = rules.isAnime;
+  if (decision.pending) item.animationClassificationPending = true;
+  else delete item.animationClassificationPending;
+  item.contentKind = rules.contentKind;
+  item.categoryKeys = unique([...rules.categoryKeys, ...(item.categoryKeys || []).filter(key => !isManagedCategoryKey(key))]);
+  item.categoryLabels = unique([...rules.categoryLabels, ...(item.categoryLabels || []).filter(label => !isManagedCategoryLabel(label))]);
+  if (decision.verified) { item.ir = rules.ir; }
+  const after = JSON.stringify([item.isAnimation, item.isAnime, item.animationClassificationPending, item.animationEvidence,
+    item.contentKind, item.categoryKeys, item.categoryLabels, item.genres, item.sourceGenres]);
+  return { changed: before !== after, movedOut: previouslyAnimated && !decision.animated, verified: decision.verified, pending: decision.pending, animated: decision.animated };
+}
+export function repairAnimationCatalog(catalog, cache = {}) {
+  const report = { evaluated: 0, changed: 0, movedOut: 0, verified: 0, pending: 0, animated: 0, samples: [] };
+  for (const item of catalog.items || []) {
+    const result = repairAnimationShelf(item, cache?.items?.[String(item.id || item.slug)]); 
+    if (!result) continue;
+    report.evaluated++;
+    for (const key of ['changed','movedOut','verified','pending','animated']) if (result[key]) report[key]++;
+    if (result.movedOut && report.samples.length < 25) report.samples.push({ id: item.id, name: item.name, nameFa: item.nameFa, verified: result.verified });
+  }
+  return report;
 }
