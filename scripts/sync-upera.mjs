@@ -6,6 +6,7 @@ import { promisify } from 'node:util';
 import { writeClientCatalogArtifacts } from './client-catalog.mjs';
 import { auditTitleAvailability, applyAvailability, applySourceAvailability } from './title-availability.mjs';
 import { animationEvidenceFromTmdb } from './animation-evidence.mjs';
+import { findKnownMovieAlias, mergedMovieSourceAliases } from './source-movie-aliases.mjs';
 import { applyVerifiedPersianTitleOverrides } from './persian-title-overrides.mjs';
 import { applyOperatorMetadataRepair } from './operator-metadata-repair.mjs';
 import {
@@ -5966,6 +5967,7 @@ function mergePeople(left, right) {
 
 function mergeDuplicateCatalogPair(current, incoming) {
   const type = current.type || incoming.type;
+  const sourceMovieAliases = mergedMovieSourceAliases(current, incoming);
   let downloads;
 
   if (type === 'series') {
@@ -5989,6 +5991,7 @@ function mergeDuplicateCatalogPair(current, incoming) {
     ...incoming,
     id: current.id,
     slug: current.slug || incoming.slug,
+    ...(sourceMovieAliases.length ? { sourceMovieAliases } : {}),
     type,
     nameFa: chooseCanonicalTitle(current.nameFa, incoming.nameFa),
     name: chooseCanonicalTitle(current.name, incoming.name),
@@ -6877,7 +6880,7 @@ function findExistingItem(
     items.find((item) => {
       // Source candidates use the ordinary Upera identity. Operator editions
       // are updated through the split pass and must never steal this match.
-      if (catalogVariant(item) !== 'standard') return false;
+      if (catalogVariant(item) !== 'standard' || item.type !== type) return false;
       if (
         id &&
         String(item.id) === id
@@ -6900,7 +6903,7 @@ function findExistingItem(
         namesOverlap(candidate, item) &&
         yearsAreCompatible(year, item.year),
       );
-    }) || null
+    }) || (type === 'movie' ? findKnownMovieAlias(items, candidate) : null)
   );
 }
 

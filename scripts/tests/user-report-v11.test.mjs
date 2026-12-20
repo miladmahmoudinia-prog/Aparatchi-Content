@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { classifyCatalogItem } from '../classification.mjs';
+import { animationEvidenceFromTmdb } from '../animation-evidence.mjs';
 import { buildClientCatalogArtifacts } from '../client-catalog.mjs';
 
 const classify = (overrides = {}) => classifyCatalogItem({
@@ -29,10 +30,10 @@ test('trusted narrative and animation titles escape stale documentary flags', ()
     assert.ok(result.categoryKeys.includes('foreign-movies'));
     assert.ok(!result.categoryKeys.includes('documentaries'));
   }
-  const minions = classify({
-    name: 'Minions: The Rise of Gru', genres: ['Animation', 'Comedy', 'Family'],
-    isAnimation: true, isDocumentary: true, contentKind: 'documentary', categoryKeys: ['documentaries'],
-  });
+  const animation = { type: 'movie', name: 'Minions: The Rise of Gru', genres: ['Animation', 'Comedy', 'Family'],
+    isAnimation: true, isDocumentary: true, contentKind: 'documentary', categoryKeys: ['documentaries'] };
+  const minions = classify({ ...animation, animationEvidence: animationEvidenceFromTmdb(animation,
+    { validationVersion: 7, isAnimation: true, isAnime: false }, { id: 438148, mediaType: 'movie' }) });
   assert.equal(minions.isDocumentary, false);
   assert.ok(minions.categoryKeys.includes('animation-movies'));
   assert.ok(!minions.categoryKeys.includes('documentaries'));

@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - 'fix/catalog-freshness-dec14'
+      - main
     paths:
       - '.github/workflows/validate-catalog-freshness.yml'
   workflow_dispatch:
@@ -28,3 +29,5 @@ jobs:
           set -euo pipefail
           node scripts/rebuild-client-catalog.mjs
           node --input-type=module -e 'import fs from "node:fs"; import {createHash} from "node:crypto"; const b=fs.readFileSync("catalog.json"),m=JSON.parse(fs.readFileSync("catalog-manifest.json")),c=JSON.parse(b); if(b.length>=100*1024*1024||m.sizeBytes!==b.length||m.revision!==createHash("sha256").update(b).digest("hex"))throw Error("Invalid canonical size/hash"); console.log(JSON.stringify({bytes:b.length,titles:c.items.length,clientItems:m.clientItemCount}));'
+      - name: Run full regression suite against the rebuilt catalog
+        run: node --test scripts/tests/*.test.mjs
