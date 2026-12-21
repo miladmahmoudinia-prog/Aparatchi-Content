@@ -3,6 +3,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { writeClientCatalogArtifacts } from './client-catalog.mjs';
 
+import { reviewedKoreanSeries, reviewedRegionalPending } from './regional-identity.mjs';
 import { reviewedGeneralDocs, repairKoreanShelf, repairAnimationCatalog } from './classification.mjs';
 import { applyAvailability, applySourceAvailability } from './title-availability.mjs';
 const root = process.cwd();
@@ -48,13 +49,16 @@ const result = await writeClientCatalogArtifacts(root, catalog);
 const publicItems = result.index.items;
 const operatorLeak = publicItems.filter(item => item.operatorOnly || item.access === 'operator' || /--operator$/i.test(String(item.id)) || (item.categoryKeys || []).includes('mobile-operator'));
 const regionalLeak = publicItems.filter(item => item.type === 'series' && (item.categoryKeys || []).includes('foreign-series') &&
-  (item.isAnimation || item.isAnime || item.animationClassificationPending || (item.categoryKeys || []).some(k => ['korean-series','animation-series','anime-series'].includes(k))));
+  (item.isAnimation || item.isAnime || item.animationClassificationPending || item.regionalClassificationPending || (item.categoryKeys || []).some(k => ['korean-series','animation-series','anime-series'].includes(k))));
 if (operatorLeak.length || regionalLeak.length) throw Error('Retired operator or incompatible regional shelf leaked into public index');
 const report = {
   sourceItems: catalog.items.length, visibleItems: publicItems.length,
   operatorSourceEditions: catalog.items.filter(item => item.operatorOnly || item.access === 'operator' || /--operator$/i.test(String(item.id))).length,
   operatorLeak: operatorLeak.length, regionalLeak: regionalLeak.length,
   koreanShelvesRepaired, pendingAnimatedSeries: publicItems.filter(item => item.type === 'series' && item.animationClassificationPending && !item.isAnimation).length,
+  regionalPending: publicItems.filter(item => item.regionalClassificationPending).length,
+  reviewedKoreanExamples: publicItems.filter(reviewedKoreanSeries).map(item=>({name:item.nameFa,id:item.id,countries:item.countryCodes,language:item.originalLanguage,categories:item.categoryKeys})),
+  unresolvedTunnel: publicItems.filter(reviewedRegionalPending).map(item=>({name:item.nameFa,year:item.year,categories:item.categoryKeys,pending:item.regionalClassificationPending})),
   koreanSeries: publicItems.filter(item => (item.categoryKeys || []).includes('korean-series')).length,
   animationSeries: publicItems.filter(item => (item.categoryKeys || []).includes('animation-series')).length,
   animeSeries: publicItems.filter(item => (item.categoryKeys || []).includes('anime-series')).length,

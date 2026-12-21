@@ -39,8 +39,8 @@ jobs:
       - name: Review Korean and missing regional identity
         env:
           TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
-          REGION_REVIEW_LIMIT: '260'
-          REGION_REVIEW_MINUTES: '7'
+          REGION_REVIEW_LIMIT: '100'
+          REGION_REVIEW_MINUTES: '4'
         run: node scripts/review-series-regions.mjs
       - name: Reclassify titles using verified TMDB metadata
         env:

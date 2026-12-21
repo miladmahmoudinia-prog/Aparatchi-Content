@@ -1,6 +1,6 @@
 import { animationIdentity, animationCandidate, cachedAnimationEvidence, hasAnimationGenre, withoutAnimationGenres, verifiedAnimationEvidence } from './animation-evidence.mjs';
 
-import { reviewedKoreanSeries, regionalEvidence, applyVerifiedRegionalIdentity, hasKoreanSourceHint } from './regional-identity.mjs';
+import { reviewedKoreanSeries, regionalEvidence, applyVerifiedRegionalIdentity, hasKoreanSourceHint, reviewedRegionalPending } from './regional-identity.mjs';
 export { reviewedKoreanSeries };
 
 const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
@@ -469,7 +469,7 @@ export function classifyCatalogItem(input = {}) {
   // is resolving its identity. It remains in the general/search catalog.
   const unresolvedAnimatedSeries = type === 'series' && animation.pending && !animation.animated;
   const unresolvedRegionalSeries = type === 'series' && !koreanIdentity && !iranianIdentity && !verifiedRegional &&
-    (input.regionalClassificationPending === true || (!hasCountryIdentity && !originalLanguage && hasKoreanSourceHint(input)));
+    (input.regionalClassificationPending === true || reviewedRegionalPending(input) || (!hasCountryIdentity && !originalLanguage && hasKoreanSourceHint(input)));
   const regionalEligible = !isAnimation && !unresolvedAnimatedSeries && !unresolvedRegionalSeries && !isDocumentary && !isShortFilm && !isProgram && !isReligiousProgram && !operatorClassificationPending;
   if (regionalEligible) {
     if (iranianIdentity && !koreanIdentity) {

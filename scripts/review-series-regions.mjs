@@ -62,6 +62,12 @@ const isEligible = item => Boolean(current.has(item.id) && (isForeign(current.ge
 for (const item of allSeries.filter(isEligible)) {
   if (reviewedKoreanSeries(item) || regionalEvidence(item)) {apply(item,reviewedKoreanSeries(item)?'reviewed-title-year':'stored-regional-evidence');continue;}
   const entry=cachedFor(item);
+  if (!knownRegion(item) && hasKoreanSourceHint(item)) {
+    const before=JSON.stringify(item.categoryKeys);
+    const pending=item.regionalClassificationPending;
+    repairKoreanShelf(item);
+    if(before!==JSON.stringify(item.categoryKeys)||pending!==item.regionalClassificationPending)changed=true;
+  }
   if (!cacheMatches(item,entry)) continue;
   const md=entry.metadata;
   const codes=regionalCountryCodes(md.countryCodes,md.originCountryCodes);

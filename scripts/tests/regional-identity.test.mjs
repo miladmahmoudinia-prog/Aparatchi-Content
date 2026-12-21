@@ -4,7 +4,7 @@ import {reviewedKoreanSeries,regionalEvidenceFromDetails,applyVerifiedRegionalId
 import {classifyCatalogItem,repairKoreanShelf} from '../classification.mjs';
 const base={id:'a',type:'series',name:'Tunnel',nameFa:'تونل',year:2017,genres:['Drama'],countryCodes:[],categoryKeys:['series','foreign-series'],categoryLabels:['سریال خارجی']};
 test('reviewed TV names include every screenshot; remakes and movies are not swept in',()=>{
-  for(const [name,year]of [['Tunnel',2017],['While You Were Sleeping',2017],["Under the Queen’s Umbrella",2022],['Law School',2021],['Poong, The Joseon Psychiatrist',2022],['Rookie Cops',2022]]) {
+  for(const [name,year]of [['Tunnel',2017],['While You Were Sleeping',2017],["Under the Queen’s Umbrella",2022],['Law School',2021],['Poong, The Joseon Psychiatrist',2022],['Rookie Cops',2022],['The Moon Flows Through the River',2025],['Bon Appetit, Your Majesty',2025],["I'm Not a Robot",2017],['Cinderella and the Four Knights',2016]]) {
     const item={...base,name,nameFa:'نمونه',year};assert.ok(reviewedKoreanSeries(item),name);
     assert.ok(repairKoreanShelf(item));assert.deepEqual(item.countryCodes,['KR']);assert.equal(item.originalLanguage,'ko');assert.ok(item.categoryKeys.includes('korean-series'));assert.ok(!item.categoryKeys.includes('foreign-series'));
   }
@@ -32,4 +32,14 @@ test('Korean explicit source hints are not fuzzy actor/dub tags; unresolved seri
  assert.equal(classifyCatalogItem(item).categoryKeys.includes('foreign-series'),false);
  assert.ok(classifyCatalogItem(item).categoryKeys.includes('series'));
  assert.ok(!hasKoreanSourceHint({...item,overview:'A man visits Korea.',availableLanguages:['dubbed']}));
+});
+
+test('specific Tunnel source row is ambiguous, not assumed to be the 2017 Korean show',()=>{
+ const item={...base,id:'46a06590-42fb-11ed-8364-2971d010de5c',year:2019};
+ assert.equal(reviewedKoreanSeries(item),false);
+ assert.equal(classifyCatalogItem(item).categoryKeys.includes('foreign-series'),false);
+ repairKoreanShelf(item);
+ assert.equal(item.regionalClassificationPending,true);
+ assert.equal(item.categoryKeys.includes('foreign-series'),false);
+ assert.equal(item.categoryKeys.includes('series'),true);
 });

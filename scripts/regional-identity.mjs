@@ -1,6 +1,6 @@
 import { animationCacheSignature } from './animation-evidence.mjs';
 
-export const regionalTitleKey = value => String(value ?? '').normalize('NFKC').toLowerCase()
+export const regionalTitleKey = value => String(value ?? '').normalize('NFKD').toLowerCase().replace(/\p{M}+/gu,'')
   .replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[’']/g,'')
   .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 
@@ -12,6 +12,11 @@ const reviewedSeries = [
   [2022, ["Under the Queen's Umbrella",'Under The Queens Umbrella','زیر چتر ملکه','슈룹']],
   [2021, ['Law School','دانشکده حقوق','دانشکده ی حقوق','로스쿨']],
   [2017, ['Tunnel','تونل','터널']],
+  // Exact aliases verified against official Viki/Netflix descriptions and the current source rows.
+  [2025, ['The Moon Flows Through the River','Moon River','طلوع ماه در رودخانه','이강에는 달이 흐른다']],
+  [2025, ['Bon Appetit, Your Majesty','Bon Appétit Your Majesty','نوش جان، اعلی‌حضرت','폭군의 셰프']],
+  [2017, ["I'm Not a Robot",'I Am Not a Robot','من ربات نیستم','로봇이 아니야']],
+  [2016, ['Cinderella and the Four Knights','Cinderella and Four Knights','سیندرلا و چهار شوالیه','신데렐라와 네 명의 기사']],
   [2022, ['Poong the Joseon Psychiatrist','Poong, the Joseon Psychiatrist','پونگ روانپزشک چوسان','پونگ روان پزشک چوسان','پونگ روانشناس چوسان','조선 정신과 의사 유세풍']],
 ];
 export function reviewedKoreanCandidate(item = {}) {
@@ -24,6 +29,10 @@ export function reviewedKoreanSeries(item = {}) {
   const names = [item.name,item.nameFa,item.originalName].map(regionalTitleKey);
   return reviewedSeries.some(([year,aliases])=>Number(item.year)===year && aliases.some(alias=>names.includes(regionalTitleKey(alias))));
 }
+
+export const reviewedRegionalPending = item => item.type==='series' &&
+  item.id==='46a06590-42fb-11ed-8364-2971d010de5c' &&
+  regionalTitleKey(item.name)==='tunnel' && Number(item.year)===2019;
 
 export function regionalEvidence(item) {
   const evidence = item?.regionalIdentityEvidence;
@@ -66,7 +75,8 @@ export const hasKoreanSourceHint = item => {
   const hangul = [item.originalName,item.original_name,item.name].some(v=>/[가-힣]{2,}/u.test(String(v||'')));
   const overview=String(item.overview||'').replace(/\u200c/g,' ');
   const explicitOverview = /^(?:(?:این|یک)\s+)?(?:سریال|مجموعه(?: تلویزیونی)?)\s+(?:کره[ ای]+|ساخت کره|محصول کره)|^(?:an? |the )?(?:south )?korean\s+(?:television|tv|drama|series)/i.test(overview.trim());
-  return explicit||hangul||explicitOverview;
+  const joseon = /(?:دوران|سلسله|پادشاهی|دربار)\s+(?:چوسان|چوسون)|\bJoseon (?:dynasty|era)\b/i.test(overview);
+  return explicit||hangul||explicitOverview||joseon||reviewedRegionalPending(item);
 };
 
 export function exactTitleYearResults(item, results) {
