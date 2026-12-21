@@ -1,26 +1,26 @@
 {
-  "startedAt": "2026-12-21T11:42:07.093Z",
-  "runTimeLimitMinutes": 30,
-  "runDeadlineAt": "2026-12-21T12:12:04.703Z",
+  "startedAt": "2026-12-21T20:24:17.335Z",
+  "runTimeLimitMinutes": 28,
+  "runDeadlineAt": "2026-12-21T20:52:14.989Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 1729473,
+  "remainingRunMsAtFinish": 1226295,
   "imageMirroringSkipped": true,
   "originalCount": 8881,
-  "finalCount": 8881,
-  "requestedSyncMode": "ARTWORK",
-  "effectiveSyncMode": "ARTWORK",
-  "archiveMovieKnownSkipped": 0,
-  "archiveSeriesKnownSkipped": 0,
-  "archiveSeriesDiscoveryVisited": 0,
-  "archiveSeriesDiscoveryPartial": 0,
-  "archiveCompletionVisited": 0,
-  "archiveCompletionEpisodesAdded": 0,
-  "archiveCompletionFinished": 0,
-  "archiveCompletionNewlyPublished": 0,
-  "archiveCompletionDue": 0,
+  "finalCount": 8943,
+  "requestedSyncMode": "ARCHIVE",
+  "effectiveSyncMode": "ARCHIVE",
+  "archiveMovieKnownSkipped": 673,
+  "archiveSeriesKnownSkipped": 1,
+  "archiveSeriesDiscoveryVisited": 15,
+  "archiveSeriesDiscoveryPartial": 1,
+  "archiveCompletionVisited": 10,
+  "archiveCompletionEpisodesAdded": 180,
+  "archiveCompletionFinished": 5,
+  "archiveCompletionNewlyPublished": 1,
+  "archiveCompletionDue": 126,
   "backfillQueueTotal": 171,
-  "backfillBacklogRemaining": 171,
+  "backfillBacklogRemaining": 167,
   "backfillBlockedTotal": 11,
   "backfillActiveSeries": null,
   "backfillSeriesCompletedThisRun": [],
@@ -49,24 +49,40 @@
   "recentSeriesNewCandidates": 0,
   "recentSeriesProcessed": 0,
   "recentSeriesDeferredByArchiveQueue": 0,
-  "affiliateRequestScopes": {},
-  "skippedByScopedBudget": 0,
-  "moviePagesProcessed": 0,
-  "movieTitlesProcessed": 0,
+  "affiliateRequestScopes": {
+    "archive-movies": {
+      "limit": 140,
+      "used": 47,
+      "exhausted": false
+    },
+    "archive-series": {
+      "limit": 120,
+      "used": 120,
+      "exhausted": false
+    },
+    "archive-completion": {
+      "limit": 180,
+      "used": 180,
+      "exhausted": true
+    }
+  },
+  "skippedByScopedBudget": 1,
+  "moviePagesProcessed": 20,
+  "movieTitlesProcessed": 47,
   "seriesPagesProcessed": 0,
-  "seriesTitlesProcessed": 0,
+  "seriesTitlesProcessed": 15,
   "airingSeriesCandidates": 0,
   "airingSeriesChecked": 0,
   "airingSeriesUpdated": 0,
   "incompleteSeriesCandidates": 0,
   "incompleteSeriesRepaired": 0,
   "incompleteSeriesStillMissing": 0,
-  "seriesHiddenUntilComplete": 0,
-  "seriesPublishedAfterCompletion": 0,
+  "seriesHiddenUntilComplete": 6,
+  "seriesPublishedAfterCompletion": 15,
   "airingSeriesKeptPublished": 0,
   "seriesAwaitingArchiveAudit": 0,
   "iranianSeriesProcessed": 0,
-  "episodesProcessed": 0,
+  "episodesProcessed": 301,
   "iranianSeriesPagesProcessed": 0,
   "iranianSeriesCandidates": 0,
   "iranianSeriesAddedOrUpdated": 0,
@@ -82,12 +98,538 @@
   "operatorMoviesRejectedNoOperatorLink": 0,
   "operatorLinksFound": 0,
   "operatorClassificationsRemoved": 0,
-  "duplicateCatalogItemsMerged": 41,
+  "duplicateCatalogItemsMerged": 0,
   "iranianSeriesDiagnostics": [],
   "iranianLinkProbeDiagnostics": [],
   "operatorDiagnostics": [],
-  "seriesEpisodeDiagnostics": [],
+  "seriesEpisodeDiagnostics": [
+    {
+      "seriesId": "409b36d0-4947-11ed-b6e2-6f04d8c205bf",
+      "title": "میراث: داستان واقعی لس آنجلس لیکرز",
+      "source": "backfill",
+      "discoveredEpisodeCount": 10,
+      "catalogEpisodeCount": 10,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "404833c0-e8e3-11ed-9f77-21568f473605",
+      "title": "زندگی در دمای زیر صفر: اولین اهالی آلاسکا",
+      "source": "backfill",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "3fd5d360-f472-11ec-a114-2da856da4384",
+      "title": "بیگ نیت",
+      "source": "backfill",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "4040f280-4afd-11ee-b674-59cb298eebb3",
+      "title": "اوتاواررومونو",
+      "source": "backfill",
+      "discoveredEpisodeCount": 52,
+      "catalogEpisodeCount": 10,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 11
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 12
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 13
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 14
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 15
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 16
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 17
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 18
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 19
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 20
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 21
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 22
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 23
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 24
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 25
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 26
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 1
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 2
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 6
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 7
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 8
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 9
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 10
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 11
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 12
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 13
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 14
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 15
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 16
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 17
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 18
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 19
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 20
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 21
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 22
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 23
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 24
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 25
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 26
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "3f237d10-4a3e-11ee-918f-d39963f8eda8",
+      "title": "گودتاما: یک ماجراجویی تخم مرغی بی نظیر",
+      "source": "backfill",
+      "discoveredEpisodeCount": 10,
+      "catalogEpisodeCount": 10,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "3f3ad360-073c-11ed-9916-85d68526ea94",
+      "title": "دختری از پلین ویل",
+      "source": "backfill",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "3edba020-fdfe-11ed-a522-190fdb41d01c",
+      "title": "نوسازی",
+      "source": "backfill",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "3e638bc0-3f57-11ee-841f-0be8a696916e",
+      "title": "ریک و مورتی",
+      "source": "backfill",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "3e9468f0-d092-11ec-8e37-318c611b22fc",
+      "title": "آوای جادو",
+      "source": "backfill",
+      "discoveredEpisodeCount": 6,
+      "catalogEpisodeCount": 6,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "3c281f40-a317-11ee-a1b4-0de87fbca467",
+      "title": "ماموریت پس از مدرسه",
+      "source": "backfill",
+      "discoveredEpisodeCount": 10,
+      "catalogEpisodeCount": 10,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "3df39740-4938-11ed-add7-d53aa67d370d",
+      "title": "انسان",
+      "source": "backfill",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "3e58bf80-2141-11ed-82b8-a32ac0b14453",
+      "title": "اژدهایان:‌ نه قلمرو",
+      "source": "backfill",
+      "discoveredEpisodeCount": 6,
+      "catalogEpisodeCount": 6,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "3b2aa660-4006-11ee-a2df-e18e7b9f3779",
+      "title": "پستخانه میدلماست",
+      "source": "backfill",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "3bd74730-2779-11ed-b925-e51f95e17dd8",
+      "title": "عمویی از جهانی دیگر",
+      "source": "backfill",
+      "discoveredEpisodeCount": 6,
+      "catalogEpisodeCount": 6,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "3aec89b0-13c7-11ed-85b2-cbb9484f4c40",
+      "title": "آنیکا",
+      "source": "backfill",
+      "discoveredEpisodeCount": 6,
+      "catalogEpisodeCount": 6,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "6e3769f0-46e9-11ed-8454-f9369fe5bcc0",
+      "title": "آلیس و شیرینی پزی سرزمین عجایب",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 34,
+      "catalogEpisodeCount": 34,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "6bfa8440-dc26-11ed-b29f-116993ac97e6",
+      "title": "بهشت جهنمیان: جیگوکوراکو",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 25,
+      "catalogEpisodeCount": 25,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "97f01e60-56a0-11f1-be3a-85e89eed5724",
+      "title": "جوانمرد",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 7,
+      "catalogEpisodeCount": 7,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "6ce2ee50-2a99-11ef-a00d-330ad53fd324",
+      "title": "ماجراجویی عجیب و غریب جوجو",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 26,
+      "catalogEpisodeCount": 25,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 26
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "add7e610-6a4a-11ed-8161-055981ce7deb",
+      "title": "آلپ ارسلان: سلجوقیان بزرگ",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 61,
+      "catalogEpisodeCount": 60,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 25
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "dc549440-0965-11f0-980f-1ba9ba1d1523",
+      "title": "خانواده خوب آمریکایی",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "34635b90-6402-11f1-97f1-6d9a9b5f5f49",
+      "title": "تنگه وحشت",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 10,
+      "catalogEpisodeCount": 10,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "7db6fe30-986e-11ec-a804-7df31b8a1021",
+      "title": "پیکی بلایندرز",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 36,
+      "catalogEpisodeCount": 34,
+      "missing": [
+        {
+          "seasonNumber": 6,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 6,
+          "episodeNumber": 6
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "7b082950-5910-11ed-a3f7-2b6712580d98",
+      "title": "ماجراهای پونی",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 36,
+      "catalogEpisodeCount": 34,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 35
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 36
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "5f6f4aa0-9bf2-11ed-87f4-35adbb9d7952",
+      "title": "گمشده در کوهستان کانلان",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 36,
+      "catalogEpisodeCount": 24,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 25
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 26
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 27
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 28
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 29
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 30
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 31
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 32
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 33
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 34
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 35
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 36
+        }
+      ],
+      "rejectedEpisodes": []
+    }
+  ],
   "catalogEpisodeGapDiagnostics": [
+    {
+      "seriesId": "5f6f4aa0-9bf2-11ed-87f4-35adbb9d7952",
+      "title": "گمشده در کوهستان کانلان",
+      "missing": [],
+      "pendingEpisodeCount": 12,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "7b082950-5910-11ed-a3f7-2b6712580d98",
+      "title": "ماجراهای پونی",
+      "missing": [],
+      "pendingEpisodeCount": 2,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "7db6fe30-986e-11ec-a804-7df31b8a1021",
+      "title": "پیکی بلایندرز",
+      "missing": [],
+      "pendingEpisodeCount": 2,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "add7e610-6a4a-11ed-8161-055981ce7deb",
+      "title": "آلپ ارسلان: سلجوقیان بزرگ",
+      "missing": [],
+      "pendingEpisodeCount": 1,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "6ce2ee50-2a99-11ef-a00d-330ad53fd324",
+      "title": "ماجراجویی عجیب و غریب جوجو",
+      "missing": [],
+      "pendingEpisodeCount": 1,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": true
+    },
+    {
+      "seriesId": "4040f280-4afd-11ee-b674-59cb298eebb3",
+      "title": "اوتاواررومونو",
+      "missing": [],
+      "pendingEpisodeCount": 42,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
     {
       "seriesId": "8f6ca2c0-516a-11ee-8757-132d265e5353",
       "title": "سانی",
@@ -206,15 +748,6 @@
       "isAiring": true
     },
     {
-      "seriesId": "5f6f4aa0-9bf2-11ed-87f4-35adbb9d7952",
-      "title": "گمشده در کوهستان کانلان",
-      "missing": [],
-      "pendingEpisodeCount": 26,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
       "seriesId": "6986f030-5382-11ed-a393-df4acab898ed",
       "title": "اف‌بی‌آی: بین‌المللی",
       "missing": [],
@@ -240,24 +773,6 @@
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
       "isAiring": false
-    },
-    {
-      "seriesId": "6ce2ee50-2a99-11ef-a00d-330ad53fd324",
-      "title": "ماجراجویی عجیب و غریب جوجو",
-      "missing": [],
-      "pendingEpisodeCount": 25,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": true
-    },
-    {
-      "seriesId": "6e3769f0-46e9-11ed-8454-f9369fe5bcc0",
-      "title": "آلیس و شیرینی پزی سرزمین عجایب",
-      "missing": [],
-      "pendingEpisodeCount": 24,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": true
     },
     {
       "seriesId": "b8791220-5de7-11ed-9869-e144f2d9d8e1",
@@ -367,33 +882,6 @@
       "title": "مرد عنکبوتی",
       "missing": [],
       "pendingEpisodeCount": 31,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "7b082950-5910-11ed-a3f7-2b6712580d98",
-      "title": "ماجراهای پونی",
-      "missing": [],
-      "pendingEpisodeCount": 26,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "7db6fe30-986e-11ec-a804-7df31b8a1021",
-      "title": "پیکی بلایندرز",
-      "missing": [],
-      "pendingEpisodeCount": 26,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "add7e610-6a4a-11ed-8161-055981ce7deb",
-      "title": "آلپ ارسلان: سلجوقیان بزرگ",
-      "missing": [],
-      "pendingEpisodeCount": 25,
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
       "isAiring": false
@@ -678,15 +1166,6 @@
       "isAiring": false
     },
     {
-      "seriesId": "6bfa8440-dc26-11ed-b29f-116993ac97e6",
-      "title": "بهشت جهنمیان: جیگوکوراکو",
-      "missing": [],
-      "pendingEpisodeCount": 24,
-      "publicationStatus": "published",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
       "seriesId": "6f632250-e61f-11f0-838b-6f95efda9909",
       "title": "هاپوهای ماجراجو",
       "missing": [],
@@ -723,28 +1202,10 @@
       "isAiring": false
     },
     {
-      "seriesId": "34635b90-6402-11f1-97f1-6d9a9b5f5f49",
-      "title": "تنگه وحشت",
-      "missing": [],
-      "pendingEpisodeCount": 25,
-      "publicationStatus": "published",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
       "seriesId": "43affc50-6329-11f1-98b2-f13408133c36",
       "title": "حقیقت پنهان",
       "missing": [],
       "pendingEpisodeCount": 27,
-      "publicationStatus": "published",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "97f01e60-56a0-11f1-be3a-85e89eed5724",
-      "title": "جوانمرد",
-      "missing": [],
-      "pendingEpisodeCount": 24,
       "publicationStatus": "published",
       "archiveAuditStatus": "checked",
       "isAiring": false
@@ -1027,18 +1488,45 @@
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
       "isAiring": false
+    },
+    {
+      "seriesId": "37313bf0-00fe-11f1-9bee-5b5b2a3389b5",
+      "title": "روزهای ساکاموتو",
+      "missing": [],
+      "pendingEpisodeCount": 1,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "e490cd80-00ff-11f1-a4ff-e38da3bbc92a",
+      "title": "همسایه های فرشته: آرزویی جدید",
+      "missing": [],
+      "pendingEpisodeCount": 7,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "c314eb20-00ff-11f1-a8fd-8730e9aafe0f",
+      "title": "فرصت های زندگی",
+      "missing": [],
+      "pendingEpisodeCount": 16,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
     }
   ],
-  "episodesDiscovered": 0,
-  "episodeGroupsAdded": 0,
-  "episodeArtworkCandidates": 702,
-  "episodeArtworkSeriesChecked": 40,
+  "episodesDiscovered": 441,
+  "episodeGroupsAdded": 300,
+  "episodeArtworkCandidates": 0,
+  "episodeArtworkSeriesChecked": 0,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
   "episodesRejectedNoLinks": 0,
-  "moviesAddedOrUpdated": 0,
-  "seriesAddedOrUpdated": 0,
-  "affiliateRequests": 0,
+  "moviesAddedOrUpdated": 47,
+  "seriesAddedOrUpdated": 25,
+  "affiliateRequests": 347,
   "affiliateCacheHits": 0,
   "affiliateNotFound": 0,
   "rateLimitHits": 0,
@@ -1059,7 +1547,7 @@
   "peopleEnrichmentFromTmdb": 0,
   "peopleEnrichmentFromImdb": 0,
   "peopleAdded": 0,
-  "tmdbRequests": 164,
+  "tmdbRequests": 0,
   "imdbRequests": 0,
   "mediaRepairCandidates": 0,
   "mediaRepairChecked": 0,
@@ -1073,13 +1561,320 @@
   "mediaHealthUnknown": 0,
   "mediaHealthRecovered": 0,
   "removedWithoutFreeLinks": 0,
-  "errors": [
+  "errors": [],
+  "errorsTruncated": 0,
+  "apiRequests": 740,
+  "archiveDiscovered": [
     {
-      "scope": "tmdb-episode-still-d37fbe40-6009-11ed-b713-8d57f0175080-5-20",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/64198/season/5/episode/20?language=en-US"
+      "id": "59f2d3e0-cec4-11f0-ba2f-b7994d38a577",
+      "type": "movie",
+      "name": "LEGO Frozen: Operation Puffins"
+    },
+    {
+      "id": "e9b08720-b62d-11ef-aa52-63bb3ffc1013",
+      "type": "movie",
+      "name": "That Christmas"
+    },
+    {
+      "id": "c5fd1fb0-9b80-11f0-900c-b15c8253bde9",
+      "type": "movie",
+      "name": "Legends of the Condor Heroes: The Gallants"
+    },
+    {
+      "id": "bc2f7600-5fe7-11f0-aadc-fd97f19a36f9",
+      "type": "movie",
+      "name": "Dora and the Search for Sol Dorado"
+    },
+    {
+      "id": "db04fe40-97a2-11f0-84a4-cf811470ab72",
+      "type": "movie",
+      "name": "Aztec Batman: Clash of Empires"
+    },
+    {
+      "id": "6e3293c0-952d-11f0-95a6-e3978bf14d90",
+      "type": "movie",
+      "name": "Dracula: A Love Tale"
+    },
+    {
+      "id": "f85f32e0-9301-11f0-a67b-59614bca47b3",
+      "type": "movie",
+      "name": "Civil War"
+    },
+    {
+      "id": "7b608910-92d4-11f0-a6cc-9fcb4a9e7a76",
+      "type": "movie",
+      "name": "Descendent"
+    },
+    {
+      "id": "ad5de500-67a0-11f0-8377-bb4801a367a3",
+      "type": "movie",
+      "name": "Lost in Starlight"
+    },
+    {
+      "id": "6b9c3820-6d3a-11f0-b133-13059ff38521",
+      "type": "movie",
+      "name": "How to Train Your Dragon"
+    },
+    {
+      "id": "6389e130-859a-11f0-8b5f-ad8067aa49d9",
+      "type": "movie",
+      "name": "Elio"
+    },
+    {
+      "id": "047780a0-2c40-11ed-88c6-63ebb9d51af2",
+      "type": "movie",
+      "name": "The Others"
+    },
+    {
+      "id": "9226def0-728e-11f0-9d50-8b24eecf6e19",
+      "type": "movie",
+      "name": "Sneaks"
+    },
+    {
+      "id": "aa3358d0-7289-11f0-8000-09e037b15f26",
+      "type": "movie",
+      "name": "How to Train Your Dragon"
+    },
+    {
+      "id": "967d6a60-7289-11f0-867f-05aebf0f4d88",
+      "type": "movie",
+      "name": "Lilo & Stitch"
+    },
+    {
+      "id": "2a0d35b0-5beb-11f0-a796-65b7ceacc70f",
+      "type": "movie",
+      "name": "M3GAN 2.0"
+    },
+    {
+      "id": "97d4ec10-6c4b-11f0-af8d-7b50e90f0e2c",
+      "type": "movie",
+      "name": "Mura"
+    },
+    {
+      "id": "94046680-f039-11ef-82d3-abc7e0fd8771",
+      "type": "movie",
+      "name": "Love Me"
+    },
+    {
+      "id": "20980620-2a7a-11f0-bde7-993863805606",
+      "type": "movie",
+      "name": "Warfare"
+    },
+    {
+      "id": "6b4f8fc0-3bba-11f0-9f83-8f0b717a20a6",
+      "type": "movie",
+      "name": "Honor Student"
+    },
+    {
+      "id": "bb50c310-2a69-11f0-a4b1-1d9dd893a216",
+      "type": "movie",
+      "name": "The Gutter"
+    },
+    {
+      "id": "93097050-2b3e-11f0-8f21-cd5a2ed7b305",
+      "type": "movie",
+      "name": "Dange"
+    },
+    {
+      "id": "9e95def0-2a6d-11f0-96dc-1330e8d5f8c8",
+      "type": "movie",
+      "name": "Warlord"
+    },
+    {
+      "id": "83247620-ca5f-11ef-89b9-d126d7d574a1",
+      "type": "movie",
+      "name": "Number 24"
+    },
+    {
+      "id": "1b5adab0-12ed-11f0-97cc-6fb05622bf95",
+      "type": "movie",
+      "name": "Night of the Zoopocalypse"
+    },
+    {
+      "id": "4b2b9210-1f4a-11f0-9a72-df58246322db",
+      "type": "movie",
+      "name": "Night of the Zoopocalypse"
+    },
+    {
+      "id": "4cc98da0-1aca-11f0-86ab-1f87768abb25",
+      "type": "movie",
+      "name": "One More Chance"
+    },
+    {
+      "id": "750f64c0-1443-11f0-8791-ffbe5ab3f8a2",
+      "type": "movie",
+      "name": "Kingdom IV: Return of the Great General"
+    },
+    {
+      "id": "8701d8d0-e5f2-11ef-bd57-0b3c334673ec",
+      "type": "movie",
+      "name": "September 5"
+    },
+    {
+      "id": "c3f07bb0-026a-11f0-89cf-671b118524f3",
+      "type": "movie",
+      "name": "BHEEM-A"
+    },
+    {
+      "id": "0a5f5590-eeb1-11ef-98bf-33c32f554955",
+      "type": "movie",
+      "name": "Valiant One"
+    },
+    {
+      "id": "8f71e330-ff3e-11ef-84d9-5b8343694c74",
+      "type": "movie",
+      "name": "Bougainvillea"
+    },
+    {
+      "id": "96dd5af0-fecc-11ef-8ad0-1537fdd9ace8",
+      "type": "movie",
+      "name": "The Proud Princess"
+    },
+    {
+      "id": "5fef11b0-b8eb-11ec-8425-2b88dfae6d42",
+      "type": "movie",
+      "name": "Agent Game"
+    },
+    {
+      "id": "1e96c730-eeb2-11ef-8182-cd884b1cfaed",
+      "type": "movie",
+      "name": "Dog Man"
+    },
+    {
+      "id": "e89a8820-d8c6-11ef-ac59-3d4891138717",
+      "type": "movie",
+      "name": "Devils Stay"
+    },
+    {
+      "id": "8e3de350-fa0d-11ef-b032-f1b978096b1e",
+      "type": "movie",
+      "name": "La Cocina"
+    },
+    {
+      "id": "c0e303a0-7e50-11ed-98b0-d180a6ffca32",
+      "type": "movie",
+      "name": "On the Line"
+    },
+    {
+      "id": "b5d23820-f991-11ef-bc5a-b97c661fd54b",
+      "type": "movie",
+      "name": "Lubber Pandhu"
+    },
+    {
+      "id": "cb4b5170-f991-11ef-8bca-4704c3fc515e",
+      "type": "movie",
+      "name": "Mathu Vadalara 2"
+    },
+    {
+      "id": "fbe896e0-f98d-11ef-afe0-afa68be601ca",
+      "type": "movie",
+      "name": "Anime Supremacy!"
+    },
+    {
+      "id": "09acd990-9c0b-11ef-8169-e145e12ffae7",
+      "type": "movie",
+      "name": "The Forge"
+    },
+    {
+      "id": "4c991500-f2ab-11ef-a3e7-f57f026ec611",
+      "type": "movie",
+      "name": "Rifle Club"
+    },
+    {
+      "id": "7c977510-d17e-11ef-b553-e36544ed90b9",
+      "type": "movie",
+      "name": "The Children's Train"
+    },
+    {
+      "id": "3103bff0-24d0-11ef-be92-a932a4e8a1bc",
+      "type": "movie",
+      "name": "Under Paris"
+    },
+    {
+      "id": "6c14ea30-ec55-11ef-a485-f9f88f098239",
+      "type": "movie",
+      "name": "The Shadow Strays"
+    },
+    {
+      "id": "90098350-61f4-11ef-a3b5-d54ea259b970",
+      "type": "movie",
+      "name": "Vanished into the Night"
+    },
+    {
+      "id": "409b36d0-4947-11ed-b6e2-6f04d8c205bf",
+      "type": "series",
+      "name": "Legacy: The True Story of the LA Lakers"
+    },
+    {
+      "id": "404833c0-e8e3-11ed-9f77-21568f473605",
+      "type": "series",
+      "name": "Life Below Zero: First Alaskans"
+    },
+    {
+      "id": "3fd5d360-f472-11ec-a114-2da856da4384",
+      "type": "series",
+      "name": "Big Nate"
+    },
+    {
+      "id": "4040f280-4afd-11ee-b674-59cb298eebb3",
+      "type": "series",
+      "name": "Utawarerumono"
+    },
+    {
+      "id": "3f237d10-4a3e-11ee-918f-d39963f8eda8",
+      "type": "series",
+      "name": "Gudetama: An Eggcellent Adventure"
+    },
+    {
+      "id": "3f3ad360-073c-11ed-9916-85d68526ea94",
+      "type": "series",
+      "name": "The Girl from Plainville"
+    },
+    {
+      "id": "3edba020-fdfe-11ed-a522-190fdb41d01c",
+      "type": "series",
+      "name": "Reboot"
+    },
+    {
+      "id": "3e638bc0-3f57-11ee-841f-0be8a696916e",
+      "type": "series",
+      "name": "Rick and Morty"
+    },
+    {
+      "id": "3e9468f0-d092-11ec-8e37-318c611b22fc",
+      "type": "series",
+      "name": "The Sound of Magic"
+    },
+    {
+      "id": "3c281f40-a317-11ee-a1b4-0de87fbca467",
+      "type": "series",
+      "name": "Duty After School"
+    },
+    {
+      "id": "3df39740-4938-11ed-add7-d53aa67d370d",
+      "type": "series",
+      "name": "Human"
+    },
+    {
+      "id": "3e58bf80-2141-11ed-82b8-a32ac0b14453",
+      "type": "series",
+      "name": "Dragons: The Nine Realms"
+    },
+    {
+      "id": "3b2aa660-4006-11ee-a2df-e18e7b9f3779",
+      "type": "series",
+      "name": "Middlemost Post"
+    },
+    {
+      "id": "3bd74730-2779-11ed-b925-e51f95e17dd8",
+      "type": "series",
+      "name": "Uncle from Another World"
+    },
+    {
+      "id": "3aec89b0-13c7-11ed-85b2-cbb9484f4c40",
+      "type": "series",
+      "name": "Annika"
     }
   ],
-  "errorsTruncated": 0,
-  "apiRequests": 204,
-  "finishedAt": "2026-12-21T11:43:15.230Z"
+  "finishedAt": "2026-12-21T20:31:48.694Z"
 }
