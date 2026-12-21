@@ -27,6 +27,7 @@ jobs:
           node --check scripts/sync-upera.mjs
           node --check scripts/enrich-tmdb.mjs
           node --check scripts/rebuild-client-catalog.mjs
+          node --test scripts/tests/regional-identity.test.mjs
           node --test scripts/tests/animation-evidence.test.mjs scripts/tests/classification.test.mjs scripts/tests/strict-shelf-retirement.test.mjs scripts/tests/smart-categories-v38.test.mjs scripts/tests/client-catalog.test.mjs scripts/tests/iranian-series-lane-workflow.test.mjs scripts/test-archive-sweep.mjs
       - name: Check tracked public files for configured credentials
         env:
@@ -35,6 +36,12 @@ jobs:
           TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
           TMDB_BEARER_TOKEN: ${{ secrets.TMDB_BEARER_TOKEN }}
         run: node scripts/check-public-secrets.mjs
+      - name: Review Korean and missing regional identity
+        env:
+          TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
+          REGION_REVIEW_LIMIT: '260'
+          REGION_REVIEW_MINUTES: '7'
+        run: node scripts/review-series-regions.mjs
       - name: Reclassify titles using verified TMDB metadata
         env:
           APARATCHI_REBUILD_RETIRED_OPERATOR: '1'

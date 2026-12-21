@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { classifyCatalogItem as classifyCatalogRules, normalizeRegionalCountry, normalizeOriginalLanguage, regionalCountryCodes } from './classification.mjs';
+import { applyVerifiedRegionalIdentity, reviewedKoreanSeries } from './regional-identity.mjs';
 import { animationIdentity, animationCandidate, verifiedAnimationEvidence, cachedAnimationEvidence, animationEvidenceFromTmdb, animationCacheSignature } from './animation-evidence.mjs';
 
 const root = process.cwd();
@@ -744,6 +745,7 @@ function applyTmdbMetadata(item, metadataValue, tmdbRef) {
   item.categoryKeys = classification.categoryKeys;
   item.categoryLabels = classification.categoryLabels;
 
+  applyVerifiedRegionalIdentity(item);
   const languageTagsChanged = normalizeIranianLanguageTags(item);
 
   const after = JSON.stringify({
@@ -826,6 +828,7 @@ function localTitleText(item) {
 }
 
 function applyLocalClassification(item) {
+  applyVerifiedRegionalIdentity(item);
   const forcedForeign = String(item?.id || '') === '2fa8a430-d3de-11f1-b3f6-d5747067b29a';
   const explicitCodes = regionalCountryCodes(item.countryCodes);
   const codes = (explicitCodes.length ? explicitCodes : regionalCountryCodes(item.originCountryCodes, item.countryLabels, item.countryNames, item.sourceCountryCodes)).filter(code => !forcedForeign || code !== 'IR');

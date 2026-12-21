@@ -5,7 +5,7 @@ import { repairAnimationShelf, repairKoreanShelf } from './classification.mjs';
 
 const SUMMARY_FIELDS = [
   'id', 'slug', 'type', 'ir', 'year', 'nameFa', 'name', 'imdb', 'imdbVotes',
-  'countryCodes', 'countryLabels', 'countryNames', 'originalLanguage', 'originCountryCodes', 'sourceCountryCodes', 'sourceOriginalLanguage',
+  'countryCodes', 'countryLabels', 'countryNames', 'originalLanguage', 'originCountryCodes', 'sourceCountryCodes', 'sourceOriginalLanguage', 'regionalClassificationPending',
   'collectionId', 'collectionNameFa', 'collectionName', 'collectionOrder',
   'poster', 'posterFallback', 'backdrop', 'backdropFallback', 'overview', 'genres', 'rate',
   'access', 'operatorOnly', 'operatorAccess', 'supportedOperators', 'availableLanguages',
@@ -533,7 +533,7 @@ const clientCatalogFreshness = (item) => {
 
 const BOOTSTRAP_NAVIGATION_FIELDS = [
   'id', 'slug', 'type', 'ir', 'year', 'nameFa', 'name', 'imdb',
-  'countryCodes', 'countryLabels', 'countryNames', 'originalLanguage', 'originCountryCodes', 'sourceCountryCodes', 'sourceOriginalLanguage',
+  'countryCodes', 'countryLabels', 'countryNames', 'originalLanguage', 'originCountryCodes', 'sourceCountryCodes', 'sourceOriginalLanguage', 'regionalClassificationPending',
   'collectionId', 'collectionNameFa', 'collectionName', 'collectionOrder',
   'poster', 'posterFallback', 'backdrop', 'backdropFallback', 'overview', 'genres', 'rate', 'access', 'operatorOnly', 'availableLanguages',
   'episodeCount', 'seasonCount', 'latestEpisode', 'isAiring', 'publicationStatus',

@@ -1,5 +1,8 @@
 import { animationIdentity, animationCandidate, cachedAnimationEvidence, hasAnimationGenre, withoutAnimationGenres, verifiedAnimationEvidence } from './animation-evidence.mjs';
 
+import { reviewedKoreanSeries, regionalEvidence, applyVerifiedRegionalIdentity, hasKoreanSourceHint } from './regional-identity.mjs';
+export { reviewedKoreanSeries };
+
 const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 const normalize = (value) => clean(value)
   .toLowerCase()
@@ -43,14 +46,6 @@ const includesWholeTerms = (textValue, terms) => {
 };
 
 const unique = (values) => [...new Set(values.filter(Boolean))];
-
-// Reviewed exact identity: Rookie Cops (2022), Disney+ Korean original.
-// Never apply this to another film, a remake, or a loosely similar title.
-export function reviewedKoreanSeries(item = {}) {
-  const aliases = new Set(['rookie cops', 'پلیس های تازه کار', 'پلیس تازه کار', 'پلیس های تازهکار', '너와 나의 경찰수업']);
-  return item.type === 'series' && Number(item.year || 0) === 2022 &&
-    [item.name, item.nameFa].some(name => aliases.has(searchable(name)));
-}
 
 function classificationAnimationIdentity(item) {
   return reviewedKoreanSeries(item)
@@ -420,10 +415,11 @@ export function classifyCatalogItem(input = {}) {
     includesWholeTerms(`${titleText} ${genreText}`, religiousTerms)
   );
 
-  const originalLanguage = normalizeOriginalLanguage(input.originalLanguage) ||
+  const verifiedRegional = regionalEvidence(input);
+  const originalLanguage = normalizeOriginalLanguage(verifiedRegional?.originalLanguage || input.originalLanguage) ||
     normalizeOriginalLanguage(input.sourceOriginalLanguage);
-  const explicitCountries = regionalCountryCodes(input.countryCodes);
-  const originCountries = regionalCountryCodes(input.originCountryCodes, input.origin_country);
+  const explicitCountries = regionalCountryCodes(verifiedRegional?.countryCodes ?? input.countryCodes);
+  const originCountries = regionalCountryCodes(verifiedRegional?.originCountryCodes ?? input.originCountryCodes, input.origin_country);
   const labelCountries = regionalCountryCodes(input.countryLabels, input.countryNames);
   const sourceCountries = regionalCountryCodes(input.sourceCountryCodes, input.country, input.countries,
     input.country_fa, input.country_code, input.country_name);
@@ -472,7 +468,9 @@ export function classifyCatalogItem(input = {}) {
   // A suspect series must not masquerade as foreign live-action while TMDB
   // is resolving its identity. It remains in the general/search catalog.
   const unresolvedAnimatedSeries = type === 'series' && animation.pending && !animation.animated;
-  const regionalEligible = !isAnimation && !unresolvedAnimatedSeries && !isDocumentary && !isShortFilm && !isProgram && !isReligiousProgram && !operatorClassificationPending;
+  const unresolvedRegionalSeries = type === 'series' && !koreanIdentity && !iranianIdentity && !verifiedRegional &&
+    (input.regionalClassificationPending === true || (!hasCountryIdentity && !originalLanguage && hasKoreanSourceHint(input)));
+  const regionalEligible = !isAnimation && !unresolvedAnimatedSeries && !unresolvedRegionalSeries && !isDocumentary && !isShortFilm && !isProgram && !isReligiousProgram && !operatorClassificationPending;
   if (regionalEligible) {
     if (iranianIdentity && !koreanIdentity) {
       categoryKeys.push(type === 'movie' ? 'iranian-movies' : 'iranian-series');
@@ -580,13 +578,25 @@ export function classifyCatalogItem(input = {}) {
  * verified regional evidence and preserve every non-regional category. */
 export function repairKoreanShelf(item) {
   if (!item || !['movie', 'series'].includes(item.type)) return false;
+  const verifiedChanged = applyVerifiedRegionalIdentity(item);
   const type = item.type === 'series' ? 'series' : 'movies';
   const foreignKey = 'foreign-' + type;
   const koreanKey = 'korean-' + type;
   const koreanLabel = item.type === 'series' ? 'سریال کره‌ای' : 'فیلم کره‌ای';
   const foreignLabel = item.type === 'series' ? 'سریال خارجی' : 'فیلم خارجی';
   const classification = classifyCatalogItem(item);
-  if (!classification.categoryKeys.includes(koreanKey)) return false;
+  if (item.type === 'series' && !classification.koreanIdentity && !classification.ir && !regionalEvidence(item) &&
+    hasKoreanSourceHint(item) && !classification.categoryKeys.includes(foreignKey) && !classification.isAnimation && !classification.isDocumentary) item.regionalClassificationPending=true;
+  if (!classification.categoryKeys.includes(koreanKey)) {
+    if (item.type === 'series' && item.regionalClassificationPending && !classification.categoryKeys.includes(foreignKey)) {
+      const keys = (item.categoryKeys || []).filter(key=>key!==foreignKey);
+      const labels = (item.categoryLabels || []).filter(label=>label!==foreignLabel);
+      const changed = keys.length !== (item.categoryKeys || []).length || labels.length !== (item.categoryLabels || []).length;
+      item.categoryKeys=keys; item.categoryLabels=labels;
+      return changed || verifiedChanged;
+    }
+    return verifiedChanged;
+  }
   const wasReviewed = reviewedKoreanSeries(item);
   const oldMetadata = JSON.stringify([item.countryCodes, item.countryNames, item.countryLabels, item.originalLanguage, item.ir]);
   if (wasReviewed) Object.assign(item, { countryCodes: ['KR'], countryNames: ['South Korea'], countryLabels: ['کره جنوبی'], originalLanguage: 'ko', ir: false });
@@ -595,7 +605,7 @@ export function repairKoreanShelf(item) {
   const previousLabels = Array.isArray(item.categoryLabels) ? item.categoryLabels : [];
   const conflicting = new Set([foreignKey, 'iranian-' + type, 'indian-' + type]);
   const conflictingLabels = new Set([foreignLabel, item.type === 'series' ? 'سریال ایرانی' : 'فیلم ایرانی', item.type === 'series' ? 'سریال هندی' : 'فیلم هندی']);
-  if (previousKeys.includes(koreanKey) && !previousKeys.some(key => conflicting.has(key)) && previousLabels.includes(koreanLabel) && !previousLabels.some(label => conflictingLabels.has(label))) return correctedMetadata;
+  if (previousKeys.includes(koreanKey) && !previousKeys.some(key => conflicting.has(key)) && previousLabels.includes(koreanLabel) && !previousLabels.some(label => conflictingLabels.has(label))) return correctedMetadata || verifiedChanged;
   item.categoryKeys = unique([...previousKeys.filter(key => !conflicting.has(key)), koreanKey]);
   item.categoryLabels = unique([...previousLabels.filter(label => !conflictingLabels.has(label)), koreanLabel]);
   return true;
