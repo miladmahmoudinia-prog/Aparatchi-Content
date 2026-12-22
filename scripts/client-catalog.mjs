@@ -124,8 +124,12 @@ const retiredOperatorFile = file => Boolean(file) && (
 const clientSeriesFileIsUsable = (file) => {
   const url = typeof file?.url === 'string' ? file.url.trim() : '';
   if (!/^https?:\/\//i.test(url)) return false;
-  const mode = String(file?.mode || 'download');
-  if (retiredOperatorFile(file)) return false;
+  const mode = String(file?.mode || 'download').toLowerCase();
+  if (retiredOperatorFile(file) || !['download', 'play'].includes(mode)) return false;
+  try {
+    const parsed = new URL(url);
+    if (/(^|\.)upera\.shop$/i.test(parsed.hostname) || /\/(?:purchase|checkout|buy)(?:\/|$)/i.test(parsed.pathname)) return false;
+  } catch { return false; }
   if (mode === 'play') return /\.(?:m3u8|mp4)(?:$|[?#])/i.test(url);
   return /\.(?:mp4|m4v|mov|webm|mkv)(?:$|[?#])/i.test(url);
 };
@@ -166,7 +170,7 @@ const sanitizeClientMediaItem = (item) => {
     ...section,
     files: (Array.isArray(section?.files) ? section.files : []).flatMap((file) => {
       if (!file || typeof file !== 'object') return [];
-      if (retiredOperatorFile(file)) return [];
+      if (!clientSeriesFileIsUsable(file)) return [];
       const language = clientFileLanguage(file, section);
       // Missing language metadata is not proof that a real Upera file is bad.
       // Preserve it neutrally; the mobile UI must not invent dubbed/subtitled
@@ -324,7 +328,7 @@ const sanitizeClientMediaItem = (item) => {
     categoryLabels: languageCategoryLabels.filter(label => !/ویژه\s*(?:اینترنت\s*)?همراه|mobile\s*operator/i.test(label)),
 
   };
-  if (!iranian) {
+  if (!iranian || !clientSeriesFileIsUsable({ url: item.streamUrl, mode: 'play' })) {
     delete next.streamUrl;
     delete next.streamMode;
   }
@@ -431,18 +435,11 @@ export function clientSummaryForItem(item) {
   return { summary, detailSerialized, stableDetailPath, stableDetailSerialized };
 }
 
-const isStructurallyUsableMediaFile = (file) => {
-  const url = typeof file?.url === 'string' ? file.url.trim() : '';
-  if (!/^https?:\/\//i.test(url)) return false;
-  const mode = String(file?.mode || 'download');
-  if (retiredOperatorFile(file)) return false;
-  if (mode === 'play') return /\.(?:m3u8|mp4)(?:$|[?#])/i.test(url);
-  return /\.(?:mp4|m4v|mov|webm|mkv)(?:$|[?#])/i.test(url);
-};
+const isStructurallyUsableMediaFile = clientSeriesFileIsUsable;
 
 const movieHasUsableClientMedia = (item) => {
   const streamUrl = typeof item?.streamUrl === 'string' ? item.streamUrl.trim() : '';
-  if (/^https?:\/\//i.test(streamUrl) && /\.(?:m3u8|mp4)(?:$|[?#])/i.test(streamUrl)) return true;
+  if (clientSeriesFileIsUsable({ url: streamUrl, mode: 'play' })) return true;
   return (Array.isArray(item?.downloads) ? item.downloads : []).some((section) =>
     (Array.isArray(section?.files) ? section.files : []).some(isStructurallyUsableMediaFile),
   );
@@ -776,7 +773,19 @@ export function buildClientCatalogArtifacts(catalog) {
     peopleWorks: bootstrapPeopleWorks,
     ...(index.imdbTop100 ? { imdbTop100: index.imdbTop100 } : {}),
   };
-  const bootstrapSerialized = `${JSON.stringify(bootstrap)}\n`;
+  // Reserve growth headroom without dropping a single title, cast preview,
+  // or actionable episode. Only startup synopsis previews are shortened;
+  // the index and immutable detail shards retain the original text.
+  let bootstrapSerialized = `${JSON.stringify(bootstrap)}\n`;
+  const targetBytes = 15 * 1024 * 1024;
+  for (const limit of [210, 150, 100, 60]) {
+    if (Buffer.byteLength(bootstrapSerialized) <= targetBytes) break;
+    for (const item of bootstrap.items) {
+      if (typeof item.overview === 'string' && item.overview.length > limit)
+        item.overview = item.overview.slice(0, limit - 1).trimEnd() + '…';
+    }
+    bootstrapSerialized = `${JSON.stringify(bootstrap)}\n`;
+  }
 
   return {
     index,

@@ -276,3 +276,13 @@ test('native Iranian media remains visible without a redundant language badge', 
   assert.equal(artifacts.index.items.length, 1);
   assert.deepEqual(artifacts.index.items[0].availableLanguages, []);
 });
+
+test('Iranian titles and episode rows with no ordinary playable link never enter public catalog', () => {
+  const valid = { mode: 'download', url: 'https://cdn.upera.tv/live.mp4' };
+  const invalid = [{ mode: 'purchase', url: 'https://cdn.upera.tv/paid.mp4' }, { mode: 'download', url:'https://upera.shop/paid.mp4' }, { mode:'operator-play', url:'https://cdn.upera.tv/operator.mp4' }, { mode:'play', url:'' }];
+  const item = (id, files) => ({ id, ir:true, type:'series', nameFa:id, publicationStatus:'published', downloads:[{episodeNumber:1,files}] });
+  const result = buildClientCatalogArtifacts({items:[item('empty',invalid),item('partial',[...invalid,valid]) ]});
+  assert.deepEqual(result.index.items.map(i => i.id), ['partial']);
+  assert.deepEqual(result.index.items[0].downloads[0].files.map(f=>f.url),[valid.url]);
+  assert.deepEqual(JSON.parse(result.detailFiles[0].serialized).downloads[0].files.map(f=>f.url),[valid.url]);
+});

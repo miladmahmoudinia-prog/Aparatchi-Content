@@ -67,3 +67,24 @@ test('explicit 400 removed message requires separate empty source confirmations'
   assert.equal(result,'absent');
   assert.equal(await probe(movie,u=>u.includes('/get/movie/')?reply({message:'Movie removed'},400):movieRoute(u,{links:[{url}]})),'offered');
 });
+test('retired carrier portal and shop links do not protect a removed ordinary title',async()=>{
+  const links=[{url:'https://upera.tv/stream/movie/'+id,poster:'https://cdn.upera.tv/poster.jpg'},{url:'https://upera.shop/buy/'+id}];
+  assert.equal(await probe(movie,u=>movieRoute(u,{links})),'absent');
+  assert.equal(await probe(movie,u=>movieRoute(u,{links:[...links,{url}]})),'offered');
+  await assert.rejects(probe(movie,u=>movieRoute(u,{links:[{poster:'https://cdn.upera.tv/poster.jpg'}]})));
+});
+test('long episode checks resume instead of starting from episode one repeatedly',async()=>{
+  const episodes=Array.from({length:12},(_,i)=>'aaaa'+String(i).padStart(4,'0')+'-2222-3333-4444-555555555555');
+  const series={id,type:'series',downloads:episodes.map(sourceEpisodeId=>({sourceEpisodeId,files:[{url}]}))};
+  const progress={};
+  const request=async u=>{
+    u=String(u);
+    if(u.includes('/get/series/season/'))return reply({data:{season:{data:episodes.map(id=>({id})),current_page:1,last_page:1,total:episodes.length}}});
+    if(u.includes('/get/series/'))return reply({data:{series:{id}}});
+    if(u===url)return new Response('',{status:403});
+    return linkReply([]);
+  };
+  await assert.rejects(inspect(series,Date.now()+10000,request,progress),/title-audit-budget/);
+  assert.ok(progress.nextEpisode>0 && progress.nextEpisode<episodes.length);
+  assert.equal(await inspect(series,Date.now()+10000,request,progress),'absent');
+});

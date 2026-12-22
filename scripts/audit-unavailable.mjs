@@ -110,7 +110,10 @@ function linkRows(j) {
     if (typeof value === 'object') {
       // Inspect every nested URL, including a portal/player URL whose key
       // is unfamiliar. An extra URL can only protect, not remove, a title.
-      for (const v of Object.values(value)) visit(v, depth + 1);
+      for (const [k,v] of Object.entries(value)) {
+        if (/^(?:poster|backdrop|artwork|thumbnail|cover|image|logo|icon)(?:_?url)?$/i.test(k)) continue;
+        visit(v, depth + 1);
+      }
     }
   };
   if (Array.isArray(rows)) {
@@ -137,6 +140,14 @@ async function freshStatus(id, type, request) {
   const seen = new Set();
   for (const route of routes) {
     for (const link of linkRows(await route())) {
+      // The retired operator portal and the purchase shop are not playable
+      // alternatives. All other unfamiliar URLs still protect against deletion.
+      let parsed;
+      try { parsed = new URL(link); } catch { return 'unknown'; }
+      const provider = /(^|\.)upera\.(?:tv|ir|net)$/i.test(parsed.hostname);
+      if (/(^|\.)upera\.shop$/i.test(parsed.hostname) ||
+          (provider && (/^\/stream\/(?:movie|episode)\/[^/]+\/?$/i.test(parsed.pathname) ||
+            /\/(?:checkout|purchase|buy)(?:\/|$)/i.test(parsed.pathname)))) continue;
       if (seen.has(link)) continue;
       seen.add(link);
       const status = await mediaStatus(request, link);
@@ -178,13 +189,17 @@ async function panelEpisodes(id, request) {
 // A source-first audit handles CDN 403/geoblocking without pretending 403
 // means deletion. Before hiding, require explicit upstream absence; a stored
 // healthy alternative still wins. Full long-series checks are bounded.
-export async function inspect(item, deadline, request = makeLimiter({ deadline }).request) {
+export async function inspect(item, deadline, request = makeLimiter({ deadline }).request, progress = null) {
   const id = String(item.sourceContentId || item.id).replace(/--operator$/, '');
   check(uuid.test(id));
   let used = 0;
-  const limitedRequest = (...args) => { check(++used <= 48 && Date.now() < deadline); return request(...args); };
+  const limitedRequest = (...args) => { if (++used > 48 || Date.now() >= deadline) throw Error('title-audit-budget'); return request(...args); };
   let detail = 'unknown';
   try { detail = await detailStatus(item, id, limitedRequest); } catch {}
+  const signature = sourceAvailabilitySignature(item);
+  if (progress && (progress.signature !== signature || Date.now() - (progress.started || 0) > 7 * DAY)) {
+    Object.assign(progress, { signature, started: Date.now(), episodes: '', nextEpisode: 0, nextStored: 0 });
+  }
   if (item.type === 'movie') {
     const fresh = await freshStatus(id, 'movie', limitedRequest);
     if (fresh !== 'absent') return fresh;
@@ -198,18 +213,28 @@ export async function inspect(item, deadline, request = makeLimiter({ deadline }
       for (const g of item.downloads || []) {
         check(uuid.test(g.sourceEpisodeId)); ids.add(g.sourceEpisodeId);
       }
-      for (const ep of ids) {
-        const fresh = await freshStatus(ep, 'episode', limitedRequest);
+      const episodes = [...ids].sort();
+      const episodeKey = episodes.join(',');
+      if (progress && progress.episodes !== episodeKey) {
+        Object.assign(progress, { episodes: episodeKey, nextEpisode: 0, nextStored: 0, started: Date.now() });
+      }
+      for (let i = progress?.nextEpisode || 0; i < episodes.length; i++) {
+        const fresh = await freshStatus(episodes[i], 'episode', limitedRequest);
         if (fresh !== 'absent') return fresh;
+        if (progress) progress.nextEpisode = i + 1;
       }
     }
   }
   // Old active links protect a title even when its listing was removed.
   // Check all stored links for a conclusive result; large/ambiguous series
   // are deferred rather than hidden based on just a few episode probes.
-  for (const link of stored(item)) {
-    if (await mediaStatus(limitedRequest, link) === 'healthy') return 'storedHealthy';
-    check(used <= 48 && Date.now() < deadline);
+  const oldLinks = stored(item);
+  for (let i = progress?.nextStored || 0; i < oldLinks.length; i++) {
+    // mediaStatus catches transport exceptions, so stop BEFORE calling it
+    // when the budget is exhausted rather than recording an untested link.
+    if (used >= 48 || Date.now() >= deadline) throw Error('title-audit-budget');
+    if (await mediaStatus(limitedRequest, oldLinks[i]) === 'healthy') return 'storedHealthy';
+    if (progress) progress.nextStored = i + 1;
   }
   return 'absent';
 }
@@ -232,37 +257,56 @@ export async function run({
   let state;
   try { state = JSON.parse(await fs.readFile(file)); }
   catch (e) { if (e.code !== 'ENOENT') throw e; state = {}; }
-  state.seen ||= {}; state.suspect ||= {}; state.hidden ||= []; state.confirmed ||= {};
+  state.seen ||= {}; state.suspect ||= {}; state.hidden ||= []; state.confirmed ||= {}; state.partial ||= {};
   const deadline = now + durationMs;
   const limiter = makeLimiter({ deadline, maxRequests, delayMs });
   const items = catalog.items.filter(i => ['movie', 'series'].includes(i.type));
-  const eligible = items.filter(i => stored(i).length &&
-    (i.type === 'movie' || i.publicationStatus === 'published' || i.visibilityLocked ||
-      i.sourceAvailabilityStatus === 'confirmed-unavailable' || state.confirmed[keyFor(i)]));
+  const publicIndex = JSON.parse(await fs.readFile('catalog-index.json', 'utf8'));
+  const visible = new Set(publicIndex.items.map(keyFor));
+  const eligible = items.filter(i => stored(i).length && !/--operator$/i.test(i.id) &&
+    !/^operator(?:-|$)/i.test(i.contentVariant || '') &&
+    (visible.has(keyFor(i)) || i.sourceAvailabilityStatus === 'confirmed-unavailable' || state.confirmed[keyFor(i)]));
   const byAge = (a, b) => (state.seen[keyFor(a)] || 0) - (state.seen[keyFor(b)] || 0);
   const ordered = [...eligible].sort(byAge);
   const due = ordered.filter(i => state.suspect[keyFor(i)]?.first <= now - DAY);
-  const iranian = ordered.filter(i => i.type === 'series' && (i.ir || i.categoryKeys?.includes('iranian-series')));
+  const iranian = ordered.filter(i => i.type === 'series' && (i.ir || i.countryCodes?.includes('IR') || i.categoryKeys?.includes('iranian-series')));
+  const iranianKeys = new Set(iranian.map(keyFor));
+  const partial = ordered.filter(i => state.partial[keyFor(i)]);
   const movies = ordered.filter(i => i.type === 'movie');
-  const batch = [...new Set([...due.slice(0, 48), ...iranian.slice(0, 35), ...movies.slice(0, 100), ...ordered])].slice(0, maxTitles);
+  const batch = [...new Set([...due.slice(0, 48), ...partial.slice(0, 35), ...iranian.slice(0, 120), ...movies.slice(0, 60), ...ordered])].slice(0, maxTitles);
   const results = [];
   let cursor = 0;
   await Promise.all(Array.from({ length: workers }, async () => {
     while (cursor < batch.length && Date.now() < deadline && !limiter.limited && limiter.requests < maxRequests) {
       const item = batch[cursor++], key = keyFor(item);
       let outcome = 'unknown';
-      try { outcome = await inspect(item, deadline, limiter.request); } catch {}
+      const progress = state.partial[key] || {};
+      try {
+        outcome = await inspect(item, deadline, limiter.request, progress);
+        delete state.partial[key];
+      } catch {
+        if (progress.nextEpisode || progress.nextStored) {
+          state.partial[key] = progress;
+          outcome = 'partial';
+        }
+      }
       state.seen[key] = now;
       results.push({ item, key, outcome });
     }
   }));
   const positiveSource = results.some(x => x.outcome === 'healthy' || x.outcome === 'offered');
   const report = { startedAt: new Date(now).toISOString(), candidates: eligible.length, checked: results.length,
-    requests: limiter.requests, throttled: limiter.limited, healthy: 0, storedHealthy: 0, offered: 0, unknown: 0, absent: 0,
+    requests: limiter.requests, throttled: limiter.limited, healthy: 0, storedHealthy: 0, offered: 0, unknown: 0, absent: 0, partial: 0,
+    iranianSeries: { candidates: iranian.length, checked: 0, outcomes: {}, samples: [] },
     corroboratedSource: positiveSource, suspects: 0, hidden: [], restored: [] };
   let changed = false;
   for (const { item, key, outcome } of results) {
     report[outcome]++;
+    if (iranianKeys.has(key)) {
+      report.iranianSeries.checked++;
+      report.iranianSeries.outcomes[outcome] = (report.iranianSeries.outcomes[outcome] || 0) + 1;
+      report.iranianSeries.samples.push({ id: item.id, name: item.nameFa || item.name, outcome });
+    }
     const signature = sourceAvailabilitySignature(item);
     const prev = state.suspect[key];
     if (outcome === 'healthy' || outcome === 'storedHealthy' || outcome === 'offered') {
@@ -296,7 +340,7 @@ export async function run({
     if (!item || sourceAvailabilitySignature(item) !== record.signature) delete state.confirmed[key];
   }
   // Keep the state bounded; old IDs and pre-v2 keys aren't needed.
-  for (const map of [state.seen, state.suspect]) {
+  for (const map of [state.seen, state.suspect, state.partial]) {
     for (const key of Object.keys(map)) if (!keys.has(key)) delete map[key];
   }
   state.hidden = [...state.hidden, ...report.hidden.map(id => ({ id, at: now }))].slice(-100);
