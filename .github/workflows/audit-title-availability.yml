@@ -8,7 +8,7 @@ on:
     paths:
       - '.github/workflows/audit-title-availability.yml'
       - 'scripts/audit-unavailable.mjs'
-      - 'scripts/client-catalog.mjs' 
+      - 'scripts/client-catalog.mjs'
 permissions:
   contents: write
 concurrency:
@@ -41,7 +41,7 @@ jobs:
           APARATCHI_AVAILABILITY_SECONDS: '480'
           APARATCHI_AVAILABILITY_DELAY_MS: '300'
         run: node scripts/audit-unavailable.mjs
-      - name: Publish availability and Korean shelf repairs
+      - name: Publish verified availability and validate startup payload
         env:
           UPERA_TOKEN: ${{ secrets.UPERA_TOKEN }}
           UPERA_PANEL_TOKEN: ${{ secrets.UPERA_PANEL_TOKEN }}
