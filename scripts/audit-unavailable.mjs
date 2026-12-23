@@ -9,7 +9,7 @@ const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 const absentMessage = /^(?:movie|series|episode|title|content|video|links?) (?:not found|removed)\.?$/i;
 const check = (value, reason = 'unconfirmed provider response') => { if (!value) throw Error(reason); return value; };
 const budgetError = () => Error('title-audit-budget');
-const headers = { Accept: 'application/json' };
+const headers = { Accept: 'application/json', 'User-Agent': 'Aparatchi-Catalog-Sync/0.6' };
 const keyFor = item => `${item.type}:${item.id}`;
 const positive = (value, fallback, max) => Math.min(max, Math.max(1, Number.parseInt(value, 10) || fallback));
 
@@ -50,7 +50,13 @@ async function json(request, url, opts, { permitAbsent = false } = {}) {
   if (permitAbsent && [400, 404, 410].includes(r.status) && absentMessage.test(String(j?.message || ''))) {
     return { explicitAbsent: true };
   }
-  check(r.ok && j && j.success !== false && !j.error && j.status !== false, 'provider-response-rejected');
+  const errorValue = j?.error;
+  const hasError = Boolean(errorValue) && !(Array.isArray(errorValue) && !errorValue.length) &&
+    !(typeof errorValue === 'object' && !Object.keys(errorValue).length);
+  check(r.ok && j && j.success !== false && !hasError && j.status !== false &&
+    (!j.status || j.status === 'success' || j.status === true || j.status === 200), 
+    'provider-response-rejected');
+
   return j;
 }
 async function panelJson(request, route, method = 'GET', permitAbsent = false) {
@@ -139,14 +145,23 @@ async function freshStatus(id, type, request) {
     return json(request, publicApi + 'getaffiliatelinks?' + q, { method: 'POST', headers }, { permitAbsent: true });
   });
   const seen = new Set();
+  let unresolved;
   for (const route of routes) {
-    for (const link of linkRows(await route())) {
-      // The retired operator portal and the purchase shop are not playable
-      // alternatives. All other unfamiliar URLs still protect against deletion.
+    let links;
+    try { links = linkRows(await route()); }
+    catch (error) {
+      // A failure in one feed does not prevent other feeds from proving the
+      // existence of playable media. For absence, ALL feeds must corroborate.
+      if (error?.message === 'title-audit-budget') throw error;
+      unresolved ||= error;
+      continue;
+    }
+    for (const link of links) {
       let parsed;
-      try { parsed = new URL(link); } catch { return 'unknown'; }
+      try { parsed = new URL(link); } catch { unresolved ||= Error('unconfirmed provider response'); continue; }
       const provider = /(^|\.)upera\.(?:tv|ir|net)$/i.test(parsed.hostname);
       if (/(^|\.)upera\.shop$/i.test(parsed.hostname) ||
+          /^plus\.upera\.tv$/i.test(parsed.hostname) ||
           (provider && (/^\/stream\/(?:movie|episode)\/[^/]+\/?$/i.test(parsed.pathname) ||
             /\/(?:checkout|purchase|buy)(?:\/|$)/i.test(parsed.pathname)))) continue;
       if (seen.has(link)) continue;
@@ -155,6 +170,7 @@ async function freshStatus(id, type, request) {
       if (status !== 'dead') return status === 'healthy' ? 'healthy' : 'offered';
     }
   }
+  if (unresolved) throw unresolved;
   return 'absent';
 }
 
@@ -213,15 +229,26 @@ export async function inspect(item, deadline, request = makeLimiter({ deadline }
     // feeds is enough even if old URLs return 403. Ambiguous detail is not.
     if (detail === 'unknown') return 'unknown';
   } else {
-    const { ids, absent } = await panelEpisodes(id, limitedRequest);
-    if (!(detail === 'absent' && absent)) {
-      // A fully enumerated nonempty authenticated owner-panel archive is also
-      // authoritative. Legacy Iranian IDs can return HTTP 400 on the public
-      // detail route even while the owner panel exposes their actual episodes.
-      // An unknown public detail plus EMPTY panel does NOT prove deletion.
-      if (detail !== 'present' && !ids.size) return 'unknown';
+    let listing, listingError;
+    try { listing = await panelEpisodes(id, limitedRequest); }
+    catch (error) {
+      if (error?.message === 'title-audit-budget') throw error;
+      listingError = error;
+    }
+    const ids = new Set(listing?.ids || []);
+    const wholeListingRemoved = detail === 'absent' && listing?.absent;
+    if (!wholeListingRemoved) {
+      // Even if episode pagination is inaccessible, try known episode IDs.
+      // An ordinary link from any feed proves the title should stay visible.
+      // A partial inventory never proves that an entire title is gone.
+      const completeInventory = Boolean(listing && (detail === 'present' || ids.size));
       for (const g of item.downloads || []) {
-        check(uuid.test(g.sourceEpisodeId), 'unconfirmed-stored-episode-id'); ids.add(g.sourceEpisodeId);
+        if (uuid.test(g.sourceEpisodeId)) ids.add(g.sourceEpisodeId);
+        else if (completeInventory) throw Error('unconfirmed-stored-episode-id');
+      }
+      if (!ids.size) {
+        if (listingError) throw listingError;
+        return 'unknown';
       }
       const episodes = [...ids].sort();
       const episodeKey = episodes.join(',');
@@ -232,6 +259,10 @@ export async function inspect(item, deadline, request = makeLimiter({ deadline }
         const fresh = await freshStatus(episodes[i], 'episode', limitedRequest);
         if (fresh !== 'absent') return fresh;
         if (progress) progress.nextEpisode = i + 1;
+      }
+      if (!completeInventory) {
+        if (listingError) throw listingError;
+        return 'unknown';
       }
     }
   }

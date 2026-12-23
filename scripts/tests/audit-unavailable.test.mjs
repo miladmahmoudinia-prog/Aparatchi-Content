@@ -108,3 +108,22 @@ test('a budget exhaustion cannot be mistaken for an inspected stored link',async
   },progress),/title-audit-budget/);
   assert.equal(progress.nextStored,0);
 });
+test('a failed source feed does not suppress a valid ordinary link from the other feeds',async()=>{
+  const result=await probe(movie,u=>u.includes('show_links')?reply({message:'denied'},403):movieRoute(u,{links:[{url}]}));
+  assert.equal(result,'offered');
+  await assert.rejects(probe(movie,u=>u.includes('show_links')?reply({message:'denied'},403):movieRoute(u)));
+});
+test('failed series pagination still checks known episodes for positive links, never guesses deletion',async()=>{
+  const series={id,type:'series',ir:true,downloads:[{sourceEpisodeId:ep,files:[{url}]}]};
+  const api=(u,hasLink)=>{
+    if(u.includes('/get/series/season/')) return reply({message:'unconfirmed'},400);
+    if(u.includes('/get/series/')) return reply({data:{series:{id}}});
+    if(u===url)return new Response('',{status:403});
+    return linkReply(hasLink?[{url}]:[]);
+  };
+  assert.equal(await probe(series,u=>api(u,true)),'offered');
+  await assert.rejects(probe(series,u=>api(u,false)));
+});
+test('subscription acquisition links do not protect a removed free title',async()=>{
+  assert.equal(await probe(movie,u=>movieRoute(u,{links:[{url:'https://plus.upera.tv/subscription'}]})),'absent');
+});
