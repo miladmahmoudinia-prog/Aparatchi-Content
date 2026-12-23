@@ -55,9 +55,22 @@ test('identified operator-only records are retired together with their badge cat
 });
 
 
-test('retired operator mode cannot be admitted based on a URL', async () => {
-  const { readFile } = await import('node:fs/promises');
-  const source = await readFile(new URL('../client-catalog.mjs', import.meta.url), 'utf8');
-  assert.ok(source.includes('if (retiredOperatorFile(file)) return [];'));
-  assert.ok(!source.includes('/^https:///i.test'));
+test('retired operator mode cannot be admitted based on a URL', () => {
+  const ordinary = { id: 'plain', mode: 'download', language: 'subtitled', url: 'https://cdn.test/plain.mp4' };
+  const retired = [
+    { id: 'operator1', mode: 'operator-play', language: 'dubbed', url: 'https://cdn.test/operator.mp4' },
+    { id: 'operator2', mode: 'download', language: 'dubbed', operatorOnly: true, url: 'https://cdn.test/operator2.mp4' },
+    { id: 'operator3', mode: 'play', trafficOo: 1, language: 'dubbed', url: 'https://cdn.test/operator3.m3u8' },
+  ];
+  const entries = [
+    base({id: 'retired-only', downloads: [{id:'s', files:retired}]}),
+    base({id: 'ordinary-and-retired', downloads: [{id:'s', files:[ordinary,...retired]}]}),
+  ];
+  const { index, bootstrap, detailFiles } = buildClientCatalogArtifacts({items:entries});
+  for (const payload of [index, bootstrap]) {
+    assert.deepEqual(payload.items.map(i => i.id), ['ordinary-and-retired']);
+    assert.deepEqual(payload.items[0].downloads.flatMap(g => g.files).map(f=>f.url), [ordinary.url]);
+  }
+  assert.equal(detailFiles.length, 1);
+  assert.deepEqual(JSON.parse(detailFiles[0].serialized).downloads.flatMap(g=>g.files).map(f=>f.url), [ordinary.url]);
 });

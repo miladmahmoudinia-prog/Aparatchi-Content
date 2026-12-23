@@ -7,7 +7,8 @@ const publicApi = 'https://seeko.film/api/v1/ghost/get/';
 const panel = 'https://panel-api.upera.tv/api/v1/owner/';
 const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 const absentMessage = /^(?:movie|series|episode|title|content|video|links?) (?:not found|removed)\.?$/i;
-const check = value => { if (!value) throw Error('unconfirmed provider response'); return value; };
+const check = (value, reason = 'unconfirmed provider response') => { if (!value) throw Error(reason); return value; };
+const budgetError = () => Error('title-audit-budget');
 const headers = { Accept: 'application/json' };
 const keyFor = item => `${item.type}:${item.id}`;
 const positive = (value, fallback, max) => Math.min(max, Math.max(1, Number.parseInt(value, 10) || fallback));
@@ -27,12 +28,12 @@ function makeLimiter({ deadline, maxRequests = Infinity, delayMs = 0, fetcher = 
     get requests() { return requests; },
     get limited() { return limited; },
     async request(url, opts = {}) {
-      check(!limited && Date.now() < deadline && requests < maxRequests);
+      if (limited || Date.now() >= deadline || requests >= maxRequests) throw budgetError();
       const slot = Math.max(Date.now(), next);
       next = slot + delayMs;
       requests++;
       if (slot > Date.now()) await new Promise(resolve => setTimeout(resolve, slot - Date.now()));
-      check(Date.now() < deadline);
+      if (Date.now() >= deadline) throw budgetError();
       const result = await fetcher(url, { ...opts, redirect: 'error',
         signal: AbortSignal.timeout(Math.max(1, Math.min(4500, deadline - Date.now()))) });
       // Stop this sweep on provider throttling; don't treat it as deletion.
@@ -44,18 +45,18 @@ function makeLimiter({ deadline, maxRequests = Infinity, delayMs = 0, fetcher = 
 
 async function json(request, url, opts, { permitAbsent = false } = {}) {
   const r = await request(url, opts);
-  check(r.headers.get('content-type')?.includes('json'));
+  check(r.headers.get('content-type')?.includes('json'), 'non-json-provider-response');
   const j = await r.json();
   if (permitAbsent && [400, 404, 410].includes(r.status) && absentMessage.test(String(j?.message || ''))) {
     return { explicitAbsent: true };
   }
-  check(r.ok && j && j.success !== false && !j.error && j.status !== false);
+  check(r.ok && j && j.success !== false && !j.error && j.status !== false, 'provider-response-rejected');
   return j;
 }
 async function panelJson(request, route, method = 'GET', permitAbsent = false) {
   const token = check(process.env.UPERA_PANEL_TOKEN);
   return json(request, panel + route, {
-    method, headers: { ...headers, Authorization: /^Bearer /i.test(token) ? token : 'Bearer ' + token },
+    method, headers: { ...headers, 'Content-Type': 'application/json', Authorization: /^Bearer /i.test(token) ? token : 'Bearer ' + token },
   }, { permitAbsent });
 }
 
@@ -88,7 +89,7 @@ async function mediaStatus(request, raw) {
       }
       return 'unknown';
     } finally { await reader.cancel().catch(() => {}); }
-  } catch { return 'unknown'; }
+  } catch (error) { if (error?.message === 'title-audit-budget') throw error; return 'unknown'; }
 }
 
 // Accept explicit empty arrays only. Unknown/nested payloads are not empty.
@@ -174,13 +175,18 @@ async function panelEpisodes(id, request) {
   do {
     const j = await panelJson(request, 'get/series/season/' + id + '?page=' + page, 'POST', true);
     if (j.explicitAbsent) { check(page === 1); return { ids, absent: true }; }
-    const p = j?.data?.season ?? j?.data;
-    check(Array.isArray(p?.data) && Number(p.current_page) === page &&
-      Number.isInteger(Number(p.last_page)) && Number(p.last_page) >= page &&
-      Number.isInteger(Number(p.total)) && Number(p.total) >= 0);
-    last = Number(p.last_page);
-    for (const row of p.data) { check(uuid.test(row?.id)); ids.add(row.id); }
-    if (page === last) check(ids.size === Number(p.total));
+    const root = j?.data ?? j;
+    const p = root?.season ?? j?.season ?? root;
+    const rows = Array.isArray(p) ? p : p?.data ?? p?.items ?? p?.season;
+    const currentPage = Number(p?.current_page ?? p?.currentPage ?? root?.current_page ?? root?.currentPage);
+    const lastPage = Number(p?.last_page ?? p?.lastPage ?? root?.last_page ?? root?.lastPage);
+    const total = Number(p?.total ?? root?.total);
+    check(Array.isArray(rows) && currentPage === page &&
+      Number.isInteger(lastPage) && lastPage >= page &&
+      Number.isInteger(total) && total >= 0, 'unconfirmed-episode-pagination');
+    last = lastPage;
+    for (const row of rows) { check(uuid.test(row?.id), 'unconfirmed-episode-id'); ids.add(row.id); }
+    if (page === last) check(ids.size === total, 'incomplete-episode-pagination');
     page++;
   } while (page <= last);
   return { ids, absent: ids.size === 0 };
@@ -209,9 +215,13 @@ export async function inspect(item, deadline, request = makeLimiter({ deadline }
   } else {
     const { ids, absent } = await panelEpisodes(id, limitedRequest);
     if (!(detail === 'absent' && absent)) {
-      if (detail !== 'present') return 'unknown';
+      // A fully enumerated nonempty authenticated owner-panel archive is also
+      // authoritative. Legacy Iranian IDs can return HTTP 400 on the public
+      // detail route even while the owner panel exposes their actual episodes.
+      // An unknown public detail plus EMPTY panel does NOT prove deletion.
+      if (detail !== 'present' && !ids.size) return 'unknown';
       for (const g of item.downloads || []) {
-        check(uuid.test(g.sourceEpisodeId)); ids.add(g.sourceEpisodeId);
+        check(uuid.test(g.sourceEpisodeId), 'unconfirmed-stored-episode-id'); ids.add(g.sourceEpisodeId);
       }
       const episodes = [...ids].sort();
       const episodeKey = episodes.join(',');
@@ -279,33 +289,41 @@ export async function run({
   await Promise.all(Array.from({ length: workers }, async () => {
     while (cursor < batch.length && Date.now() < deadline && !limiter.limited && limiter.requests < maxRequests) {
       const item = batch[cursor++], key = keyFor(item);
-      let outcome = 'unknown';
+      let outcome = 'unknown', reason;
       const progress = state.partial[key] || {};
       try {
         outcome = await inspect(item, deadline, limiter.request, progress);
         delete state.partial[key];
-      } catch {
+      } catch (error) {
+        // Only publish fixed diagnostic categories, never exception strings
+        // (which may contain authenticated request URLs).
+        reason = ['title-audit-budget','non-json-provider-response','provider-response-rejected',
+          'unconfirmed-episode-pagination','unconfirmed-episode-id','incomplete-episode-pagination',
+          'unconfirmed-stored-episode-id','unconfirmed provider response'].includes(error?.message)
+          ? error.message : 'network-or-unrecognized-response';
         if (progress.nextEpisode || progress.nextStored) {
           state.partial[key] = progress;
           outcome = 'partial';
         }
       }
       state.seen[key] = now;
-      results.push({ item, key, outcome });
+      results.push({ item, key, outcome, reason });
     }
   }));
   const positiveSource = results.some(x => x.outcome === 'healthy' || x.outcome === 'offered');
   const report = { startedAt: new Date(now).toISOString(), candidates: eligible.length, checked: results.length,
     requests: limiter.requests, throttled: limiter.limited, healthy: 0, storedHealthy: 0, offered: 0, unknown: 0, absent: 0, partial: 0,
     iranianSeries: { candidates: iranian.length, checked: 0, outcomes: {}, samples: [] },
+    inconclusiveReasons: {},
     corroboratedSource: positiveSource, suspects: 0, hidden: [], restored: [] };
   let changed = false;
-  for (const { item, key, outcome } of results) {
+  for (const { item, key, outcome, reason } of results) {
     report[outcome]++;
+    if (reason) report.inconclusiveReasons[reason] = (report.inconclusiveReasons[reason] || 0) + 1;
     if (iranianKeys.has(key)) {
       report.iranianSeries.checked++;
       report.iranianSeries.outcomes[outcome] = (report.iranianSeries.outcomes[outcome] || 0) + 1;
-      report.iranianSeries.samples.push({ id: item.id, name: item.nameFa || item.name, outcome });
+      report.iranianSeries.samples.push({ id: item.id, name: item.nameFa || item.name, outcome, ...(reason ? {reason} : {}) });
     }
     const signature = sourceAvailabilitySignature(item);
     const prev = state.suspect[key];

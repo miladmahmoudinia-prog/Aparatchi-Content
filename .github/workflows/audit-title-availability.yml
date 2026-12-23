@@ -3,12 +3,6 @@ on:
   schedule:
     - cron: '42 0,6,12,18 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/audit-title-availability.yml'
-      - 'scripts/audit-unavailable.mjs'
-      - 'scripts/client-catalog.mjs'
 permissions:
   contents: write
 concurrency:

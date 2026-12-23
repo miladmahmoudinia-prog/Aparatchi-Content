@@ -88,3 +88,23 @@ test('long episode checks resume instead of starting from episode one repeatedly
   assert.ok(progress.nextEpisode>0 && progress.nextEpisode<episodes.length);
   assert.equal(await inspect(series,Date.now()+10000,request,progress),'absent');
 });
+test('legacy Iranian series with inaccessible public detail still audit verified owner episodes',async()=>{
+  const series={id,type:'series',ir:true,downloads:[{sourceEpisodeId:ep,files:[{url}]}]};
+  const api=(u,hasLink,hasEpisode=true)=>{
+    if(u.includes('/get/series/season/')) return reply({data:{season:{items:hasEpisode?[{id:ep}]:[],currentPage:1,lastPage:1,total:hasEpisode?1:0}}});
+    if(u.includes('/get/series/')) return reply({message:'legacy public route'},400);
+    if(u===url)return new Response('',{status:403});
+    return linkReply(hasLink?[{url}]:[]);
+  };
+  assert.equal(await probe(series,u=>api(u,false)),'absent');
+  assert.equal(await probe(series,u=>api(u,true)),'offered');
+  assert.equal(await probe(series,u=>api(u,false,false)),'unknown');
+});
+test('a budget exhaustion cannot be mistaken for an inspected stored link',async()=>{
+  const progress={};
+  await assert.rejects(inspect(movie,Date.now()+10000,async u=>{
+    if(String(u)===url)throw Error('title-audit-budget');
+    return movieRoute(String(u));
+  },progress),/title-audit-budget/);
+  assert.equal(progress.nextStored,0);
+});
