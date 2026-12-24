@@ -163,7 +163,7 @@ test('client summary recognizes language from lightweight file metadata and carr
   assert.equal(bootstrap.items[0].collectionName, 'Sample Collection');
 });
 
-test('finishing an old series archive does not promote it ahead of genuinely newer discoveries', () => {
+test('a previously hidden series is sorted by first actual publication, not its old discovery', () => {
   const media = [{ id: 's1e1', seasonNumber: 1, episodeNumber: 1, sourceUpdatedAt: '2025-01-01T00:00:00.000Z', files: [{ mode: 'download', url: 'https://cdn.test/e1.mp4', language: 'subtitled' }] }];
   const oldArchive = {
     id: 'old-archive', type: 'series', nameFa: 'آرشیو قدیمی', name: 'Old Archive',
@@ -177,7 +177,9 @@ test('finishing an old series archive does not promote it ahead of genuinely new
     archiveComplete: true, episodeCount: 1, latestEpisode: { episodeNumber: 1 }, downloads: media,
   };
   const artifacts = buildClientCatalogArtifacts({ version: 'test', updatedAt: 'now', items: [oldArchive, newDiscovery] });
-  assert.deepEqual(artifacts.index.items.map((item) => item.id), ['new-discovery', 'old-archive']);
+  assert.deepEqual(artifacts.index.items.map((item) => item.id), ['old-archive', 'new-discovery']);
+  assert.equal(artifacts.bootstrap.items[0].firstSeenAt, oldArchive.publishedAt);
+  assert.equal(oldArchive.firstSeenAt, '2026-06-01T00:00:00.000Z', 'the original crawler record is not rewritten');
 });
 
 test('movies without usable media stay server-side for repair but are hidden from the client index', () => {
@@ -285,4 +287,12 @@ test('Iranian titles and episode rows with no ordinary playable link never enter
   assert.deepEqual(result.index.items.map(i => i.id), ['partial']);
   assert.deepEqual(result.index.items[0].downloads[0].files.map(f=>f.url),[valid.url]);
   assert.deepEqual(JSON.parse(result.detailFiles[0].serialized).downloads[0].files.map(f=>f.url),[valid.url]);
+});
+
+test('a newly added old movie precedes an older catalog movie even when the latter has fresh metadata', () => {
+  const media = [{ files: [{ mode: 'download', url: 'https://cdn.test/movie.mp4', language: 'subtitled' }] }];
+  const a = { id: 'a', type: 'movie', name: 'Old production', nameFa: 'فیلم قدیمی', year: 2010, firstSeenAt: '2026-12-24T00:00:00Z', downloads: media };
+  const b = { id: 'b', type: 'movie', name: 'Recent production', nameFa: 'فیلم جدید', year: 2026, firstSeenAt: '2026-12-20T00:00:00Z', sourceCreatedAt: '2026-12-25T00:00:00Z', updatedAt: '2026-12-25T00:00:00Z', downloads: media };
+  const { bootstrap } = buildClientCatalogArtifacts({ items: [b, a], updatedAt: 'now' });
+  assert.deepEqual(bootstrap.items.map(i => i.id), ['a','b']);
 });

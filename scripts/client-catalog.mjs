@@ -390,6 +390,13 @@ const compactSeriesEpisodeDownloadsForSummary = (downloads) => (Array.isArray(do
 });
 
 export function clientSummaryForItem(item) {
+  // The legacy Android app orders by firstSeenAt. For a series initially
+  // hidden during archive construction expose its first actual publication
+  // time, not the crawler discovery time. Raw catalog discovery is unchanged.
+  const visibleSince = publicFirstSeenAt(item);
+  if (visibleSince && item.firstSeenAt !== visibleSince) {
+    item = { ...item, firstSeenAt: visibleSince };
+  }
   const summary = {};
   for (const field of SUMMARY_FIELDS) {
     if (Object.prototype.hasOwnProperty.call(item || {}, field)) summary[field] = item[field];
@@ -490,6 +497,13 @@ const parsedTimestamp = (value) => {
   return Number.isFinite(timestamp) ? timestamp : 0;
 };
 
+const publicFirstSeenAt = (item) => {
+  const discovered = parsedTimestamp(item?.firstSeenAt);
+  const published = parsedTimestamp(item?.publishedAt);
+  if (item?.type === 'series' && published > discovered) return item.publishedAt;
+  return discovered > 0 ? item.firstSeenAt : item?.sourceCreatedAt || item?.createdAt;
+};
+
 const latestSeriesSourceEpisodeTimestamp = (item) =>
   (Array.isArray(item?.downloads) ? item.downloads : []).reduce((latest, section) => {
     if (!(Number(section?.episodeNumber || 0) > 0)) return latest;
@@ -497,13 +511,9 @@ const latestSeriesSourceEpisodeTimestamp = (item) =>
   }, 0);
 
 const clientCatalogFreshness = (item) => {
-  // Do not use lastSyncedAt/updatedAt: metadata enrichment and hourly repair
-  // must never make an old title look newly published. firstSeenAt is the
-  // discovery time. A series meaningfulUpdatedAt is trusted only when its
-  // update label names a new episode and the upstream episode timestamp is not
-  // older than the title's first appearance in Aparatchi. This also repairs
-  // ordering for old archives that were historically backfilled as "updates".
-  const firstSeen = parsedTimestamp(item?.firstSeenAt);
+  // Metadata refresh must never advance a work's position. Use the first
+  // visible timestamp (movies: discovery; series: initial publication).
+  const firstSeen = parsedTimestamp(publicFirstSeenAt(item));
   const meaningful = parsedTimestamp(item?.meaningfulUpdatedAt);
   const latestEpisodeSource = latestSeriesSourceEpisodeTimestamp(item);
   const hasEpisodeUpdateLabel = /^قسمت\s+.+\s+اضافه\s+شد$/u.test(String(item?.updateLabel || '').trim());
@@ -513,19 +523,7 @@ const clientCatalogFreshness = (item) => {
     hasEpisodeUpdateLabel &&
     (firstSeen <= 0 || latestEpisodeSource <= 0 || latestEpisodeSource >= firstSeen - 6 * 60 * 60 * 1000)
   );
-  const candidates = item?.type === 'series'
-    ? [
-        meaningfulIsCredible ? item?.meaningfulUpdatedAt : '',
-        item?.firstSeenAt,
-        item?.sourceCreatedAt,
-        item?.createdAt,
-      ]
-    : [
-        item?.firstSeenAt,
-        item?.sourceCreatedAt,
-        item?.createdAt,
-      ];
-  return candidates.reduce((latest, value) => Math.max(latest, parsedTimestamp(value)), 0);
+  return Math.max(firstSeen, meaningfulIsCredible ? meaningful : 0);
 };
 
 const BOOTSTRAP_NAVIGATION_FIELDS = [

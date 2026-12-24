@@ -6,7 +6,8 @@ import { promisify } from 'node:util';
 import { writeClientCatalogArtifacts } from './client-catalog.mjs';
 import { auditTitleAvailability, applyAvailability, applySourceAvailability } from './title-availability.mjs';
 import { animationEvidenceFromTmdb } from './animation-evidence.mjs';
-import { findKnownMovieAlias, mergedMovieSourceAliases } from './source-movie-aliases.mjs';
+import { findKnownMovieAlias } from './source-movie-aliases.mjs';
+import { sameCatalogIdentity, sourceTitleAliases } from './catalog-identity.mjs';
 import { applyVerifiedPersianTitleOverrides } from './persian-title-overrides.mjs';
 import { applyOperatorMetadataRepair } from './operator-metadata-repair.mjs';
 import {
@@ -5968,7 +5969,7 @@ function mergePeople(left, right) {
 
 function mergeDuplicateCatalogPair(current, incoming) {
   const type = current.type || incoming.type;
-  const sourceMovieAliases = mergedMovieSourceAliases(current, incoming);
+  const aliases = sourceTitleAliases(current, incoming, normalizeIdentityName);
   let downloads;
 
   if (type === 'series') {
@@ -5992,7 +5993,8 @@ function mergeDuplicateCatalogPair(current, incoming) {
     ...incoming,
     id: current.id,
     slug: current.slug || incoming.slug,
-    ...(sourceMovieAliases.length ? { sourceMovieAliases } : {}),
+    sourceContentId: String(current.id || '').replace(/--operator$/, ''),
+    ...aliases,
     type,
     nameFa: chooseCanonicalTitle(current.nameFa, incoming.nameFa),
     name: chooseCanonicalTitle(current.name, incoming.name),
@@ -6059,7 +6061,7 @@ function mergeDuplicateCatalogItems(sourceItems) {
     let matchIndex = -1;
     for (const name of names) {
       const candidates = indexesByName.get(`${catalogVariant(item)}:${item.type}:${name}`) || [];
-      matchIndex = candidates.find((index) => yearsAreCompatible(result[index]?.year, item.year)) ?? -1;
+      matchIndex = candidates.find((index) => sameCatalogIdentity(result[index], item, normalizeIdentityName)) ?? -1;
       if (matchIndex >= 0) break;
     }
 
@@ -6367,6 +6369,7 @@ function normalizeMovie(
   return {
     ...(existing || {}),
     ...sourceRegionalMetadata(movie, existing),
+    ...(existing ? sourceTitleAliases(existing, { ...movie, type: 'movie' }, normalizeIdentityName) : {}),
 
     id,
     slug: `movie-${id}`,
@@ -6554,6 +6557,7 @@ function normalizeSeries(
   return {
     ...(existing || {}),
     ...sourceRegionalMetadata(series, existing),
+    ...(existing ? sourceTitleAliases(existing, { ...series, type: 'series' }, normalizeIdentityName) : {}),
 
     id,
     slug: `series-${id}`,
@@ -6862,82 +6866,29 @@ function namesOverlap(left, right) {
   return identityNames(right).some((name) => leftNames.has(name));
 }
 
-function findExistingItem(
-  candidate,
-  type,
-) {
-  const id = String(
-    candidate?.id ||
-    candidate?.t_id ||
-    '',
-  );
-
-  const imdb = candidate?.imdb
-    ? String(candidate.imdb)
-    : '';
-  const year = identityYear(candidate?.year);
-
-  return (
-    items.find((item) => {
-      // Source candidates use the ordinary Upera identity. Operator editions
-      // are updated through the split pass and must never steal this match.
-      if (catalogVariant(item) !== 'standard' || item.type !== type) return false;
-      if (
-        id &&
-        String(item.id) === id
-      ) {
-        return true;
-      }
-
-      if (
-        imdb &&
-        item.imdb &&
-        String(item.imdb) === imdb
-      ) {
-        return true;
-      }
-
-      const itemId = cleanText(item?.id);
-      return Boolean(
-        (!id || !itemId) &&
-        item.type === type &&
-        namesOverlap(candidate, item) &&
-        yearsAreCompatible(year, item.year),
-      );
-    }) || (type === 'movie' ? findKnownMovieAlias(items, candidate) : null)
-  );
-}
-
-function normalizedPosterIdentity(value) {
-  try {
-    const url = new URL(cleanText(value));
-    const source = url.searchParams.get('src');
-    return path.basename(source || url.pathname).toLowerCase();
-  } catch {
-    return path.basename(cleanText(value)).toLowerCase();
-  }
+function findExistingItem(candidate, type) {
+  const typed = { ...candidate, type };
+  const id = cleanText(candidate?.id || candidate?.t_id);
+  const standardItems = items.filter(item => catalogVariant(item) === 'standard' && item.type === type);
+  // Prefer the exact source identity, then an explicitly recorded movie alias,
+  // then only corroborated work identity. Never match title translation alone.
+  const direct = standardItems.find(item => id && cleanText(item.id) === id);
+  if (direct) return direct;
+  const known = type === 'movie' ? findKnownMovieAlias(standardItems, candidate) : null;
+  if (known) return known;
+  const matches = standardItems.filter(item => sameCatalogIdentity(item, typed, normalizeIdentityName));
+  return matches.length === 1 ? matches[0] : null;
 }
 
 function findExistingPanelTitle(candidate, type) {
-  const direct = findExistingItem(candidate, type);
-  if (direct) return direct;
-  const year = identityYear(candidate?.year);
-  const posterIdentity = normalizedPosterIdentity(candidate?.poster);
-  return items.find((item) => {
-    if (catalogVariant(item) !== 'standard' || item?.type !== type) return false;
-    if (!namesOverlap(candidate, item)) return false;
-    if (yearsAreCompatible(year, item?.year)) return true;
-    return Boolean(
-      posterIdentity &&
-      posterIdentity === normalizedPosterIdentity(item?.poster),
-    );
-  }) || null;
+  return findExistingItem(candidate, type);
 }
 
 function replaceItem(next) {
   const nextVariant = catalogVariant(next);
   items = items.filter((item) => {
     if (catalogVariant(item) !== nextVariant) return true;
+    if (item.type !== next.type) return true;
     if (
       String(item.id) ===
       String(next.id)
@@ -6959,8 +6910,7 @@ function replaceItem(next) {
     return !(
       (!itemId || !nextId) &&
       item.type === next.type &&
-      namesOverlap(item, next) &&
-      yearsAreCompatible(item.year, next.year)
+      sameCatalogIdentity(item, next, normalizeIdentityName)
     );
   });
 
@@ -8435,8 +8385,7 @@ function collapseInvalidatedOperatorDuplicates(sourceItems) {
     const duplicate = result.find((entry) =>
       entry?.type === item?.type &&
       catalogVariant(entry) === 'standard' &&
-      namesOverlap(entry, item) &&
-      yearsAreCompatible(entry?.year, item?.year),
+      sameCatalogIdentity(entry, item, normalizeIdentityName),
     );
     if (duplicate) {
       const merged = mergeDuplicateCatalogPair(duplicate, item);
