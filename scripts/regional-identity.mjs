@@ -74,7 +74,7 @@ export const hasKoreanSourceHint = item => {
   const explicit = [item.sourceOriginalLanguage,...(Array.isArray(item.sourceCountryCodes)? item.sourceCountryCodes:[])].some(v=>/^(?:kr|kor|ko|ko[-_]kr|korean|south korea|کره(?: جنوبی| ای)?)$/i.test(String(v||'').replace(/\u200c/g,' ').trim()));
   const hangul = [item.originalName,item.original_name,item.name].some(v=>/[가-힣]{2,}/u.test(String(v||'')));
   const overview=String(item.overview||'').replace(/\u200c/g,' ');
-  const explicitOverview = /^(?:(?:این|یک)\s+)?(?:سریال|مجموعه(?: تلویزیونی)?)\s+(?:کره[ ای]+|ساخت کره|محصول کره)|^(?:an? |the )?(?:south )?korean\s+(?:television|tv|drama|series)/i.test(overview.trim());
+  const explicitOverview = /^(?:(?:این|یک)\s+)?(?:فیلم(?: سینمایی)?|سریال|مجموعه(?: تلویزیونی)?)\s+(?:کره(?: ای| جنوبی)?(?:\s|$|[،.,])|ساخت کره|محصول کره)|^(?:an? |the )?(?:south )?korean\s+(?:television|tv|drama|series|film|movie)\b/i.test(overview.trim());
   const joseon = /(?:دوران|سلسله|پادشاهی|دربار)\s+(?:چوسان|چوسون)|\bJoseon (?:dynasty|era)\b/i.test(overview);
   return explicit||hangul||explicitOverview||joseon||reviewedRegionalPending(item);
 };

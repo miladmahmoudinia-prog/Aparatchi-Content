@@ -468,8 +468,8 @@ export function classifyCatalogItem(input = {}) {
   // A suspect series must not masquerade as foreign live-action while TMDB
   // is resolving its identity. It remains in the general/search catalog.
   const unresolvedAnimatedSeries = type === 'series' && animation.pending && !animation.animated;
-  const unresolvedRegionalSeries = type === 'series' && !koreanIdentity && !iranianIdentity && !verifiedRegional &&
-    (input.regionalClassificationPending === true || reviewedRegionalPending(input) || (!hasCountryIdentity && !originalLanguage && hasKoreanSourceHint(input)));
+  const unresolvedRegionalSeries = !koreanIdentity && !iranianIdentity && !verifiedRegional &&
+    (input.regionalClassificationPending === true || reviewedRegionalPending(input) || hasKoreanSourceHint(input));
   const regionalEligible = !isAnimation && !unresolvedAnimatedSeries && !unresolvedRegionalSeries && !isDocumentary && !isShortFilm && !isProgram && !isReligiousProgram && !operatorClassificationPending;
   if (regionalEligible) {
     if (iranianIdentity && !koreanIdentity) {
@@ -570,6 +570,7 @@ export function classifyCatalogItem(input = {}) {
     isProgram,
     ir: iranianIdentity && !koreanIdentity,
     koreanIdentity,
+    regionalClassificationPending: unresolvedRegionalSeries,
     indianIdentity,
   };
 }
@@ -585,17 +586,17 @@ export function repairKoreanShelf(item) {
   const koreanLabel = item.type === 'series' ? 'سریال کره‌ای' : 'فیلم کره‌ای';
   const foreignLabel = item.type === 'series' ? 'سریال خارجی' : 'فیلم خارجی';
   const classification = classifyCatalogItem(item);
-  if (item.type === 'series' && !classification.koreanIdentity && !classification.ir && !regionalEvidence(item) &&
-    hasKoreanSourceHint(item) && !classification.categoryKeys.includes(foreignKey) && !classification.isAnimation && !classification.isDocumentary) item.regionalClassificationPending=true;
+  const pendingChanged = Boolean(item.regionalClassificationPending) !== classification.regionalClassificationPending;
+  item.regionalClassificationPending = classification.regionalClassificationPending;
   if (!classification.categoryKeys.includes(koreanKey)) {
-    if (item.type === 'series' && item.regionalClassificationPending && !classification.categoryKeys.includes(foreignKey)) {
+    if (item.regionalClassificationPending && !classification.categoryKeys.includes(foreignKey)) {
       const keys = (item.categoryKeys || []).filter(key=>key!==foreignKey);
       const labels = (item.categoryLabels || []).filter(label=>label!==foreignLabel);
       const changed = keys.length !== (item.categoryKeys || []).length || labels.length !== (item.categoryLabels || []).length;
       item.categoryKeys=keys; item.categoryLabels=labels;
-      return changed || verifiedChanged;
+      return changed || verifiedChanged || pendingChanged;
     }
-    return verifiedChanged;
+    return verifiedChanged || pendingChanged;
   }
   const wasReviewed = reviewedKoreanSeries(item);
   const oldMetadata = JSON.stringify([item.countryCodes, item.countryNames, item.countryLabels, item.originalLanguage, item.ir]);
@@ -605,7 +606,7 @@ export function repairKoreanShelf(item) {
   const previousLabels = Array.isArray(item.categoryLabels) ? item.categoryLabels : [];
   const conflicting = new Set([foreignKey, 'iranian-' + type, 'indian-' + type]);
   const conflictingLabels = new Set([foreignLabel, item.type === 'series' ? 'سریال ایرانی' : 'فیلم ایرانی', item.type === 'series' ? 'سریال هندی' : 'فیلم هندی']);
-  if (previousKeys.includes(koreanKey) && !previousKeys.some(key => conflicting.has(key)) && previousLabels.includes(koreanLabel) && !previousLabels.some(label => conflictingLabels.has(label))) return correctedMetadata || verifiedChanged;
+  if (previousKeys.includes(koreanKey) && !previousKeys.some(key => conflicting.has(key)) && previousLabels.includes(koreanLabel) && !previousLabels.some(label => conflictingLabels.has(label))) return correctedMetadata || verifiedChanged || pendingChanged;
   item.categoryKeys = unique([...previousKeys.filter(key => !conflicting.has(key)), koreanKey]);
   item.categoryLabels = unique([...previousLabels.filter(label => !conflictingLabels.has(label)), koreanLabel]);
   return true;

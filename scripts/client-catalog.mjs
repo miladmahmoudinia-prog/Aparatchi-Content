@@ -869,7 +869,7 @@ async function writeIfChanged(file, serialized) {
   return true;
 }
 
-const LIVE_DELTA_ROTATE_BYTES = 1.5 * 1024 * 1024;
+const LIVE_DELTA_ROTATE_BYTES = 5 * 1024 * 1024;
 
 // v1's immutable baseline predates the archive import: its cumulative delta
 // now contains the whole archive. Keep v1 intact for installed older clients.

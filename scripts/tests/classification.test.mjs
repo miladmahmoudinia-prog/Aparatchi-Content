@@ -219,3 +219,14 @@ test('published Korean shelf repair preserves operator and other custom categori
   assert.deepEqual(item.categoryKeys,['movies','mobile-operator','korean-movies']);
   assert.equal(repairKoreanShelf(item),false);
 });
+
+test('ambiguous Korean film or series stays in general catalog, not foreign shelf',()=>{
+ for (const type of ['movie','series']) {
+   const item={type,name:'Sample',overview:type==='movie'?'این فیلم کره‌ای درباره...':'این سریال کره‌ای درباره...',countryCodes:['US'],originalLanguage:'en',tmdbValidationVersion:7,categoryKeys:[type==='movie'?'foreign-movies':'foreign-series'],categoryLabels:[]};
+   const result=classifyCatalogItem(item);
+   assert.equal(result.regionalClassificationPending,true);
+   assert.ok(!result.categoryKeys.includes(item.categoryKeys[0]));
+   assert.equal(repairKoreanShelf(item),true);
+   assert.equal(item.regionalClassificationPending,true);
+ }
+});
