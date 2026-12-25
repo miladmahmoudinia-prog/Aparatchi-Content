@@ -32,9 +32,11 @@ test('v2 re-baselines once the cumulative delta outgrows the size limit', async 
   const pad = 'x'.repeat(2000);
   const items = (n, tag) => Array.from({length: n}, (_, i) => ({id: `i${i}`, type: 'movie', name: tag + pad}));
   await writeResponsiveLiveCatalog(root, {clientRevision: 'a', updatedAt: '2026-09-13T00:00:00Z', items: items(10, 'old')});
-  const rotated = await writeResponsiveLiveCatalog(root, {clientRevision: 'b', updatedAt: '2026-11-01T00:00:00Z', items: items(1000, 'new')});
+  const retained = await writeResponsiveLiveCatalog(root, {clientRevision: 'b', updatedAt: '2026-10-01T00:00:00Z', items: items(1000, 'new')});
+  assert.equal(retained.upsertCount, 1000);
+  const rotated = await writeResponsiveLiveCatalog(root, {clientRevision: 'c', updatedAt: '2026-11-01T00:00:00Z', items: items(3000, 'new')});
   assert.equal(rotated.upsertCount, 0);
   const delta = JSON.parse(await fs.readFile(path.join(root, 'catalog-live-v2.json'), 'utf8'));
-  assert.equal(delta.baseClientRevision, 'b');
+  assert.equal(delta.baseClientRevision, 'c');
   assert.equal(delta.baseUpdatedAt, '2026-11-01T00:00:00Z');
 });
