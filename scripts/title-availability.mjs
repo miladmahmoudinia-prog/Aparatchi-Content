@@ -111,14 +111,14 @@ export function applyAvailability(items, records) {
   }
 }
 
-export async function auditTitleAvailability(items, records, { now = Date.now(), limit = 100, maxRequests = 200, canContinue = () => true, probe = probeMedia } = {}) {
+export async function auditTitleAvailability(items, records, { now = Date.now(), limit = 100, maxRequests = 200, linksPerTitle = 4, partialRetryMs = HALF_DAY, canContinue = () => true, probe = probeMedia } = {}) {
   const report = { candidates: 0, checked: 0, healthy: 0, dead: 0, unknown: 0, hidden: 0, recovered: 0, requests: 0 };
   const eligible = items.flatMap(item => {
     if (!item?.id || !['movie', 'series'].includes(item.type)) return [];
     const key = keyFor(item), media = titleMedia(item), record = records[key];
     if (!media.urls.length || media.unknownAlternative) return [];
     const same = record?.fingerprint === media.fingerprint;
-    const retry = record?.outcome === 'healthy' ? WEEK : record?.outcome === 'unknown' ? HALF_DAY : HALF_DAY - 600000;
+    const retry = record?.offset > 0 ? partialRetryMs : record?.outcome === 'healthy' ? WEEK : record?.outcome === 'unknown' ? HALF_DAY : HALF_DAY - 600000;
     if (same && now - record.checkedAt < retry) return [];
     return [{ item, key, media, record: same ? record : undefined }];
   });
@@ -135,7 +135,7 @@ export async function auditTitleAvailability(items, records, { now = Date.now(),
     const batch = selected.slice(i, i + 8);
     const work = batch.flatMap(entry => {
       const offset = entry.record?.offset || 0;
-      const urls = entry.media.urls.slice(offset, offset + Math.min(4, maxRequests - report.requests));
+      const urls = entry.media.urls.slice(offset, offset + Math.min(linksPerTitle, maxRequests - report.requests));
       report.requests += urls.length;
       return urls.length ? [{ ...entry, urls }] : [];
     });
@@ -181,3 +181,4 @@ export function applySourceAvailability(items, sourceState = {}, directRecords =
     item.sourceAvailabilitySignature = record.signature;
   }
 }
+

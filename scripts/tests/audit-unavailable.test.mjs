@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { audit, inspect, confirmed } from '../audit-unavailable.mjs';
+import { audit, inspect, confirmed, auditRejectedSourceLinks } from '../audit-unavailable.mjs';
 import { sourceAvailabilitySignature, applySourceAvailability } from '../title-availability.mjs';
 
 const id='11111111-2222-3333-4444-555555555555';
@@ -126,4 +126,26 @@ test('failed series pagination still checks known episodes for positive links, n
 });
 test('subscription acquisition links do not protect a removed free title',async()=>{
   assert.equal(await probe(movie,u=>movieRoute(u,{links:[{url:'https://plus.upera.tv/subscription'}]})),'absent');
+});
+
+
+test('rejected metadata has a direct fallback; two explicit dead rounds hide, 403 never does',async()=>{
+  const item=structuredClone(movie), records={};
+  const run=(now,status)=>auditRejectedSourceLinks([item],records,{
+    now, request:async()=>new Response('',{status}),maxRequests:10,canContinue:()=>true
+  });
+  const start=Date.now();
+  await run(start,404);
+  assert.notEqual(item.availabilityAuditStatus,'confirmed-unavailable');
+  await run(start+12*60*60*1000,403);
+  assert.notEqual(item.availabilityAuditStatus,'confirmed-unavailable');
+  await run(start+24*60*60*1000,410);
+  assert.notEqual(item.availabilityAuditStatus,'confirmed-unavailable');
+  await run(start+36*60*60*1000,410);
+  assert.equal(item.availabilityAuditStatus,'confirmed-unavailable');
+  await run(start+48*60*60*1000,206);
+  // A 206 with unknown MIME is not a trusted recovery; positive video is.
+  assert.equal(item.availabilityAuditStatus,'confirmed-unavailable');
+  await auditRejectedSourceLinks([item], records, {now:start+60*60*60*1000,request:async()=>video(),maxRequests:10,canContinue:()=>true});
+  assert.equal(item.availabilityAuditStatus,undefined);
 });

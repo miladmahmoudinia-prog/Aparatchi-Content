@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import { sourceAvailabilitySignature, applyAvailability, applySourceAvailability } from './title-availability.mjs';
+import { sourceAvailabilitySignature, applyAvailability, applySourceAvailability, auditTitleAvailability } from './title-availability.mjs';
 import { pathToFileURL } from 'node:url';
 
 const DAY = 86400000;
@@ -280,6 +280,20 @@ export async function inspect(item, deadline, request = makeLimiter({ deadline }
   return 'absent';
 }
 
+// When the upstream metadata endpoints reject a request, independently verify
+// the actual ordinary URLs exposed by the app. A 403, timeout or unknown
+// alternative still cannot count as deletion. Two all-dead rounds are required.
+export async function auditRejectedSourceLinks(items, records, { now, request, maxRequests, canContinue }) {
+  return auditTitleAvailability(items, records, {
+    now, limit: 32, maxRequests, linksPerTitle: 16, partialRetryMs: 0, canContinue,
+    probe: async url => {
+      if (!canContinue()) return 'unknown';
+      try { return await mediaStatus(request, url); }
+      catch { return 'unknown'; }
+    },
+  });
+}
+
 export async function audit(item, deadline, request) {
   return (await inspect(item, deadline, request)) === 'absent';
 }
@@ -299,14 +313,23 @@ export async function run({
   try { state = JSON.parse(await fs.readFile(file)); }
   catch (e) { if (e.code !== 'ENOENT') throw e; state = {}; }
   state.seen ||= {}; state.suspect ||= {}; state.hidden ||= []; state.confirmed ||= {}; state.partial ||= {};
+  const syncStateFile = 'sync-state.json';
+  let syncState;
+  try { syncState = JSON.parse(await fs.readFile(syncStateFile, 'utf8')); }
+  catch (e) { if (e.code !== 'ENOENT') throw e; syncState = {}; }
+  syncState.titleAvailabilityAudit ||= {};
+  const directRecords = syncState.titleAvailabilityAudit;
+  const directReserve = Math.min(220, Math.floor(maxRequests / 4));
+  const sourceMaxRequests = maxRequests - directReserve;
   const deadline = now + durationMs;
+  const sourceDeadline = deadline - Math.min(90_000, Math.floor(durationMs / 4));
   const limiter = makeLimiter({ deadline, maxRequests, delayMs });
   const items = catalog.items.filter(i => ['movie', 'series'].includes(i.type));
   const publicIndex = JSON.parse(await fs.readFile('catalog-index.json', 'utf8'));
   const visible = new Set(publicIndex.items.map(keyFor));
   const eligible = items.filter(i => stored(i).length && !/--operator$/i.test(i.id) &&
     !/^operator(?:-|$)/i.test(i.contentVariant || '') &&
-    (visible.has(keyFor(i)) || i.sourceAvailabilityStatus === 'confirmed-unavailable' || state.confirmed[keyFor(i)]));
+    (visible.has(keyFor(i)) || i.sourceAvailabilityStatus === 'confirmed-unavailable' || i.availabilityAuditStatus === 'confirmed-unavailable' || state.confirmed[keyFor(i)] || directRecords[keyFor(i)]?.hidden));
   const byAge = (a, b) => (state.seen[keyFor(a)] || 0) - (state.seen[keyFor(b)] || 0);
   const ordered = [...eligible].sort(byAge);
   const due = ordered.filter(i => state.suspect[keyFor(i)]?.first <= now - DAY);
@@ -318,12 +341,12 @@ export async function run({
   const results = [];
   let cursor = 0;
   await Promise.all(Array.from({ length: workers }, async () => {
-    while (cursor < batch.length && Date.now() < deadline && !limiter.limited && limiter.requests < maxRequests) {
+    while (cursor < batch.length && Date.now() < sourceDeadline && !limiter.limited && limiter.requests < sourceMaxRequests) {
       const item = batch[cursor++], key = keyFor(item);
       let outcome = 'unknown', reason;
       const progress = state.partial[key] || {};
       try {
-        outcome = await inspect(item, deadline, limiter.request, progress);
+        outcome = await inspect(item, sourceDeadline, limiter.request, progress);
         delete state.partial[key];
       } catch (error) {
         // Only publish fixed diagnostic categories, never exception strings
@@ -341,13 +364,22 @@ export async function run({
       results.push({ item, key, outcome, reason });
     }
   }));
+  // Reserve a separate, bounded direct-link lane for upstream-unknown titles.
+  // Never downgrade entries for which the source supplied an ordinary link.
+  const directCandidates = results.filter(x => ['unknown', 'partial'].includes(x.outcome)).map(x => x.item);
+  const directBudget = Math.max(0, Math.min(directReserve, maxRequests - limiter.requests));
+  const directCanContinue = () => Date.now() < deadline && !limiter.limited && limiter.requests < maxRequests;
+  const directBefore = new Map(directCandidates.map(i => [keyFor(i), i.availabilityAuditStatus]));
+  const directReport = directBudget && directCanContinue()
+    ? await auditRejectedSourceLinks(directCandidates, directRecords, { now, request: limiter.request, maxRequests: directBudget, canContinue: directCanContinue })
+    : null;
   const positiveSource = results.some(x => x.outcome === 'healthy' || x.outcome === 'offered');
   const report = { startedAt: new Date(now).toISOString(), candidates: eligible.length, checked: results.length,
     requests: limiter.requests, throttled: limiter.limited, healthy: 0, storedHealthy: 0, offered: 0, unknown: 0, absent: 0, partial: 0,
     iranianSeries: { candidates: iranian.length, checked: 0, outcomes: {}, samples: [] },
-    inconclusiveReasons: {},
+    inconclusiveReasons: {}, directLinkFallback: directReport,
     corroboratedSource: positiveSource, suspects: 0, hidden: [], restored: [] };
-  let changed = false;
+  let changed = directCandidates.some(i => directBefore.get(keyFor(i)) !== i.availabilityAuditStatus);
   for (const { item, key, outcome, reason } of results) {
     report[outcome]++;
     if (reason) report.inconclusiveReasons[reason] = (report.inconclusiveReasons[reason] || 0) + 1;
@@ -397,16 +429,18 @@ export async function run({
   report.confirmedUnavailable = Object.keys(state.confirmed).length;
   report.finishedAt = new Date().toISOString();
   const before = items.filter(i => i.sourceAvailabilityStatus === 'confirmed-unavailable').length;
-  applyAvailability(items, {});
-  applySourceAvailability(items, state);
+  applyAvailability(items, directRecords);
+  applySourceAvailability(items, state, directRecords);
   if (items.filter(i => i.sourceAvailabilityStatus === 'confirmed-unavailable').length !== before) changed = true;
   if (changed) {
     catalog.updatedAt = report.finishedAt;
     await fs.writeFile('catalog.json', JSON.stringify(catalog) + '\n');
   }
+  await fs.writeFile(syncStateFile, JSON.stringify(syncState, null, 2) + '\n');
   await fs.writeFile(file, JSON.stringify(state, null, 2) + '\n');
   await fs.writeFile('availability-report.json', JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report));
   return report;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await run();
+
