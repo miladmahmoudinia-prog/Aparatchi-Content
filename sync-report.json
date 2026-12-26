@@ -1,26 +1,26 @@
 {
-  "startedAt": "2026-12-26T10:54:38.609Z",
-  "runTimeLimitMinutes": 30,
-  "runDeadlineAt": "2026-12-26T11:24:37.001Z",
+  "startedAt": "2026-12-26T16:57:32.624Z",
+  "runTimeLimitMinutes": 28,
+  "runDeadlineAt": "2026-12-26T17:25:30.397Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 1750890,
+  "remainingRunMsAtFinish": 1233925,
   "imageMirroringSkipped": true,
   "originalCount": 9163,
-  "finalCount": 9163,
-  "requestedSyncMode": "ARTWORK",
-  "effectiveSyncMode": "ARTWORK",
-  "archiveMovieKnownSkipped": 0,
-  "archiveSeriesKnownSkipped": 0,
-  "archiveSeriesDiscoveryVisited": 0,
-  "archiveSeriesDiscoveryPartial": 0,
-  "archiveCompletionVisited": 0,
-  "archiveCompletionEpisodesAdded": 0,
-  "archiveCompletionFinished": 0,
-  "archiveCompletionNewlyPublished": 0,
-  "archiveCompletionDue": 0,
+  "finalCount": 9181,
+  "requestedSyncMode": "ARCHIVE",
+  "effectiveSyncMode": "ARCHIVE",
+  "archiveMovieKnownSkipped": 720,
+  "archiveSeriesKnownSkipped": 2,
+  "archiveSeriesDiscoveryVisited": 17,
+  "archiveSeriesDiscoveryPartial": 6,
+  "archiveCompletionVisited": 13,
+  "archiveCompletionEpisodesAdded": 180,
+  "archiveCompletionFinished": 6,
+  "archiveCompletionNewlyPublished": 6,
+  "archiveCompletionDue": 105,
   "backfillQueueTotal": 144,
-  "backfillBacklogRemaining": 144,
+  "backfillBacklogRemaining": 145,
   "backfillBlockedTotal": 11,
   "backfillActiveSeries": null,
   "backfillSeriesCompletedThisRun": [],
@@ -49,24 +49,40 @@
   "recentSeriesNewCandidates": 0,
   "recentSeriesProcessed": 0,
   "recentSeriesDeferredByArchiveQueue": 0,
-  "affiliateRequestScopes": {},
-  "skippedByScopedBudget": 0,
-  "moviePagesProcessed": 0,
+  "affiliateRequestScopes": {
+    "archive-movies": {
+      "limit": 140,
+      "used": 0,
+      "exhausted": false
+    },
+    "archive-series": {
+      "limit": 120,
+      "used": 120,
+      "exhausted": true
+    },
+    "archive-completion": {
+      "limit": 180,
+      "used": 180,
+      "exhausted": true
+    }
+  },
+  "skippedByScopedBudget": 2,
+  "moviePagesProcessed": 20,
   "movieTitlesProcessed": 0,
-  "seriesPagesProcessed": 0,
-  "seriesTitlesProcessed": 0,
+  "seriesPagesProcessed": 1,
+  "seriesTitlesProcessed": 17,
   "airingSeriesCandidates": 0,
   "airingSeriesChecked": 0,
   "airingSeriesUpdated": 0,
   "incompleteSeriesCandidates": 0,
   "incompleteSeriesRepaired": 0,
   "incompleteSeriesStillMissing": 0,
-  "seriesHiddenUntilComplete": 0,
-  "seriesPublishedAfterCompletion": 0,
+  "seriesHiddenUntilComplete": 13,
+  "seriesPublishedAfterCompletion": 17,
   "airingSeriesKeptPublished": 0,
   "seriesAwaitingArchiveAudit": 0,
   "iranianSeriesProcessed": 0,
-  "episodesProcessed": 0,
+  "episodesProcessed": 302,
   "iranianSeriesPagesProcessed": 0,
   "iranianSeriesCandidates": 0,
   "iranianSeriesAddedOrUpdated": 0,
@@ -86,8 +102,1145 @@
   "iranianSeriesDiagnostics": [],
   "iranianLinkProbeDiagnostics": [],
   "operatorDiagnostics": [],
-  "seriesEpisodeDiagnostics": [],
+  "seriesEpisodeDiagnostics": [
+    {
+      "seriesId": "f2be4270-c015-11ef-b8d1-87e09bfc3219",
+      "title": "ورود به هانیانگ",
+      "source": "backfill",
+      "discoveredEpisodeCount": 16,
+      "catalogEpisodeCount": 10,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 11
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 12
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 13
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 14
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 15
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 16
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "c4969d00-e5f2-11ef-8710-053b14182025",
+      "title": "سلول ۲۱۱",
+      "source": "backfill",
+      "discoveredEpisodeCount": 6,
+      "catalogEpisodeCount": 6,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "f9369370-e59e-11ef-b696-05c778f51c9d",
+      "title": "آشوبگر",
+      "source": "backfill",
+      "discoveredEpisodeCount": 5,
+      "catalogEpisodeCount": 5,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "d20e5e00-c520-11ef-8a7c-95f471df1fec",
+      "title": "جنگ ستارگان: خدمه اسکلت",
+      "source": "backfill",
+      "discoveredEpisodeCount": 7,
+      "catalogEpisodeCount": 7,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "afb11080-a205-11ef-b42f-332e8cff75f0",
+      "title": "حمله به بانک مرکزی",
+      "source": "backfill",
+      "discoveredEpisodeCount": 5,
+      "catalogEpisodeCount": 5,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "a4a972e0-7d23-11ef-a1b0-8fc91dd45809",
+      "title": "قاضی جهنمی",
+      "source": "backfill",
+      "discoveredEpisodeCount": 14,
+      "catalogEpisodeCount": 10,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 11
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 12
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 13
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 14
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "54da7460-e5a8-11ef-84d1-733ac3398d06",
+      "title": "قتل های اوره",
+      "source": "backfill",
+      "discoveredEpisodeCount": 5,
+      "catalogEpisodeCount": 5,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "d4804700-db15-11ef-a191-fd0540b2230c",
+      "title": "توله‌های بوونی",
+      "source": "backfill",
+      "discoveredEpisodeCount": 53,
+      "catalogEpisodeCount": 10,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 11
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 12
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 13
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 14
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 15
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 16
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 17
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 18
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 19
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 20
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 21
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 22
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 23
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 24
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 25
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 26
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 27
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 28
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 29
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 30
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 31
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 32
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 33
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 34
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 35
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 36
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 37
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 38
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 39
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 40
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 41
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 42
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 43
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 44
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 45
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 46
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 47
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 48
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 49
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 50
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 51
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 52
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "517121d0-e1e9-11ef-8641-2572a6804766",
+      "title": "بانو آستین",
+      "source": "backfill",
+      "discoveredEpisodeCount": 4,
+      "catalogEpisodeCount": 4,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "9a593cb0-af94-11ef-8adf-95b130e193dc",
+      "title": "افسانه بانو اوک",
+      "source": "backfill",
+      "discoveredEpisodeCount": 16,
+      "catalogEpisodeCount": 10,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 11
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 12
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 13
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 14
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 15
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 16
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "e1483ed0-afb2-11ee-b293-e7d32c0cf623",
+      "title": "کاسلوانیا: شبانه",
+      "source": "backfill",
+      "discoveredEpisodeCount": 16,
+      "catalogEpisodeCount": 10,
+      "missing": [
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 6
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 7
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 8
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "27ddb330-e235-11ef-997e-ef9ab384eaf0",
+      "title": "یک رسوایی بسیار سلطنتی",
+      "source": "backfill",
+      "discoveredEpisodeCount": 3,
+      "catalogEpisodeCount": 3,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "702b0420-e1e9-11ef-a310-1b7bef752aec",
+      "title": "در آن سوی دنیا",
+      "source": "backfill",
+      "discoveredEpisodeCount": 6,
+      "catalogEpisodeCount": 6,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "aa759990-aa2d-11ef-b087-b360acb052ea",
+      "title": "شورش در توکیو",
+      "source": "backfill",
+      "discoveredEpisodeCount": 6,
+      "catalogEpisodeCount": 6,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "982f8800-a7fd-11ed-ac14-ed2bab5bdf99",
+      "title": "دختر برفی",
+      "source": "backfill",
+      "discoveredEpisodeCount": 12,
+      "catalogEpisodeCount": 10,
+      "missing": [
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 6
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "65c35320-de0f-11ef-8382-3f7d8e774df2",
+      "title": "حفاظت",
+      "source": "backfill",
+      "discoveredEpisodeCount": 6,
+      "catalogEpisodeCount": 6,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "bd931460-cf42-11ef-8fa6-a5fd4a4abecd",
+      "title": "آمریکای نخستین",
+      "source": "backfill",
+      "discoveredEpisodeCount": 6,
+      "catalogEpisodeCount": 6,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "17368fc0-c3b4-11ef-832f-55f3675d6fe0",
+      "title": "این زن کیست؟",
+      "source": "backfill",
+      "discoveredEpisodeCount": 12,
+      "catalogEpisodeCount": 1,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 2
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 6
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 7
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 8
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 9
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 10
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 11
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 12
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "982f8800-a7fd-11ed-ac14-ed2bab5bdf99",
+      "title": "دختر برفی",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 12,
+      "catalogEpisodeCount": 12,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "a4a972e0-7d23-11ef-a1b0-8fc91dd45809",
+      "title": "قاضی جهنمی",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 14,
+      "catalogEpisodeCount": 14,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "e1483ed0-afb2-11ee-b293-e7d32c0cf623",
+      "title": "کاسلوانیا: شبانه",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 16,
+      "catalogEpisodeCount": 16,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "9a593cb0-af94-11ef-8adf-95b130e193dc",
+      "title": "افسانه بانو اوک",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 16,
+      "catalogEpisodeCount": 16,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "f2be4270-c015-11ef-b8d1-87e09bfc3219",
+      "title": "ورود به هانیانگ",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 16,
+      "catalogEpisodeCount": 16,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "17368fc0-c3b4-11ef-832f-55f3675d6fe0",
+      "title": "این زن کیست؟",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 12,
+      "catalogEpisodeCount": 12,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "d4804700-db15-11ef-a191-fd0540b2230c",
+      "title": "توله‌های بوونی",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 53,
+      "catalogEpisodeCount": 34,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 35
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 36
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 37
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 38
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 39
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 40
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 41
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 42
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 43
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 44
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 45
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 46
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 47
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 48
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 49
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 50
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 51
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 52
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "6f632250-e61f-11f0-838b-6f95efda9909",
+      "title": "هاپوهای ماجراجو",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 55,
+      "catalogEpisodeCount": 49,
+      "missing": [
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 25
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 26
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 27
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 28
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 29
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 30
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "6b5519f0-513a-11ed-97e8-cf8cffcb6a7a",
+      "title": "دنیای مالکوم",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 68,
+      "catalogEpisodeCount": 58,
+      "missing": [
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 13
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 14
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 15
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 16
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 17
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 18
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 19
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 20
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 21
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 22
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "de962750-1d37-11ed-9203-97da6d39fa29",
+      "title": "خانه پرسروصدا",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 97,
+      "catalogEpisodeCount": 84,
+      "missing": [
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 49
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 1
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 2
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 6
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 7
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 8
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 9
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 10
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 11
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 12
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "33ad0b20-71e8-11ec-8e7f-bb184f067976",
+      "title": "حمله به تایتان",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 73,
+      "catalogEpisodeCount": 58,
+      "missing": [
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 22
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 17
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 18
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 19
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 20
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 21
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 22
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 23
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 24
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 25
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 26
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 27
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 28
+        },
+        {
+          "seasonNumber": 5,
+          "episodeNumber": 1
+        },
+        {
+          "seasonNumber": 5,
+          "episodeNumber": 2
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "eca82a40-d036-11ec-8127-b34e38ffd190",
+      "title": "این ما هستیم",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 99,
+      "catalogEpisodeCount": 84,
+      "missing": [
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 13
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 14
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 15
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 16
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 17
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 18
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 1
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 2
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 6
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 7
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 8
+        },
+        {
+          "seasonNumber": 4,
+          "episodeNumber": 9
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "d7a3e1a0-463b-11ee-aaf5-95e996002673",
+      "title": "وردست",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 102,
+      "catalogEpisodeCount": 61,
+      "missing": [
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 10
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 11
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 12
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 13
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 14
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 15
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 16
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 17
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 18
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 19
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 20
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 21
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 22
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 23
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 24
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 25
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 26
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 27
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 28
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 1
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 2
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 6
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 7
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 8
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 9
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 10
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 11
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 12
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 13
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 14
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 15
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 16
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 17
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 18
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 19
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 20
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 21
+        },
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 22
+        }
+      ],
+      "rejectedEpisodes": []
+    }
+  ],
   "catalogEpisodeGapDiagnostics": [
+    {
+      "seriesId": "d7a3e1a0-463b-11ee-aaf5-95e996002673",
+      "title": "وردست",
+      "missing": [],
+      "pendingEpisodeCount": 41,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "eca82a40-d036-11ec-8127-b34e38ffd190",
+      "title": "این ما هستیم",
+      "missing": [],
+      "pendingEpisodeCount": 15,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "33ad0b20-71e8-11ec-8e7f-bb184f067976",
+      "title": "حمله به تایتان",
+      "missing": [],
+      "pendingEpisodeCount": 15,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "de962750-1d37-11ed-9203-97da6d39fa29",
+      "title": "خانه پرسروصدا",
+      "missing": [],
+      "pendingEpisodeCount": 13,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": true
+    },
+    {
+      "seriesId": "6b5519f0-513a-11ed-97e8-cf8cffcb6a7a",
+      "title": "دنیای مالکوم",
+      "missing": [],
+      "pendingEpisodeCount": 10,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "6f632250-e61f-11f0-838b-6f95efda9909",
+      "title": "هاپوهای ماجراجو",
+      "missing": [],
+      "pendingEpisodeCount": 6,
+      "publicationStatus": "published",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "d4804700-db15-11ef-a191-fd0540b2230c",
+      "title": "توله‌های بوونی",
+      "missing": [],
+      "pendingEpisodeCount": 18,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
     {
       "seriesId": "4be89060-56c9-11ee-8f5e-070d74e1ab96",
       "title": "گرن هتل",
@@ -203,7 +1356,7 @@
       "pendingEpisodeCount": 13,
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
-      "isAiring": false
+      "isAiring": true
     },
     {
       "seriesId": "4fb5b7e0-f8e5-11ef-8171-a373f1772b46",
@@ -477,60 +1630,6 @@
       "missing": [],
       "pendingEpisodeCount": 45,
       "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "d7a3e1a0-463b-11ee-aaf5-95e996002673",
-      "title": "وردست",
-      "missing": [],
-      "pendingEpisodeCount": 42,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "eca82a40-d036-11ec-8127-b34e38ffd190",
-      "title": "این ما هستیم",
-      "missing": [],
-      "pendingEpisodeCount": 39,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "33ad0b20-71e8-11ec-8e7f-bb184f067976",
-      "title": "حمله به تایتان",
-      "missing": [],
-      "pendingEpisodeCount": 39,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "de962750-1d37-11ed-9203-97da6d39fa29",
-      "title": "خانه پرسروصدا",
-      "missing": [],
-      "pendingEpisodeCount": 37,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": true
-    },
-    {
-      "seriesId": "6b5519f0-513a-11ed-97e8-cf8cffcb6a7a",
-      "title": "دنیای مالکوم",
-      "missing": [],
-      "pendingEpisodeCount": 34,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "6f632250-e61f-11f0-838b-6f95efda9909",
-      "title": "هاپوهای ماجراجو",
-      "missing": [],
-      "pendingEpisodeCount": 30,
-      "publicationStatus": "published",
       "archiveAuditStatus": "checked",
       "isAiring": false
     },
@@ -1011,16 +2110,16 @@
       "isAiring": true
     }
   ],
-  "episodesDiscovered": 0,
-  "episodeGroupsAdded": 0,
-  "episodeArtworkCandidates": 881,
-  "episodeArtworkSeriesChecked": 40,
+  "episodesDiscovered": 831,
+  "episodeGroupsAdded": 300,
+  "episodeArtworkCandidates": 0,
+  "episodeArtworkSeriesChecked": 0,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
   "episodesRejectedNoLinks": 0,
   "moviesAddedOrUpdated": 0,
-  "seriesAddedOrUpdated": 0,
-  "affiliateRequests": 0,
+  "seriesAddedOrUpdated": 31,
+  "affiliateRequests": 300,
   "affiliateCacheHits": 0,
   "affiliateNotFound": 0,
   "rateLimitHits": 0,
@@ -1028,9 +2127,9 @@
   "skippedByBudget": 0,
   "imagesMirrored": 0,
   "imageMirrorErrors": 0,
-  "episodeFramesGenerated": 90,
+  "episodeFramesGenerated": 0,
   "episodeFrameErrors": 0,
-  "seriesKeptVisibleDuringBackfill": 0,
+  "seriesKeptVisibleDuringBackfill": 1,
   "seriesRestoredByMonotonicGuard": 3,
   "peopleEnrichmentCandidates": 0,
   "peopleEnrichmentProcessed": 0,
@@ -1041,7 +2140,7 @@
   "peopleEnrichmentFromTmdb": 0,
   "peopleEnrichmentFromImdb": 0,
   "peopleAdded": 0,
-  "tmdbRequests": 124,
+  "tmdbRequests": 0,
   "imdbRequests": 0,
   "mediaRepairCandidates": 0,
   "mediaRepairChecked": 0,
@@ -1055,97 +2154,100 @@
   "mediaHealthUnknown": 0,
   "mediaHealthRecovered": 0,
   "removedWithoutFreeLinks": 0,
-  "errors": [
+  "errors": [],
+  "errorsTruncated": 0,
+  "apiRequests": 653,
+  "archiveDiscovered": [
     {
-      "scope": "tmdb-episode-still-d5e71eb0-244d-11ec-aed6-b3da75b9ff36-5-8",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/71446/season/5/episode/8?language=en-US"
+      "id": "c4969d00-e5f2-11ef-8710-053b14182025",
+      "type": "series",
+      "name": "Celda 211"
     },
     {
-      "scope": "tmdb-episode-still-d5e71eb0-244d-11ec-aed6-b3da75b9ff36-5-7",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/71446/season/5/episode/7?language=en-US"
+      "id": "f9369370-e59e-11ef-b696-05c778f51c9d",
+      "type": "series",
+      "name": "The Hooligan"
     },
     {
-      "scope": "tmdb-episode-still-d5e71eb0-244d-11ec-aed6-b3da75b9ff36-5-6",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/71446/season/5/episode/6?language=en-US"
+      "id": "d20e5e00-c520-11ef-8a7c-95f471df1fec",
+      "type": "series",
+      "name": "Star Wars: Skeleton Crew"
     },
     {
-      "scope": "tmdb-episode-still-d5e71eb0-244d-11ec-aed6-b3da75b9ff36-5-5",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/71446/season/5/episode/5?language=en-US"
+      "id": "afb11080-a205-11ef-b42f-332e8cff75f0",
+      "type": "series",
+      "name": "Asalto al Banco Central"
     },
     {
-      "scope": "tmdb-episode-still-d5e71eb0-244d-11ec-aed6-b3da75b9ff36-5-4",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/71446/season/5/episode/4?language=en-US"
+      "id": "54da7460-e5a8-11ef-84d1-733ac3398d06",
+      "type": "series",
+      "name": "Åremorden"
     },
     {
-      "scope": "tmdb-episode-still-d5e71eb0-244d-11ec-aed6-b3da75b9ff36-5-3",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/71446/season/5/episode/3?language=en-US"
+      "id": "517121d0-e1e9-11ef-8641-2572a6804766",
+      "type": "series",
+      "name": "Miss Austen"
     },
     {
-      "scope": "tmdb-episode-still-d5e71eb0-244d-11ec-aed6-b3da75b9ff36-5-2",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/71446/season/5/episode/2?language=en-US"
+      "id": "27ddb330-e235-11ef-997e-ef9ab384eaf0",
+      "type": "series",
+      "name": "A Very Royal Scandal"
     },
     {
-      "scope": "tmdb-episode-still-d5e71eb0-244d-11ec-aed6-b3da75b9ff36-5-1",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/71446/season/5/episode/1?language=en-US"
+      "id": "702b0420-e1e9-11ef-a310-1b7bef752aec",
+      "type": "series",
+      "name": "Out There"
     },
     {
-      "scope": "tmdb-episode-still-d5e71eb0-244d-11ec-aed6-b3da75b9ff36-4-8",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/71446/season/4/episode/8?language=en-US"
+      "id": "aa759990-aa2d-11ef-b087-b360acb052ea",
+      "type": "series",
+      "name": "Tokyo Override"
     },
     {
-      "scope": "tmdb-episode-still-d5e71eb0-244d-11ec-aed6-b3da75b9ff36-4-7",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/71446/season/4/episode/7?language=en-US"
+      "id": "65c35320-de0f-11ef-8382-3f7d8e774df2",
+      "type": "series",
+      "name": "Protection"
     },
     {
-      "scope": "tmdb-episode-still-d5e71eb0-244d-11ec-aed6-b3da75b9ff36-4-6",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/71446/season/4/episode/6?language=en-US"
+      "id": "bd931460-cf42-11ef-8fa6-a5fd4a4abecd",
+      "type": "series",
+      "name": "American Primeval"
     },
     {
-      "scope": "tmdb-episode-still-d5e71eb0-244d-11ec-aed6-b3da75b9ff36-4-5",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/71446/season/4/episode/5?language=en-US"
+      "id": "982f8800-a7fd-11ed-ac14-ed2bab5bdf99",
+      "type": "series",
+      "name": "The Snow Girl"
     },
     {
-      "scope": "tmdb-episode-still-d5e71eb0-244d-11ec-aed6-b3da75b9ff36-4-4",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/71446/season/4/episode/4?language=en-US"
+      "id": "a4a972e0-7d23-11ef-a1b0-8fc91dd45809",
+      "type": "series",
+      "name": "The Judge from Hell"
     },
     {
-      "scope": "tmdb-episode-still-d5e71eb0-244d-11ec-aed6-b3da75b9ff36-4-3",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/71446/season/4/episode/3?language=en-US"
+      "id": "e1483ed0-afb2-11ee-b293-e7d32c0cf623",
+      "type": "series",
+      "name": "Castlevania: Nocturne"
     },
     {
-      "scope": "tmdb-episode-still-d5e71eb0-244d-11ec-aed6-b3da75b9ff36-4-2",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/71446/season/4/episode/2?language=en-US"
+      "id": "9a593cb0-af94-11ef-8adf-95b130e193dc",
+      "type": "series",
+      "name": "The Tale of Lady Ok"
     },
     {
-      "scope": "tmdb-episode-still-d5e71eb0-244d-11ec-aed6-b3da75b9ff36-4-1",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/71446/season/4/episode/1?language=en-US"
+      "id": "f2be4270-c015-11ef-b8d1-87e09bfc3219",
+      "type": "series",
+      "name": "Check-in Hanyang"
     },
     {
-      "scope": "episode-artwork-dc3a0d60-0101-11f1-b9a6-6f04946d7a2d",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/dc3a0d60-0101-11f1-b9a6-6f04946d7a2d?affiliate=1"
+      "id": "17368fc0-c3b4-11ef-832f-55f3675d6fe0",
+      "type": "series",
+      "name": "Who Is She"
     },
     {
-      "scope": "episode-artwork-99ec1bf0-4afa-11ee-87f8-9f43ad598dd2",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/99ec1bf0-4afa-11ee-87f8-9f43ad598dd2?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-32f81f50-0102-11f1-aa9c-f53479da8bb9",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/32f81f50-0102-11f1-aa9c-f53479da8bb9?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-3ad3f3d0-32cc-11f1-a6de-8ddbe07af1e2",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/3ad3f3d0-32cc-11f1-a6de-8ddbe07af1e2?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-3288bc50-5162-11ef-a04d-a1c7a65b1295",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/3288bc50-5162-11ef-a04d-a1c7a65b1295?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-067ceea0-0103-11f1-9674-21875c688606",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/067ceea0-0103-11f1-9674-21875c688606?affiliate=1"
+      "id": "d4804700-db15-11ef-a191-fd0540b2230c",
+      "type": "series",
+      "name": "Boonie Cubs"
     }
   ],
-  "errorsTruncated": 0,
-  "apiRequests": 164,
-  "finishedAt": "2026-12-26T10:55:26.111Z"
+  "finishedAt": "2026-12-26T17:04:56.472Z"
 }
