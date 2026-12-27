@@ -2,13 +2,6 @@ name: Audit unavailable movies and series
 on:
   schedule:
     - cron: '42 0,6,12,18 * * *'
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/audit-unavailable.mjs'
-      - 'scripts/title-availability.mjs'
-      - 'scripts/tests/audit-unavailable.test.mjs'
-      - '.github/workflows/audit-title-availability.yml'
   workflow_dispatch:
 permissions:
   contents: write
