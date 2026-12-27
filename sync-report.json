@@ -1,26 +1,26 @@
 {
-  "startedAt": "2026-12-27T20:31:42.181Z",
-  "runTimeLimitMinutes": 30,
-  "runDeadlineAt": "2026-12-27T21:01:39.567Z",
+  "startedAt": "2026-12-27T23:09:35.829Z",
+  "runTimeLimitMinutes": 28,
+  "runDeadlineAt": "2026-12-27T23:37:33.901Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 1754103,
+  "remainingRunMsAtFinish": 1230549,
   "imageMirroringSkipped": true,
   "originalCount": 9249,
-  "finalCount": 9249,
-  "requestedSyncMode": "ARTWORK",
-  "effectiveSyncMode": "ARTWORK",
-  "archiveMovieKnownSkipped": 0,
-  "archiveSeriesKnownSkipped": 0,
-  "archiveSeriesDiscoveryVisited": 0,
-  "archiveSeriesDiscoveryPartial": 0,
-  "archiveCompletionVisited": 0,
-  "archiveCompletionEpisodesAdded": 0,
-  "archiveCompletionFinished": 0,
-  "archiveCompletionNewlyPublished": 0,
-  "archiveCompletionDue": 0,
+  "finalCount": 9265,
+  "requestedSyncMode": "ARCHIVE",
+  "effectiveSyncMode": "ARCHIVE",
+  "archiveMovieKnownSkipped": 720,
+  "archiveSeriesKnownSkipped": 2,
+  "archiveSeriesDiscoveryVisited": 15,
+  "archiveSeriesDiscoveryPartial": 5,
+  "archiveCompletionVisited": 60,
+  "archiveCompletionEpisodesAdded": 87,
+  "archiveCompletionFinished": 12,
+  "archiveCompletionNewlyPublished": 8,
+  "archiveCompletionDue": 117,
   "backfillQueueTotal": 157,
-  "backfillBacklogRemaining": 157,
+  "backfillBacklogRemaining": 155,
   "backfillBlockedTotal": 11,
   "backfillActiveSeries": null,
   "backfillSeriesCompletedThisRun": [],
@@ -49,24 +49,40 @@
   "recentSeriesNewCandidates": 0,
   "recentSeriesProcessed": 0,
   "recentSeriesDeferredByArchiveQueue": 0,
-  "affiliateRequestScopes": {},
-  "skippedByScopedBudget": 0,
-  "moviePagesProcessed": 0,
+  "affiliateRequestScopes": {
+    "archive-movies": {
+      "limit": 140,
+      "used": 0,
+      "exhausted": false
+    },
+    "archive-series": {
+      "limit": 120,
+      "used": 120,
+      "exhausted": true
+    },
+    "archive-completion": {
+      "limit": 180,
+      "used": 112,
+      "exhausted": false
+    }
+  },
+  "skippedByScopedBudget": 1,
+  "moviePagesProcessed": 20,
   "movieTitlesProcessed": 0,
   "seriesPagesProcessed": 0,
-  "seriesTitlesProcessed": 0,
+  "seriesTitlesProcessed": 15,
   "airingSeriesCandidates": 0,
   "airingSeriesChecked": 0,
   "airingSeriesUpdated": 0,
   "incompleteSeriesCandidates": 0,
   "incompleteSeriesRepaired": 0,
   "incompleteSeriesStillMissing": 0,
-  "seriesHiddenUntilComplete": 0,
-  "seriesPublishedAfterCompletion": 0,
+  "seriesHiddenUntilComplete": 11,
+  "seriesPublishedAfterCompletion": 18,
   "airingSeriesKeptPublished": 0,
   "seriesAwaitingArchiveAudit": 0,
   "iranianSeriesProcessed": 0,
-  "episodesProcessed": 0,
+  "episodesProcessed": 233,
   "iranianSeriesPagesProcessed": 0,
   "iranianSeriesCandidates": 0,
   "iranianSeriesAddedOrUpdated": 0,
@@ -86,8 +102,587 @@
   "iranianSeriesDiagnostics": [],
   "iranianLinkProbeDiagnostics": [],
   "operatorDiagnostics": [],
-  "seriesEpisodeDiagnostics": [],
+  "seriesEpisodeDiagnostics": [
+    {
+      "seriesId": "245f0d50-8e0c-11ef-948a-2d07ff988f1c",
+      "title": "صحنه‌های درهم تنیده",
+      "source": "backfill",
+      "discoveredEpisodeCount": 15,
+      "catalogEpisodeCount": 10,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 11
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 12
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 13
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 14
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 15
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "c70c4180-94b4-11ef-99ae-71ced29676f4",
+      "title": "مثل یک اژدها: یاکوزا",
+      "source": "backfill",
+      "discoveredEpisodeCount": 6,
+      "catalogEpisodeCount": 6,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "c9c66ff0-8bb6-11ef-ae69-612dce5d0310",
+      "title": "مهاجم مقبره: افسانه لارا کرافت",
+      "source": "backfill",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "93636b20-a0f1-11ef-aca4-3b02b1e46de7",
+      "title": "سیتادل هانی بانی",
+      "source": "backfill",
+      "discoveredEpisodeCount": 6,
+      "catalogEpisodeCount": 6,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "5e630360-4143-11ec-89b5-5765513d0bce",
+      "title": "آرکین",
+      "source": "backfill",
+      "discoveredEpisodeCount": 18,
+      "catalogEpisodeCount": 10,
+      "missing": [
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 2
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 6
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 7
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 8
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 9
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "47b96ba0-1fe8-11ef-946e-9fca4602beb5",
+      "title": "اریک",
+      "source": "backfill",
+      "discoveredEpisodeCount": 6,
+      "catalogEpisodeCount": 6,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "556c10e0-8ad7-11ef-a151-3b1e825a4d8d",
+      "title": "قتل در یک شهر کوچک",
+      "source": "backfill",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "4a7d2bb0-afbc-11ef-88ab-a5d1a46d729a",
+      "title": "تا پایان انتقام",
+      "source": "backfill",
+      "discoveredEpisodeCount": 4,
+      "catalogEpisodeCount": 4,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "63c6f7f0-aa3b-11ef-8562-f50a3b753278",
+      "title": "رقبا",
+      "source": "backfill",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "67806d50-09b7-11ee-91ec-d5d35eb4ed1b",
+      "title": "براساس داستانی واقعی",
+      "source": "backfill",
+      "discoveredEpisodeCount": 16,
+      "catalogEpisodeCount": 10,
+      "missing": [
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 6
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 7
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 8
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "f2021910-9e97-11ef-9f12-efa3872930d8",
+      "title": "هیستری!",
+      "source": "backfill",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "b2f3b290-a7f1-11ef-8765-9f3e2b03144e",
+      "title": "قلمرو",
+      "source": "backfill",
+      "discoveredEpisodeCount": 6,
+      "catalogEpisodeCount": 6,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "a5070a80-8d99-11ef-a023-0f487a549029",
+      "title": "جونگ نیون:تولد ستاره",
+      "source": "backfill",
+      "discoveredEpisodeCount": 12,
+      "catalogEpisodeCount": 10,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 11
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 12
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "e472d9d0-ee78-11ec-880e-eb6f0638020b",
+      "title": "پیرمرد",
+      "source": "backfill",
+      "discoveredEpisodeCount": 15,
+      "catalogEpisodeCount": 10,
+      "missing": [
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 6
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 7
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 8
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "b48b5c60-86ea-11ef-89fa-81001e21581f",
+      "title": "لوترا",
+      "source": "backfill",
+      "discoveredEpisodeCount": 8,
+      "catalogEpisodeCount": 8,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "83b90a10-4b9d-11ec-a45d-1f59a67a26dd",
+      "title": "اهل جهنم",
+      "source": "backfill",
+      "discoveredEpisodeCount": 12,
+      "catalogEpisodeCount": 2,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 6
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 1
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 2
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 4
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 5
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 6
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "a5070a80-8d99-11ef-a023-0f487a549029",
+      "title": "جونگ نیون:تولد ستاره",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 12,
+      "catalogEpisodeCount": 12,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "e472d9d0-ee78-11ec-880e-eb6f0638020b",
+      "title": "پیرمرد",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 15,
+      "catalogEpisodeCount": 15,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "245f0d50-8e0c-11ef-948a-2d07ff988f1c",
+      "title": "صحنه‌های درهم تنیده",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 15,
+      "catalogEpisodeCount": 15,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "67806d50-09b7-11ee-91ec-d5d35eb4ed1b",
+      "title": "براساس داستانی واقعی",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 16,
+      "catalogEpisodeCount": 16,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "5e630360-4143-11ec-89b5-5765513d0bce",
+      "title": "آرکین",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 18,
+      "catalogEpisodeCount": 18,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "83b90a10-4b9d-11ec-a45d-1f59a67a26dd",
+      "title": "اهل جهنم",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 12,
+      "catalogEpisodeCount": 12,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "e03c4c00-0558-11eb-a37b-85e99d1ea2cc",
+      "title": "باب اسفنجی شلوار مکعبی",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 138,
+      "catalogEpisodeCount": 138,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "ef5ac720-5161-11ee-ab8a-6363f5b61116",
+      "title": "چوتا بیم",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 52,
+      "catalogEpisodeCount": 51,
+      "missing": [
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 26
+        }
+      ],
+      "rejectedEpisodes": [
+        {
+          "id": "990de450-5166-11ee-ab96-8782d9fa65e4",
+          "seasonNumber": 2,
+          "episodeNumber": 26,
+          "reason": "no-usable-links"
+        }
+      ]
+    },
+    {
+      "seriesId": "d37fbe40-6009-11ed-b713-8d57f0175080",
+      "title": "بلیز و ماشین های هیولایی",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 98,
+      "catalogEpisodeCount": 97,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "b6e14590-4171-11f1-b8ad-97209dbcf9e6",
+      "title": "اشرف رویا",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 47,
+      "catalogEpisodeCount": 47,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "38b00570-a0f3-11ef-8230-bfa0b1aaf051",
+      "title": "صلاح الدین: فاتح اورشلیم",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 47,
+      "catalogEpisodeCount": 47,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "d3ce8300-a2b7-11f0-b645-6b9f6facee48",
+      "title": "قهرمان ایکس شدن",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 24,
+      "catalogEpisodeCount": 23,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 4
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "8701e1d0-a5e8-11f1-bfe7-8dd13dc865c9",
+      "title": "قصه هایی از حومه",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 4,
+      "catalogEpisodeCount": 2,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 3
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 4
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "88b278b0-1c20-11eb-abc4-a7cb7417838e",
+      "title": "بتمن: مجموعه انیمیشنی",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 84,
+      "catalogEpisodeCount": 83,
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 15
+        }
+      ],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "41f10cf0-c0ac-11ed-89f6-67eb03123d9b",
+      "title": "اسم رمز: بچه‌های همسایه",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 97,
+      "catalogEpisodeCount": 94,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "b9b09b00-dac5-11ed-a9b1-d7d10ff1c5e2",
+      "title": "دکتر استون",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 84,
+      "catalogEpisodeCount": 84,
+      "missing": [],
+      "rejectedEpisodes": []
+    },
+    {
+      "seriesId": "6ea64180-5394-11ed-a110-bd6818753d57",
+      "title": "داینوفروز",
+      "source": "fast-backfill",
+      "discoveredEpisodeCount": 54,
+      "catalogEpisodeCount": 51,
+      "missing": [
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 5
+        }
+      ],
+      "rejectedEpisodes": []
+    }
+  ],
   "catalogEpisodeGapDiagnostics": [
+    {
+      "seriesId": "6ea64180-5394-11ed-a110-bd6818753d57",
+      "title": "داینوفروز",
+      "missing": [],
+      "pendingEpisodeCount": 1,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "41f10cf0-c0ac-11ed-89f6-67eb03123d9b",
+      "title": "اسم رمز: بچه‌های همسایه",
+      "missing": [
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 16
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 20
+        },
+        {
+          "seasonNumber": 2,
+          "episodeNumber": 22
+        }
+      ],
+      "pendingEpisodeCount": 0,
+      "publicationStatus": "published",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "88b278b0-1c20-11eb-abc4-a7cb7417838e",
+      "title": "بتمن: مجموعه انیمیشنی",
+      "missing": [],
+      "pendingEpisodeCount": 1,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "8701e1d0-a5e8-11f1-bfe7-8dd13dc865c9",
+      "title": "قصه هایی از حومه",
+      "missing": [],
+      "pendingEpisodeCount": 2,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "d3ce8300-a2b7-11f0-b645-6b9f6facee48",
+      "title": "قهرمان ایکس شدن",
+      "missing": [],
+      "pendingEpisodeCount": 1,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": true
+    },
+    {
+      "seriesId": "d37fbe40-6009-11ed-b713-8d57f0175080",
+      "title": "بلیز و ماشین های هیولایی",
+      "missing": [
+        {
+          "seasonNumber": 3,
+          "episodeNumber": 16
+        }
+      ],
+      "pendingEpisodeCount": 0,
+      "publicationStatus": "published",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "ef5ac720-5161-11ee-ab8a-6363f5b61116",
+      "title": "چوتا بیم",
+      "missing": [],
+      "pendingEpisodeCount": 1,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": true
+    },
+    {
+      "seriesId": "e03c4c00-0558-11eb-a37b-85e99d1ea2cc",
+      "title": "باب اسفنجی شلوار مکعبی",
+      "missing": [
+        {
+          "seasonNumber": 13,
+          "episodeNumber": 9
+        }
+      ],
+      "pendingEpisodeCount": 0,
+      "publicationStatus": "published",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
     {
       "seriesId": "003d0bb0-2edb-11ee-96d0-7ffb24edcb32",
       "title": "سایه باز",
@@ -530,128 +1125,6 @@
       "isAiring": true
     },
     {
-      "seriesId": "6ea64180-5394-11ed-a110-bd6818753d57",
-      "title": "داینوفروز",
-      "missing": [],
-      "pendingEpisodeCount": 1,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "b9b09b00-dac5-11ed-a9b1-d7d10ff1c5e2",
-      "title": "دکتر استون",
-      "missing": [],
-      "pendingEpisodeCount": 18,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "41f10cf0-c0ac-11ed-89f6-67eb03123d9b",
-      "title": "اسم رمز: بچه‌های همسایه",
-      "missing": [
-        {
-          "seasonNumber": 1,
-          "episodeNumber": 16
-        },
-        {
-          "seasonNumber": 2,
-          "episodeNumber": 20
-        },
-        {
-          "seasonNumber": 2,
-          "episodeNumber": 22
-        }
-      ],
-      "pendingEpisodeCount": 0,
-      "publicationStatus": "published",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "88b278b0-1c20-11eb-abc4-a7cb7417838e",
-      "title": "بتمن: مجموعه انیمیشنی",
-      "missing": [],
-      "pendingEpisodeCount": 1,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "8701e1d0-a5e8-11f1-bfe7-8dd13dc865c9",
-      "title": "قصه هایی از حومه",
-      "missing": [],
-      "pendingEpisodeCount": 2,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "d3ce8300-a2b7-11f0-b645-6b9f6facee48",
-      "title": "قهرمان ایکس شدن",
-      "missing": [],
-      "pendingEpisodeCount": 1,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": true
-    },
-    {
-      "seriesId": "38b00570-a0f3-11ef-8230-bfa0b1aaf051",
-      "title": "صلاح الدین: فاتح اورشلیم",
-      "missing": [],
-      "pendingEpisodeCount": 13,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "b6e14590-4171-11f1-b8ad-97209dbcf9e6",
-      "title": "اشرف رویا",
-      "missing": [],
-      "pendingEpisodeCount": 20,
-      "publicationStatus": "published",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
-      "seriesId": "d37fbe40-6009-11ed-b713-8d57f0175080",
-      "title": "بلیز و ماشین های هیولایی",
-      "missing": [
-        {
-          "seasonNumber": 3,
-          "episodeNumber": 16
-        }
-      ],
-      "pendingEpisodeCount": 0,
-      "publicationStatus": "published",
-      "archiveAuditStatus": "checked",
-      "isAiring": true
-    },
-    {
-      "seriesId": "ef5ac720-5161-11ee-ab8a-6363f5b61116",
-      "title": "چوتا بیم",
-      "missing": [],
-      "pendingEpisodeCount": 1,
-      "publicationStatus": "building-archive",
-      "archiveAuditStatus": "checked",
-      "isAiring": true
-    },
-    {
-      "seriesId": "e03c4c00-0558-11eb-a37b-85e99d1ea2cc",
-      "title": "باب اسفنجی شلوار مکعبی",
-      "missing": [
-        {
-          "seasonNumber": 13,
-          "episodeNumber": 9
-        }
-      ],
-      "pendingEpisodeCount": 0,
-      "publicationStatus": "published",
-      "archiveAuditStatus": "checked",
-      "isAiring": false
-    },
-    {
       "seriesId": "517d58b0-684e-11ef-910c-6b6313fd9763",
       "title": "چیپ چیلا",
       "missing": [],
@@ -1027,26 +1500,53 @@
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
       "isAiring": false
+    },
+    {
+      "seriesId": "c9a40e90-0100-11f1-8c2e-31c188042ee1",
+      "title": "مرد عنکبوتی محله باصفای شما",
+      "missing": [],
+      "pendingEpisodeCount": 1,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "58cb4d70-ff91-11f0-b443-f180f5af1bb4",
+      "title": "بازی‌های مستر بیست",
+      "missing": [],
+      "pendingEpisodeCount": 1,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
+    },
+    {
+      "seriesId": "4abeffa0-0100-11f1-baa5-9b55b031f575",
+      "title": "برد یا باخت",
+      "missing": [],
+      "pendingEpisodeCount": 8,
+      "publicationStatus": "building-archive",
+      "archiveAuditStatus": "checked",
+      "isAiring": false
     }
   ],
-  "episodesDiscovered": 0,
-  "episodeGroupsAdded": 0,
-  "episodeArtworkCandidates": 956,
-  "episodeArtworkSeriesChecked": 40,
+  "episodesDiscovered": 1013,
+  "episodeGroupsAdded": 207,
+  "episodeArtworkCandidates": 0,
+  "episodeArtworkSeriesChecked": 0,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
-  "episodesRejectedNoLinks": 0,
+  "episodesRejectedNoLinks": 25,
   "moviesAddedOrUpdated": 0,
-  "seriesAddedOrUpdated": 0,
-  "affiliateRequests": 0,
+  "seriesAddedOrUpdated": 33,
+  "affiliateRequests": 232,
   "affiliateCacheHits": 0,
-  "affiliateNotFound": 0,
+  "affiliateNotFound": 24,
   "rateLimitHits": 0,
   "rateLimitWaitMs": 0,
   "skippedByBudget": 0,
   "imagesMirrored": 0,
   "imageMirrorErrors": 0,
-  "episodeFramesGenerated": 7,
+  "episodeFramesGenerated": 0,
   "episodeFrameErrors": 0,
   "seriesKeptVisibleDuringBackfill": 0,
   "seriesRestoredByMonotonicGuard": 3,
@@ -1059,7 +1559,7 @@
   "peopleEnrichmentFromTmdb": 0,
   "peopleEnrichmentFromImdb": 0,
   "peopleAdded": 0,
-  "tmdbRequests": 110,
+  "tmdbRequests": 0,
   "imdbRequests": 0,
   "mediaRepairCandidates": 0,
   "mediaRepairChecked": 0,
@@ -1075,159 +1575,257 @@
   "removedWithoutFreeLinks": 0,
   "errors": [
     {
-      "scope": "episode-artwork-3ed00c40-00ff-11f1-928e-19b69b77f242",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/3ed00c40-00ff-11f1-928e-19b69b77f242?affiliate=1"
+      "scope": "archive-completion-db5eb5c0-5aa9-11ed-81c4-bb6203c8c14f",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/db5eb5c0-5aa9-11ed-81c4-bb6203c8c14f?affiliate=1"
     },
     {
-      "scope": "episode-artwork-f9274ea0-632b-11e9-9c3c-070e21c5b5be",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/f9274ea0-632b-11e9-9c3c-070e21c5b5be?affiliate=1"
+      "scope": "archive-completion-ff801d40-0101-11f1-b67b-534cc8314655",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/ff801d40-0101-11f1-b67b-534cc8314655?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-4-4",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/4/episode/4?language=en-US"
+      "scope": "archive-completion-fbb54130-89c7-11ee-b35e-63f53dbb63af",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/fbb54130-89c7-11ee-b35e-63f53dbb63af?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-4-3",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/4/episode/3?language=en-US"
+      "scope": "archive-completion-04b8b6b0-0102-11f1-b17a-73f9679603d6",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/04b8b6b0-0102-11f1-b17a-73f9679603d6?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-4-2",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/4/episode/2?language=en-US"
+      "scope": "archive-completion-067ceea0-0103-11f1-9674-21875c688606",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/067ceea0-0103-11f1-9674-21875c688606?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-4-1",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/4/episode/1?language=en-US"
+      "scope": "archive-completion-32f81f50-0102-11f1-aa9c-f53479da8bb9",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/32f81f50-0102-11f1-aa9c-f53479da8bb9?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-14",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/14?language=en-US"
+      "scope": "archive-completion-408bf940-0102-11f1-9995-614bdb048333",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/408bf940-0102-11f1-9995-614bdb048333?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-13",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/13?language=en-US"
+      "scope": "archive-completion-58cb4d70-ff91-11f0-b443-f180f5af1bb4",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/58cb4d70-ff91-11f0-b443-f180f5af1bb4?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-12",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/12?language=en-US"
+      "scope": "archive-completion-5be1e790-0102-11f1-a5a8-1d6fba840ddd",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/5be1e790-0102-11f1-a5a8-1d6fba840ddd?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-11",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/11?language=en-US"
+      "scope": "archive-completion-61277fa0-0102-11f1-b6c0-3b038909247e",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/61277fa0-0102-11f1-b6c0-3b038909247e?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-10",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/10?language=en-US"
+      "scope": "archive-completion-68cf2f80-0102-11f1-9489-6778333b1c2e",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/68cf2f80-0102-11f1-9489-6778333b1c2e?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-9",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/9?language=en-US"
+      "scope": "archive-completion-6b1804a0-0103-11f1-b4a6-87870a86a892",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/6b1804a0-0103-11f1-b4a6-87870a86a892?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-8",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/8?language=en-US"
+      "scope": "archive-completion-757e4100-0103-11f1-8f96-e73a9bddbd2b",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/757e4100-0103-11f1-8f96-e73a9bddbd2b?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-7",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/7?language=en-US"
+      "scope": "archive-completion-7ba90a60-0102-11f1-bba1-5f1b3250c8e7",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/7ba90a60-0102-11f1-bba1-5f1b3250c8e7?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-6",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/6?language=en-US"
+      "scope": "archive-completion-86289f40-0103-11f1-81c9-af52d5814131",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/86289f40-0103-11f1-81c9-af52d5814131?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-5",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/5?language=en-US"
+      "scope": "archive-completion-97cc4190-0102-11f1-896a-11f346c6a64e",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/97cc4190-0102-11f1-896a-11f346c6a64e?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-4",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/4?language=en-US"
+      "scope": "archive-completion-abfcc9f0-3c61-11ef-913d-fd55e0299ed6",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/abfcc9f0-3c61-11ef-913d-fd55e0299ed6?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-3",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/3?language=en-US"
+      "scope": "archive-completion-ae40c7a0-ff95-11f0-a7d5-dd2bf12f141d",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/ae40c7a0-ff95-11f0-a7d5-dd2bf12f141d?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-2",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/2?language=en-US"
+      "scope": "archive-completion-b0034eb0-ff95-11f0-ba9a-75532fa03aae",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/b0034eb0-ff95-11f0-ba9a-75532fa03aae?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-3-1",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/3/episode/1?language=en-US"
+      "scope": "archive-completion-b8ed5d60-0102-11f1-af6b-99be960927a5",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/b8ed5d60-0102-11f1-af6b-99be960927a5?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-13",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/13?language=en-US"
+      "scope": "archive-completion-b945d6b0-94a5-11ef-bbfa-29dd09b5038e",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/b945d6b0-94a5-11ef-bbfa-29dd09b5038e?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-12",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/12?language=en-US"
+      "scope": "archive-completion-bb3ea580-0102-11f1-afce-0767768a0f4a",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/bb3ea580-0102-11f1-afce-0767768a0f4a?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-11",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/11?language=en-US"
+      "scope": "archive-completion-d29f4e00-0101-11f1-b0da-9fbed0aada14",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/d29f4e00-0101-11f1-b0da-9fbed0aada14?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-10",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/10?language=en-US"
+      "scope": "archive-completion-e482d8f0-00fe-11f1-9e71-39d1fd58a783",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/e482d8f0-00fe-11f1-9e71-39d1fd58a783?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-9",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/9?language=en-US"
+      "scope": "archive-completion-e922e510-0103-11f1-a344-451f5fbbec87",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/e922e510-0103-11f1-a344-451f5fbbec87?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-8",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/8?language=en-US"
+      "scope": "archive-completion-37313bf0-00fe-11f1-9bee-5b5b2a3389b5",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/37313bf0-00fe-11f1-9bee-5b5b2a3389b5?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-7",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/7?language=en-US"
+      "scope": "archive-completion-c9a40e90-0100-11f1-8c2e-31c188042ee1",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/c9a40e90-0100-11f1-8c2e-31c188042ee1?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-6",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/6?language=en-US"
+      "scope": "archive-completion-efaf6a80-0101-11f1-8ede-bff2239b6b2c",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/efaf6a80-0101-11f1-8ede-bff2239b6b2c?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-5",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/5?language=en-US"
+      "scope": "archive-completion-3288bc50-5162-11ef-a04d-a1c7a65b1295",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/3288bc50-5162-11ef-a04d-a1c7a65b1295?affiliate=1"
     },
     {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-4",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/4?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-3",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/3?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-2",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/2?language=en-US"
-    },
-    {
-      "scope": "tmdb-episode-still-5199c000-1ef1-11ee-8d3d-455ac34cfadc-2-1",
-      "message": "HTTP 404 برای https://api.themoviedb.org/3/tv/335660/season/2/episode/1?language=en-US"
-    },
-    {
-      "scope": "episode-artwork-223b4500-d7ca-11ef-a2a5-65ed70f68a2b",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/223b4500-d7ca-11ef-a2a5-65ed70f68a2b?affiliate=1"
-    },
-    {
-      "scope": "episode-artwork-ea146720-0102-11f1-97a0-75ee094ebaa8",
+      "scope": "archive-completion-ea146720-0102-11f1-97a0-75ee094ebaa8",
       "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/ea146720-0102-11f1-97a0-75ee094ebaa8?affiliate=1"
     },
     {
-      "scope": "episode-artwork-dfe7c980-eea1-11ef-863e-55d2bbce1006",
+      "scope": "archive-completion-8436e380-00ff-11f1-bbc6-c94e940adfdd",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/8436e380-00ff-11f1-bbc6-c94e940adfdd?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-dfe7c980-eea1-11ef-863e-55d2bbce1006",
       "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/dfe7c980-eea1-11ef-863e-55d2bbce1006?affiliate=1"
     },
     {
-      "scope": "episode-artwork-f72e7850-344c-11f1-9db2-59adfc143adb",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/f72e7850-344c-11f1-9db2-59adfc143adb?affiliate=1"
+      "scope": "archive-completion-3ed00c40-00ff-11f1-928e-19b69b77f242",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/3ed00c40-00ff-11f1-928e-19b69b77f242?affiliate=1"
     },
     {
-      "scope": "episode-artwork-757e4100-0103-11f1-8f96-e73a9bddbd2b",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/757e4100-0103-11f1-8f96-e73a9bddbd2b?affiliate=1"
+      "scope": "archive-completion-db810aa0-00ff-11f1-b93f-eb2b19378b0f",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/db810aa0-00ff-11f1-b93f-eb2b19378b0f?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-c6017260-0100-11f1-b74f-9da49ca702ae",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/c6017260-0100-11f1-b74f-9da49ca702ae?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-517d58b0-684e-11ef-910c-6b6313fd9763",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/517d58b0-684e-11ef-910c-6b6313fd9763?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-e490cd80-00ff-11f1-a4ff-e38da3bbc92a",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/e490cd80-00ff-11f1-a4ff-e38da3bbc92a?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-4abeffa0-0100-11f1-baa5-9b55b031f575",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/4abeffa0-0100-11f1-baa5-9b55b031f575?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-ca685620-00ff-11f1-84a7-79160442117e",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/ca685620-00ff-11f1-84a7-79160442117e?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-bfcbf8b0-00ff-11f1-96bd-c7743ad96446",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/bfcbf8b0-00ff-11f1-96bd-c7743ad96446?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-c314eb20-00ff-11f1-a8fd-8730e9aafe0f",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/c314eb20-00ff-11f1-a8fd-8730e9aafe0f?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-d50aa1b0-00ff-11f1-a6f6-af1886bee3ad",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/d50aa1b0-00ff-11f1-a6f6-af1886bee3ad?affiliate=1"
     }
   ],
   "errorsTruncated": 0,
-  "apiRequests": 150,
-  "finishedAt": "2026-12-27T20:32:25.464Z"
+  "apiRequests": 561,
+  "archiveDiscovered": [
+    {
+      "id": "c70c4180-94b4-11ef-99ae-71ced29676f4",
+      "type": "series",
+      "name": "Like a Dragon: Yakuza"
+    },
+    {
+      "id": "c9c66ff0-8bb6-11ef-ae69-612dce5d0310",
+      "type": "series",
+      "name": "Tomb Raider: The Legend of Lara Croft"
+    },
+    {
+      "id": "93636b20-a0f1-11ef-aca4-3b02b1e46de7",
+      "type": "series",
+      "name": "Citadel Honey Bunny"
+    },
+    {
+      "id": "47b96ba0-1fe8-11ef-946e-9fca4602beb5",
+      "type": "series",
+      "name": "Eric"
+    },
+    {
+      "id": "556c10e0-8ad7-11ef-a151-3b1e825a4d8d",
+      "type": "series",
+      "name": "Murder in a Small Town"
+    },
+    {
+      "id": "4a7d2bb0-afbc-11ef-88ab-a5d1a46d729a",
+      "type": "series",
+      "name": "Until I Kill You"
+    },
+    {
+      "id": "63c6f7f0-aa3b-11ef-8562-f50a3b753278",
+      "type": "series",
+      "name": "Rivals"
+    },
+    {
+      "id": "f2021910-9e97-11ef-9f12-efa3872930d8",
+      "type": "series",
+      "name": "Hysteria!"
+    },
+    {
+      "id": "b2f3b290-a7f1-11ef-8765-9f3e2b03144e",
+      "type": "series",
+      "name": "Territory"
+    },
+    {
+      "id": "b48b5c60-86ea-11ef-89fa-81001e21581f",
+      "type": "series",
+      "name": "Lootere"
+    },
+    {
+      "id": "a5070a80-8d99-11ef-a023-0f487a549029",
+      "type": "series",
+      "name": "Jeong Nyeon"
+    },
+    {
+      "id": "e472d9d0-ee78-11ec-880e-eb6f0638020b",
+      "type": "series",
+      "name": "The Old Man"
+    },
+    {
+      "id": "245f0d50-8e0c-11ef-948a-2d07ff988f1c",
+      "type": "series",
+      "name": "Interlaced Scenes"
+    },
+    {
+      "id": "67806d50-09b7-11ee-91ec-d5d35eb4ed1b",
+      "type": "series",
+      "name": "Based on a True Story"
+    },
+    {
+      "id": "5e630360-4143-11ec-89b5-5765513d0bce",
+      "type": "series",
+      "name": "Arcane"
+    },
+    {
+      "id": "83b90a10-4b9d-11ec-a45d-1f59a67a26dd",
+      "type": "series",
+      "name": "Hellbound"
+    }
+  ],
+  "finishedAt": "2026-12-27T23:17:03.352Z"
 }
