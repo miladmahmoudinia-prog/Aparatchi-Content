@@ -1,26 +1,26 @@
 {
-  "startedAt": "2026-12-28T03:08:05.630Z",
-  "runTimeLimitMinutes": 28,
-  "runDeadlineAt": "2026-12-28T03:36:03.841Z",
+  "startedAt": "2026-12-28T09:50:54.610Z",
+  "runTimeLimitMinutes": 12,
+  "runDeadlineAt": "2026-12-28T10:02:51.689Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 1219072,
+  "remainingRunMsAtFinish": 602391,
   "imageMirroringSkipped": true,
-  "originalCount": 9265,
-  "finalCount": 9281,
-  "requestedSyncMode": "ARCHIVE",
-  "effectiveSyncMode": "ARCHIVE",
-  "archiveMovieKnownSkipped": 720,
-  "archiveSeriesKnownSkipped": 1,
-  "archiveSeriesDiscoveryVisited": 16,
-  "archiveSeriesDiscoveryPartial": 4,
-  "archiveCompletionVisited": 25,
-  "archiveCompletionEpisodesAdded": 177,
-  "archiveCompletionFinished": 19,
-  "archiveCompletionNewlyPublished": 18,
-  "archiveCompletionDue": 112,
-  "backfillQueueTotal": 155,
-  "backfillBacklogRemaining": 141,
+  "originalCount": 9281,
+  "finalCount": 9284,
+  "requestedSyncMode": "NORMAL",
+  "effectiveSyncMode": "NORMAL",
+  "archiveMovieKnownSkipped": 0,
+  "archiveSeriesKnownSkipped": 0,
+  "archiveSeriesDiscoveryVisited": 0,
+  "archiveSeriesDiscoveryPartial": 0,
+  "archiveCompletionVisited": 0,
+  "archiveCompletionEpisodesAdded": 0,
+  "archiveCompletionFinished": 0,
+  "archiveCompletionNewlyPublished": 0,
+  "archiveCompletionDue": 0,
+  "backfillQueueTotal": 141,
+  "backfillBacklogRemaining": 142,
   "backfillBlockedTotal": 11,
   "backfillActiveSeries": null,
   "backfillSeriesCompletedThisRun": [],
@@ -28,7 +28,7 @@
   "backfillEpisodesAdded": 0,
   "backfillSeriesVisited": 0,
   "backfillCheckpoints": 0,
-  "episodesMarkedUnavailable": 1,
+  "episodesMarkedUnavailable": 0,
   "backfillNoProgressRuns": 0,
   "normalSyncSkippedForBackfill": false,
   "backfillOrdering": "oldest-production-year-then-one-active-title",
@@ -40,49 +40,64 @@
   "incrementalCandidates": 0,
   "incrementalSeriesDeferred": 0,
   "incrementalProcessed": 0,
-  "recentMoviePagesScanned": 0,
-  "recentMovieCandidates": 0,
-  "recentMovieNewCandidates": 0,
-  "recentMoviesProcessed": 0,
-  "recentSeriesPagesScanned": 0,
-  "recentSeriesCandidates": 0,
+  "recentMoviePagesScanned": 12,
+  "recentMovieCandidates": 432,
+  "recentMovieNewCandidates": 3,
+  "recentMoviesProcessed": 3,
+  "recentSeriesPagesScanned": 12,
+  "recentSeriesCandidates": 431,
   "recentSeriesNewCandidates": 0,
   "recentSeriesProcessed": 0,
   "recentSeriesDeferredByArchiveQueue": 0,
   "affiliateRequestScopes": {
-    "archive-movies": {
-      "limit": 140,
+    "airing-series": {
+      "limit": 48,
+      "used": 48,
+      "exhausted": true
+    },
+    "media-health-audit": {
+      "limit": 12,
       "used": 0,
       "exhausted": false
     },
-    "archive-series": {
-      "limit": 120,
-      "used": 120,
+    "recent-movies": {
+      "limit": 110,
+      "used": 3,
       "exhausted": false
     },
-    "archive-completion": {
-      "limit": 180,
-      "used": 180,
-      "exhausted": true
+    "recent-series": {
+      "limit": 96,
+      "used": 0,
+      "exhausted": false
+    },
+    "media-repair": {
+      "limit": 100,
+      "used": 0,
+      "exhausted": false
+    },
+    "incremental": {
+      "limit": 40,
+      "used": 0,
+      "exhausted": false
     }
   },
   "skippedByScopedBudget": 1,
-  "moviePagesProcessed": 20,
+  "moviePagesProcessed": 0,
   "movieTitlesProcessed": 0,
-  "seriesPagesProcessed": 1,
-  "seriesTitlesProcessed": 16,
-  "airingSeriesCandidates": 0,
-  "airingSeriesChecked": 0,
-  "airingSeriesUpdated": 0,
+  "seriesPagesProcessed": 0,
+  "seriesTitlesProcessed": 0,
+  "airingSeriesCandidates": 250,
+  "airingSeriesChecked": 5,
+  "airingSeriesUpdated": 1,
   "incompleteSeriesCandidates": 0,
   "incompleteSeriesRepaired": 0,
   "incompleteSeriesStillMissing": 0,
-  "seriesHiddenUntilComplete": 8,
-  "seriesPublishedAfterCompletion": 30,
-  "airingSeriesKeptPublished": 0,
+  "seriesHiddenUntilComplete": 0,
+  "seriesPublishedAfterCompletion": 0,
+  "airingSeriesKeptPublished": 1,
   "seriesAwaitingArchiveAudit": 0,
   "iranianSeriesProcessed": 0,
-  "episodesProcessed": 301,
+  "episodesProcessed": 49,
   "iranianSeriesPagesProcessed": 0,
   "iranianSeriesCandidates": 0,
   "iranianSeriesAddedOrUpdated": 0,
@@ -104,249 +119,37 @@
   "operatorDiagnostics": [],
   "seriesEpisodeDiagnostics": [
     {
-      "seriesId": "67577730-4ff1-11ee-959a-6b2cc4745669",
-      "title": "مردگان متحرک: دریل دیکسن",
-      "source": "backfill",
-      "discoveredEpisodeCount": 19,
-      "catalogEpisodeCount": 10,
-      "missing": [
-        {
-          "seasonNumber": 2,
-          "episodeNumber": 5
-        },
-        {
-          "seasonNumber": 2,
-          "episodeNumber": 6
-        },
-        {
-          "seasonNumber": 3,
-          "episodeNumber": 1
-        },
-        {
-          "seasonNumber": 3,
-          "episodeNumber": 2
-        },
-        {
-          "seasonNumber": 3,
-          "episodeNumber": 3
-        },
-        {
-          "seasonNumber": 3,
-          "episodeNumber": 4
-        },
-        {
-          "seasonNumber": 3,
-          "episodeNumber": 5
-        },
-        {
-          "seasonNumber": 3,
-          "episodeNumber": 6
-        },
-        {
-          "seasonNumber": 3,
-          "episodeNumber": 7
-        }
-      ],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "17e32b40-a0e2-11ef-b16f-897157b4c3de",
-      "title": "برو جلو برادر",
-      "source": "backfill",
-      "discoveredEpisodeCount": 6,
-      "catalogEpisodeCount": 6,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "47579b50-99db-11ef-a45d-3366b199376e",
-      "title": "دونجه: دوست یا دشمن؟",
-      "source": "backfill",
-      "discoveredEpisodeCount": 10,
-      "catalogEpisodeCount": 10,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "71de74a0-9e83-11ef-bb8e-892d64828c56",
-      "title": "آنتراسیت",
-      "source": "backfill",
-      "discoveredEpisodeCount": 6,
-      "catalogEpisodeCount": 6,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "6fc9d540-956e-11ef-8f71-91c8edaf34fa",
-      "title": "سلب مسئولیت",
-      "source": "backfill",
-      "discoveredEpisodeCount": 7,
-      "catalogEpisodeCount": 7,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "bafc5ca0-85fa-11ef-95bf-339d90a3c7ad",
-      "title": "پنلوپه",
-      "source": "backfill",
+      "seriesId": "9dcad570-cdf0-11f0-a0a0-eddd96259c2c",
+      "title": "ناینیای قدرتمند",
+      "source": "airing-refresh",
       "discoveredEpisodeCount": 8,
       "catalogEpisodeCount": 8,
       "missing": [],
       "rejectedEpisodes": []
     },
     {
-      "seriesId": "631a1450-8a7e-11ef-81a1-496e8bc633a0",
-      "title": "فنجان چای",
-      "source": "backfill",
-      "discoveredEpisodeCount": 8,
-      "catalogEpisodeCount": 8,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "d41d28e0-9919-11ef-8a49-ddf8d4ecf10a",
-      "title": "ناجیان اژدها سوار",
-      "source": "backfill",
-      "discoveredEpisodeCount": 26,
-      "catalogEpisodeCount": 10,
+      "seriesId": "96fb0f20-e333-11f1-b274-63d536a8ce5e",
+      "title": "دامپزشک ها و حیوانات خانگی جادویی",
+      "source": "airing-refresh",
+      "discoveredEpisodeCount": 35,
+      "catalogEpisodeCount": 16,
       "missing": [
         {
           "seasonNumber": 1,
-          "episodeNumber": 11
-        },
-        {
-          "seasonNumber": 1,
-          "episodeNumber": 12
-        },
-        {
-          "seasonNumber": 1,
-          "episodeNumber": 13
-        },
-        {
-          "seasonNumber": 1,
-          "episodeNumber": 14
-        },
-        {
-          "seasonNumber": 2,
-          "episodeNumber": 1
-        },
-        {
-          "seasonNumber": 2,
-          "episodeNumber": 2
-        },
-        {
-          "seasonNumber": 2,
-          "episodeNumber": 3
-        },
-        {
-          "seasonNumber": 2,
-          "episodeNumber": 4
-        },
-        {
-          "seasonNumber": 2,
-          "episodeNumber": 5
-        },
-        {
-          "seasonNumber": 2,
-          "episodeNumber": 6
-        },
-        {
-          "seasonNumber": 2,
           "episodeNumber": 7
         },
         {
-          "seasonNumber": 2,
+          "seasonNumber": 1,
           "episodeNumber": 8
         },
         {
-          "seasonNumber": 2,
+          "seasonNumber": 1,
           "episodeNumber": 9
         },
         {
-          "seasonNumber": 2,
+          "seasonNumber": 1,
           "episodeNumber": 10
         },
-        {
-          "seasonNumber": 2,
-          "episodeNumber": 11
-        },
-        {
-          "seasonNumber": 2,
-          "episodeNumber": 12
-        }
-      ],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "82601980-82fe-11ef-8a6c-9d51a487693d",
-      "title": "هه ری عزیزم",
-      "source": "backfill",
-      "discoveredEpisodeCount": 12,
-      "catalogEpisodeCount": 10,
-      "missing": [
-        {
-          "seasonNumber": 1,
-          "episodeNumber": 11
-        },
-        {
-          "seasonNumber": 1,
-          "episodeNumber": 12
-        }
-      ],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "f8a90a30-8ada-11ef-8b8e-a9f67a44ee56",
-      "title": "پاریس سقوط کرده است",
-      "source": "backfill",
-      "discoveredEpisodeCount": 8,
-      "catalogEpisodeCount": 8,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "55214690-8040-11ef-b8df-53c1008a090b",
-      "title": "زندگی پس از عشق",
-      "source": "backfill",
-      "discoveredEpisodeCount": 6,
-      "catalogEpisodeCount": 6,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "0a0c6010-9184-11ef-a21c-6121b7252b63",
-      "title": "چشم قرمز",
-      "source": "backfill",
-      "discoveredEpisodeCount": 6,
-      "catalogEpisodeCount": 6,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "3c3375e0-8e0f-11ef-bb3d-43d4eb2c7ca4",
-      "title": "گاندام: مرثیه ای برای انتقام",
-      "source": "backfill",
-      "discoveredEpisodeCount": 5,
-      "catalogEpisodeCount": 5,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "cac5eee0-8040-11ef-95fc-a3f546e18f21",
-      "title": "اوزوماکی",
-      "source": "backfill",
-      "discoveredEpisodeCount": 4,
-      "catalogEpisodeCount": 4,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "c5e48160-61f7-11ef-953e-29e42e662eb0",
-      "title": "در همسایگی عشق",
-      "source": "backfill",
-      "discoveredEpisodeCount": 16,
-      "catalogEpisodeCount": 10,
-      "missing": [
         {
           "seasonNumber": 1,
           "episodeNumber": 11
@@ -370,285 +173,84 @@
         {
           "seasonNumber": 1,
           "episodeNumber": 16
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 17
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 18
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 19
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 20
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 21
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 22
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 23
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 24
+        },
+        {
+          "seasonNumber": 1,
+          "episodeNumber": 25
         }
       ],
       "rejectedEpisodes": []
     },
     {
-      "seriesId": "eebe7a30-8d79-11ef-baf7-b3b2cd1a1529",
-      "title": "خواستنی",
-      "source": "backfill",
-      "discoveredEpisodeCount": 6,
-      "catalogEpisodeCount": 6,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "82601980-82fe-11ef-8a6c-9d51a487693d",
-      "title": "هه ری عزیزم",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 12,
-      "catalogEpisodeCount": 12,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "c5e48160-61f7-11ef-953e-29e42e662eb0",
-      "title": "در همسایگی عشق",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 16,
-      "catalogEpisodeCount": 16,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "67577730-4ff1-11ee-959a-6b2cc4745669",
-      "title": "مردگان متحرک: دریل دیکسن",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 19,
-      "catalogEpisodeCount": 19,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "d41d28e0-9919-11ef-8a49-ddf8d4ecf10a",
-      "title": "ناجیان اژدها سوار",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 26,
-      "catalogEpisodeCount": 26,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "2b5c4eb0-212f-11ed-aa88-41eef6e69a0f",
-      "title": "افسانه واکس ماکینا",
-      "source": "fast-backfill",
+      "seriesId": "808325a0-9c2f-11ef-915c-1762fee6c306",
+      "title": "فصل شکار: بازگشت به طبیعت",
+      "source": "airing-refresh",
       "discoveredEpisodeCount": 48,
       "catalogEpisodeCount": 48,
       "missing": [],
       "rejectedEpisodes": []
     },
     {
-      "seriesId": "79457b60-1012-11ee-bdca-ed0859ed537f",
-      "title": "مرد عنکبوتی",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 41,
-      "catalogEpisodeCount": 41,
+      "seriesId": "2892ba40-fd5e-11f0-bf1d-c97bdcdd80d5",
+      "title": "پیت",
+      "source": "airing-refresh",
+      "discoveredEpisodeCount": 21,
+      "catalogEpisodeCount": 15,
       "missing": [],
       "rejectedEpisodes": []
     },
     {
-      "seriesId": "4fb5b7e0-f8e5-11ef-8171-a373f1772b46",
-      "title": "نیئا: اتوماتا نسخه۱.۱ای",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 24,
-      "catalogEpisodeCount": 23,
-      "missing": [
-        {
-          "seasonNumber": 1,
-          "episodeNumber": 14
-        }
-      ],
-      "rejectedEpisodes": [
-        {
-          "id": "f5288930-fe74-11ef-a357-5ba804f01b6e",
-          "seasonNumber": 1,
-          "episodeNumber": 14,
-          "reason": "no-usable-links"
-        }
-      ]
-    },
-    {
-      "seriesId": "ecf43680-889e-11ef-bfcd-37c43c432e46",
-      "title": "شمشیرزن دوره گرد",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 47,
-      "catalogEpisodeCount": 47,
+      "seriesId": "b736cee0-9750-11ed-9c2a-cf125f5817f2",
+      "title": "جداسازی",
+      "source": "airing-refresh",
+      "discoveredEpisodeCount": 19,
+      "catalogEpisodeCount": 19,
       "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "28b98050-a22b-11ed-a559-cda77bfafd6c",
-      "title": "بتمن بیاند",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 40,
-      "catalogEpisodeCount": 39,
-      "missing": [
-        {
-          "seasonNumber": 3,
-          "episodeNumber": 6
-        }
-      ],
-      "rejectedEpisodes": [
-        {
-          "id": "47388cd0-a22c-11ed-9acc-8bf722971e9d",
-          "seasonNumber": 3,
-          "episodeNumber": 6,
-          "reason": "no-usable-links"
-        }
-      ]
-    },
-    {
-      "seriesId": "d5e71eb0-244d-11ec-aed6-b3da75b9ff36",
-      "title": "خانه کاغذی (سرقت پول)",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 49,
-      "catalogEpisodeCount": 48,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "0190a510-2f47-11ed-b182-695c59f11f4a",
-      "title": "اولی و مون",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 76,
-      "catalogEpisodeCount": 76,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "dff33f80-6a4c-11ec-a61f-e181dd123cca",
-      "title": "کبرا کای",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 35,
-      "catalogEpisodeCount": 35,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "a64668d0-40c9-11ee-9af2-21bf067ac764",
-      "title": "کلیفورد سگ بزرگ قرمز",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 75,
-      "catalogEpisodeCount": 76,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "17917ae0-6831-11ed-994c-b3b343dcde44",
-      "title": "رنجر راب",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 80,
-      "catalogEpisodeCount": 80,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "ad542b50-f5ee-11ec-b16f-83becc6b227b",
-      "title": "خرس",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 38,
-      "catalogEpisodeCount": 38,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "2347eae0-28a7-11ef-a521-8d6aeb40bc11",
-      "title": "بی وفا",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 60,
-      "catalogEpisodeCount": 60,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "3590e2d0-1563-11ed-a0a5-23606b7f06bf",
-      "title": "سریال ۶ ابرقهرمان",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 61,
-      "catalogEpisodeCount": 61,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "4be89060-56c9-11ee-8f5e-070d74e1ab96",
-      "title": "گرن هتل",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 63,
-      "catalogEpisodeCount": 59,
-      "missing": [
-        {
-          "seasonNumber": 3,
-          "episodeNumber": 21
-        },
-        {
-          "seasonNumber": 3,
-          "episodeNumber": 22
-        },
-        {
-          "seasonNumber": 3,
-          "episodeNumber": 23
-        },
-        {
-          "seasonNumber": 3,
-          "episodeNumber": 24
-        }
-      ],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "d4804700-db15-11ef-a191-fd0540b2230c",
-      "title": "توله‌های بوونی",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 53,
-      "catalogEpisodeCount": 52,
-      "missing": [],
-      "rejectedEpisodes": [
-        {
-          "id": "2113a360-e3c1-11ef-b310-41c6e9a7b5f7",
-          "seasonNumber": 1,
-          "episodeNumber": 48,
-          "reason": "no-usable-links"
-        }
-      ]
-    },
-    {
-      "seriesId": "6f632250-e61f-11f0-838b-6f95efda9909",
-      "title": "هاپوهای ماجراجو",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 55,
-      "catalogEpisodeCount": 55,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "6b5519f0-513a-11ed-97e8-cf8cffcb6a7a",
-      "title": "دنیای مالکوم",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 68,
-      "catalogEpisodeCount": 68,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "de962750-1d37-11ed-9203-97da6d39fa29",
-      "title": "خانه پرسروصدا",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 97,
-      "catalogEpisodeCount": 97,
-      "missing": [],
-      "rejectedEpisodes": []
-    },
-    {
-      "seriesId": "33ad0b20-71e8-11ec-8e7f-bb184f067976",
-      "title": "حمله به تایتان",
-      "source": "fast-backfill",
-      "discoveredEpisodeCount": 73,
-      "catalogEpisodeCount": 71,
-      "missing": [
-        {
-          "seasonNumber": 5,
-          "episodeNumber": 1
-        },
-        {
-          "seasonNumber": 5,
-          "episodeNumber": 2
-        }
-      ],
       "rejectedEpisodes": []
     }
   ],
   "catalogEpisodeGapDiagnostics": [
+    {
+      "seriesId": "96fb0f20-e333-11f1-b274-63d536a8ce5e",
+      "title": "دامپزشک ها و حیوانات خانگی جادویی",
+      "missing": [],
+      "pendingEpisodeCount": 19,
+      "publicationStatus": "published",
+      "archiveAuditStatus": "checked",
+      "isAiring": true
+    },
     {
       "seriesId": "33ad0b20-71e8-11ec-8e7f-bb184f067976",
       "title": "حمله به تایتان",
@@ -1527,16 +1129,16 @@
       "isAiring": true
     }
   ],
-  "episodesDiscovered": 1309,
-  "episodeGroupsAdded": 297,
+  "episodesDiscovered": 131,
+  "episodeGroupsAdded": 11,
   "episodeArtworkCandidates": 0,
   "episodeArtworkSeriesChecked": 0,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
-  "episodesRejectedNoLinks": 3,
-  "moviesAddedOrUpdated": 0,
-  "seriesAddedOrUpdated": 39,
-  "affiliateRequests": 300,
+  "episodesRejectedNoLinks": 0,
+  "moviesAddedOrUpdated": 3,
+  "seriesAddedOrUpdated": 5,
+  "affiliateRequests": 51,
   "affiliateCacheHits": 0,
   "affiliateNotFound": 0,
   "rateLimitHits": 0,
@@ -1545,8 +1147,8 @@
   "imagesMirrored": 0,
   "imageMirrorErrors": 0,
   "episodeFramesGenerated": 0,
-  "episodeFrameErrors": 0,
-  "seriesKeptVisibleDuringBackfill": 0,
+  "episodeFrameErrors": 1,
+  "seriesKeptVisibleDuringBackfill": 2,
   "seriesRestoredByMonotonicGuard": 3,
   "peopleEnrichmentCandidates": 0,
   "peopleEnrichmentProcessed": 0,
@@ -1559,111 +1161,130 @@
   "peopleAdded": 0,
   "tmdbRequests": 0,
   "imdbRequests": 0,
-  "mediaRepairCandidates": 0,
-  "mediaRepairChecked": 0,
+  "mediaRepairCandidates": 24,
+  "mediaRepairChecked": 24,
   "mediaRepairRecovered": 0,
-  "mediaRepairStillMissing": 0,
-  "mediaRepairHiddenConfirmed": 0,
-  "mediaHealthCandidates": 0,
-  "mediaHealthChecked": 0,
+  "mediaRepairStillMissing": 24,
+  "mediaRepairHiddenConfirmed": 2,
+  "mediaHealthCandidates": 6828,
+  "mediaHealthChecked": 60,
   "mediaHealthHealthy": 0,
-  "mediaHealthDead": 0,
-  "mediaHealthUnknown": 0,
+  "mediaHealthDead": 4,
+  "mediaHealthUnknown": 56,
   "mediaHealthRecovered": 0,
   "removedWithoutFreeLinks": 0,
   "errors": [
     {
-      "scope": "archive-completion-1920b500-00fe-11f1-a6e4-7dfb869810ad",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/1920b500-00fe-11f1-a6e4-7dfb869810ad?affiliate=1"
+      "scope": "episode-frame-96fb0f20-e333-11f1-b274-63d536a8ce5e-26",
+      "message": "Command failed: ffmpeg -hide_banner -loglevel error -ss 172 -i https://aparatchi.upera.tv/3088512-0-480.mp4?ref=3580590 -frames:v 1 -vf thumbnail=90,scale=640:-2 -q:v 5 -y /home/runner/work/Aparatchi-Content/Aparatchi-Content/assets/media/episodes/2ef63992304fdb006e3da068.jpg\n[in#0 @ 0x5579c2c56c40] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://aparatchi.upera.tv/3088512-0-480.mp4?ref=3580590.\nError opening input files: Server returned 403 Forbidden (access denied)\n"
     },
     {
-      "scope": "archive-completion-31415870-51d1-11f1-aa14-cdb8aaa3b1a9",
-      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/31415870-51d1-11f1-aa14-cdb8aaa3b1a9?affiliate=1"
+      "scope": "title-availability-repair-99ec1bf0-4afa-11ee-87f8-9f43ad598dd2",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/99ec1bf0-4afa-11ee-87f8-9f43ad598dd2?affiliate=1"
+    },
+    {
+      "scope": "title-availability-repair-6c71ffe0-3ef0-11e8-a14c-137f453c2a5d",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/6c71ffe0-3ef0-11e8-a14c-137f453c2a5d?affiliate=1"
+    },
+    {
+      "scope": "media-repair-7599b920-0104-11f1-b76b-37287ce3e768--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/7599b920-0104-11f1-b76b-37287ce3e768"
+    },
+    {
+      "scope": "media-repair-6d2ca4a0-0104-11f1-8462-e9a6e095ea34--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/6d2ca4a0-0104-11f1-8462-e9a6e095ea34"
+    },
+    {
+      "scope": "media-repair-70521c20-0104-11f1-9547-6d4603154f64--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/70521c20-0104-11f1-9547-6d4603154f64"
+    },
+    {
+      "scope": "media-repair-71cf69f0-0104-11f1-92d5-db4e00ddb386--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/71cf69f0-0104-11f1-92d5-db4e00ddb386"
+    },
+    {
+      "scope": "media-repair-6e845480-0104-11f1-a224-2f52a8ccaacc--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/6e845480-0104-11f1-a224-2f52a8ccaacc"
+    },
+    {
+      "scope": "media-repair-719e90b0-0104-11f1-a048-fd39311da3ed--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/719e90b0-0104-11f1-a048-fd39311da3ed"
+    },
+    {
+      "scope": "media-repair-7237a810-0104-11f1-b586-e9c8eb43aed1--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/7237a810-0104-11f1-b586-e9c8eb43aed1"
+    },
+    {
+      "scope": "media-repair-73d0c1c0-0104-11f1-beef-ebe0ba7af7be--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/73d0c1c0-0104-11f1-beef-ebe0ba7af7be"
+    },
+    {
+      "scope": "media-repair-1b3603d0-0104-11f1-85fa-d7cde169373f--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/1b3603d0-0104-11f1-85fa-d7cde169373f"
+    },
+    {
+      "scope": "media-repair-0db76ae0-0104-11f1-89d1-1762458bccb9--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/0db76ae0-0104-11f1-89d1-1762458bccb9"
+    },
+    {
+      "scope": "media-repair-21337e00-0104-11f1-b3e5-3baef31a9f41",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/21337e00-0104-11f1-b3e5-3baef31a9f41"
+    },
+    {
+      "scope": "media-repair-1d25a850-0104-11f1-9214-79df0ff35f74",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/1d25a850-0104-11f1-9214-79df0ff35f74"
+    },
+    {
+      "scope": "media-repair-0613dbc0-0104-11f1-88f7-7f9284b4d012",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/0613dbc0-0104-11f1-88f7-7f9284b4d012"
+    },
+    {
+      "scope": "media-repair-544e49b0-96f8-11ef-9f57-b543c5e11287",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/544e49b0-96f8-11ef-9f57-b543c5e11287"
+    },
+    {
+      "scope": "media-repair-8e86f160-f6ca-11f0-b3df-491cc5cebe6d",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/8e86f160-f6ca-11f0-b3df-491cc5cebe6d"
+    },
+    {
+      "scope": "media-repair-7449dde0-f6ca-11f0-9bb4-df04825c463a",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/7449dde0-f6ca-11f0-9bb4-df04825c463a"
+    },
+    {
+      "scope": "media-repair-c13f6400-db25-11f0-b5eb-792a7e5d5bd0",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/c13f6400-db25-11f0-b5eb-792a7e5d5bd0"
+    },
+    {
+      "scope": "media-repair-8f404bf0-c2b8-11f0-9a18-c5f58b3d5a20",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/8f404bf0-c2b8-11f0-9a18-c5f58b3d5a20"
+    },
+    {
+      "scope": "media-repair-f2bc6c70-c780-11f0-9495-0b38c1028438",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/f2bc6c70-c780-11f0-9495-0b38c1028438"
+    },
+    {
+      "scope": "media-repair-18011000-2ef5-11f1-aeaf-f1ffd9abf341",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/18011000-2ef5-11f1-aeaf-f1ffd9abf341"
+    },
+    {
+      "scope": "media-repair-c0461e30-2471-11f1-a2cd-7346d7d674ed",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/c0461e30-2471-11f1-a2cd-7346d7d674ed"
+    },
+    {
+      "scope": "media-repair-6e4defa0-0104-11f1-8224-0f5332f213a2--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/6e4defa0-0104-11f1-8224-0f5332f213a2"
+    },
+    {
+      "scope": "media-repair-6eceacd0-0104-11f1-83e8-61ddcbd8935a--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/6eceacd0-0104-11f1-83e8-61ddcbd8935a"
+    },
+    {
+      "scope": "media-repair-72f632c0-0104-11f1-b8f1-7d0df751c976--operator",
+      "message": "HTTP 404 برای https://seeko.film/api/v1/ghost/get/movie/72f632c0-0104-11f1-b8f1-7d0df751c976"
     }
   ],
   "errorsTruncated": 0,
-  "apiRequests": 663,
-  "archiveDiscovered": [
-    {
-      "id": "17e32b40-a0e2-11ef-b16f-897157b4c3de",
-      "type": "series",
-      "name": "Idź przodem, bracie"
-    },
-    {
-      "id": "47579b50-99db-11ef-a45d-3366b199376e",
-      "type": "series",
-      "name": "Dongjae, the Good or the Bastard"
-    },
-    {
-      "id": "71de74a0-9e83-11ef-bb8e-892d64828c56",
-      "type": "series",
-      "name": "Anthracite"
-    },
-    {
-      "id": "6fc9d540-956e-11ef-8f71-91c8edaf34fa",
-      "type": "series",
-      "name": "Disclaimer"
-    },
-    {
-      "id": "bafc5ca0-85fa-11ef-95bf-339d90a3c7ad",
-      "type": "series",
-      "name": "Penelope"
-    },
-    {
-      "id": "631a1450-8a7e-11ef-81a1-496e8bc633a0",
-      "type": "series",
-      "name": "Teacup"
-    },
-    {
-      "id": "f8a90a30-8ada-11ef-8b8e-a9f67a44ee56",
-      "type": "series",
-      "name": "Paris Has Fallen"
-    },
-    {
-      "id": "55214690-8040-11ef-b8df-53c1008a090b",
-      "type": "series",
-      "name": "What Comes After Love"
-    },
-    {
-      "id": "0a0c6010-9184-11ef-a21c-6121b7252b63",
-      "type": "series",
-      "name": "Red Eye"
-    },
-    {
-      "id": "3c3375e0-8e0f-11ef-bb3d-43d4eb2c7ca4",
-      "type": "series",
-      "name": "Gundam: Requiem for Vengeance"
-    },
-    {
-      "id": "cac5eee0-8040-11ef-95fc-a3f546e18f21",
-      "type": "series",
-      "name": "Uzumaki"
-    },
-    {
-      "id": "eebe7a30-8d79-11ef-baf7-b3b2cd1a1529",
-      "type": "series",
-      "name": "Sweetpea"
-    },
-    {
-      "id": "82601980-82fe-11ef-8a6c-9d51a487693d",
-      "type": "series",
-      "name": "To My Haeri"
-    },
-    {
-      "id": "c5e48160-61f7-11ef-953e-29e42e662eb0",
-      "type": "series",
-      "name": "Love Next Door"
-    },
-    {
-      "id": "67577730-4ff1-11ee-959a-6b2cc4745669",
-      "type": "series",
-      "name": "The Walking Dead: Daryl Dixon"
-    },
-    {
-      "id": "d41d28e0-9919-11ef-8a49-ddf8d4ecf10a",
-      "type": "series",
-      "name": "Dragons: Rescue Riders"
-    }
-  ],
-  "finishedAt": "2026-12-28T03:15:44.769Z"
+  "apiRequests": 158,
+  "titleAvailabilityRequests": 240,
+  "finishedAt": "2026-12-28T09:52:49.298Z"
 }
