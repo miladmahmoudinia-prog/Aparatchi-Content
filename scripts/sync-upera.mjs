@@ -1,3 +1,4 @@
+import { freshQueue, freshRows } from './fresh-discovery.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -806,7 +807,10 @@ let affiliateScopeStart = 0;
 let affiliateScopeLimit = Number.POSITIVE_INFINITY;
 let affiliateScopeExhausted = false;
 
+const refreshedSeries = new Set();
 const stats = {
+  additionalFeed: {},
+  recentPublishedSeriesChecked: 0,
   startedAt: new Date().toISOString(),
   runTimeLimitMinutes,
   runDeadlineAt: new Date(runDeadlineAtMs).toISOString(),
@@ -1085,6 +1089,14 @@ if (effectiveSyncMode === 'ARCHIVE') {
     );
   }
 
+  if (!affiliateBudgetExhausted && !runTimeBudgetReached('before-incremental', 75000)) {
+    await withAffiliateRequestScope(
+      'incremental',
+      incrementalRequestQuota,
+      syncIncrementalTitles,
+    );
+  }
+
   if (!affiliateBudgetExhausted && !runTimeBudgetReached('before-media-repair', 80000)) {
     await withAffiliateRequestScope(
       'media-repair',
@@ -1094,14 +1106,6 @@ if (effectiveSyncMode === 'ARCHIVE') {
   }
 
 
-
-  if (!affiliateBudgetExhausted && !runTimeBudgetReached('before-incremental', 75000)) {
-    await withAffiliateRequestScope(
-      'incremental',
-      incrementalRequestQuota,
-      syncIncrementalTitles,
-    );
-  }
 
   // The remaining passes continue the wider catalog crawl, but each one is
   // fenced by a small quota. None of them can steal the reserved discovery
@@ -1363,6 +1367,25 @@ async function collectRecentPageCandidates(kind, pageCount) {
       break;
     }
   }
+  // The legacy query requests trending titles. Sample the alternate ordering
+  // separately so an unranked release can be discovered between archive passes.
+  if (effectiveSyncMode === 'NORMAL') {
+    const before = dedupeCandidates(collected).length;
+    const report = stats.additionalFeed[kind] = { pages:0, extra:0 };
+    for (let page=1; page<=Math.min(3,pageCount); page++) {
+      if (runTimeBudgetReached('alternate-feed',90000)) break;
+      try {
+        const payload = await (kind === 'movie' ? fetchMoviePage : fetchSeriesPage)(page,0);
+        collected.push(...payload.items);
+        report.pages++;
+        if (page >= payload.lastPage) break;
+      } catch {
+        report.unavailable = true;
+        break;
+      }
+    }
+    report.extra = dedupeCandidates(collected).length - before;
+  }
   return dedupeCandidates(collected);
 }
 
@@ -1590,9 +1613,8 @@ async function syncRecentSeriesDiscovery() {
       existing: findExistingItem(candidate, 'series'),
     }))
     .filter((entry) => entry.priority < 99)
-    // Already-published airing series are maintained by the dedicated airing
-    // pass below. Discovery is only allowed to start one unpublished archive.
-    .filter((entry) => entry.existing?.publicationStatus !== 'published')
+    // A changed source timestamp is a signal even if the airing flag is absent.
+    .filter(({existing}) => !existing || !refreshedSeries.has(String(existing.id)))
     .sort((a, b) => a.priority - b.priority || b.timestamp - a.timestamp)
     .slice(0, recentSeriesTitlesPerRun);
 
@@ -1605,6 +1627,8 @@ async function syncRecentSeriesDiscovery() {
         episodeLimit: recentSeriesEpisodeLimit,
         onlyMissing: true,
       });
+      if (existing?.publicationStatus === 'published') stats.recentPublishedSeriesChecked++;
+      if (result?.added || result?.completeBackfill) refreshedSeries.add(String(existing?.id || candidate.id || candidate.t_id));
       if (!existing && result?.added) {
         const added = findExistingItem(candidate, 'series');
         if (added) {
@@ -1624,16 +1648,9 @@ async function syncIncrementalTitles() {
   try {
     const fresh = await fetchNewTitles(newTitlesHours);
 
-    const unique = dedupeCandidates(fresh)
-      .sort(
-        (a, b) =>
-          candidateSyncPriority(a) -
-          candidateSyncPriority(b),
-      )
-      .slice(
-        0,
-        maxIncrementalCandidates,
-      );
+    const unique = freshQueue(fresh, detectType, findExistingItem, candidateSourceTimestamp)
+      .filter(c => c.type !== 'series' || !refreshedSeries.has(String(c.id)))
+      .slice(0, maxIncrementalCandidates);
 
     stats.incrementalCandidates = unique.length;
 
@@ -1644,42 +1661,10 @@ async function syncIncrementalTitles() {
     for (const candidate of unique) {
       if (affiliateBudgetExhausted || affiliateScopeExhausted) break;
 
-      const type = detectType(candidate);
-      if (type === 'series') {
-        const existing = findExistingItem(candidate, 'series');
-        if (
-          !existing ||
-          existing.publicationStatus !== 'published' ||
-          existing.isAiring !== true
-        ) {
-          stats.incrementalSeriesDeferred += 1;
-          continue;
-        }
-      }
-
-      if (type === 'episode') {
-        const parentId = String(
-          candidate?.series_id ||
-          candidate?.seriesId ||
-          candidate?.t_id ||
-          '',
-        );
-        const existingSeries = items.find((item) =>
-          item?.type === 'series' &&
-          String(item.id) === parentId,
-        );
-        if (
-          !existingSeries ||
-          existingSeries.publicationStatus !== 'published' ||
-          existingSeries.isAiring !== true
-        ) {
-          stats.incrementalSeriesDeferred += 1;
-          continue;
-        }
-      }
-
       try {
-        const result = await processCandidate(candidate, 'incremental');
+        const result = candidate.type === 'series'
+          ? await processSeries(candidate, 'incremental', {episodeStrategy:'latest', episodeLimit:12, onlyMissing:true})
+          : await processCandidate(candidate, 'incremental');
         stats.incrementalProcessed += 1;
         if (result?.retryLater && affiliateScopeExhausted) break;
       } catch (error) {
@@ -1742,6 +1727,7 @@ async function syncAiringSeriesUpdates() {
       );
       checked += 1;
       stats.airingSeriesChecked += 1;
+      if (!result?.retryLater) refreshedSeries.add(String(item.id));
       if (Number(result?.addedEpisodes || 0) > 0) {
         stats.airingSeriesUpdated += 1;
       }
@@ -4022,13 +4008,13 @@ async function processSeries(
   };
 }
 
-async function fetchMoviePage(page) {
+async function fetchMoviePage(page, trending = 1) {
   const url = new URL(
     `${API_BASE}/ghost/get/movies/sort`,
   );
 
   setQuery(url, {
-    trending: 1,
+    trending,
     genre: 'all',
     free: 1,
     country: 0,
@@ -4047,13 +4033,13 @@ async function fetchMoviePage(page) {
   return pagedResult(json, 'movies');
 }
 
-async function fetchSeriesPage(page) {
+async function fetchSeriesPage(page, trending = 1) {
   const url = new URL(
     `${API_BASE}/ghost/get/series/sort`,
   );
 
   setQuery(url, {
-    trending: 1,
+    trending,
     genre: 'all',
     free: 1,
     country: 0,
@@ -4210,9 +4196,7 @@ async function fetchNewTitles(hours) {
 
   const json = await fetchJson(url);
 
-  return extractCandidates(
-    json?.data ?? json,
-  );
+  return freshRows(json?.data ?? json);
 }
 
 async function fetchMovieDetail(id) {
@@ -7684,67 +7668,6 @@ function inferIranian(item) {
   );
 }
 
-function extractCandidates(
-  value,
-  depth = 0,
-) {
-  if (
-    depth > 7 ||
-    value == null
-  ) {
-    return [];
-  }
-
-  if (Array.isArray(value)) {
-    const direct = value.filter(
-      (item) =>
-        item &&
-        typeof item === 'object' &&
-        (
-          item.id ||
-          item.t_id ||
-          item.series_id
-        ),
-    );
-
-    if (direct.length) {
-      return direct;
-    }
-
-    return value.flatMap((item) =>
-      extractCandidates(
-        item,
-        depth + 1,
-      ),
-    );
-  }
-
-  if (typeof value !== 'object') {
-    return [];
-  }
-
-  const result = [];
-
-  for (const key of [
-    'titles',
-    'items',
-    'data',
-    'movies',
-    'series',
-    'episodes',
-    'offer',
-  ]) {
-    result.push(
-      ...extractCandidates(
-        value[key],
-        depth + 1,
-      ),
-    );
-  }
-
-  return result;
-}
-
 function dedupeCandidates(candidates) {
   const seen = new Set();
   const result = [];
@@ -7776,18 +7699,6 @@ function dedupeCandidates(candidates) {
   }
 
   return result;
-}
-
-function candidateSyncPriority(candidate) {
-  const type = detectType(candidate);
-
-  // Movies used to be placed after every series/episode candidate, so a small
-  // request budget could repeatedly end with zero movie updates. Guaranteed
-  // page discovery already covers both types; this fallback now gives movies
-  // first access to its own small scoped quota.
-  if (type === 'movie') return 0;
-  if (type === 'series' || type === 'episode') return 1;
-  return 2;
 }
 
 function detectType(candidate) {
