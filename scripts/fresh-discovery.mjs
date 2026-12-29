@@ -43,3 +43,32 @@ export function freshQueue(rows, detect, existing, timestamp) {
   }
   return queue;
 }
+
+// Keep page one in every pass. A separate rolling cursor inspects titles that
+// the provider places deeper in the same list, with no second cron job.
+export async function scanBeyondFront({front,last,cursor,read,canContinue}) {
+  const first = front + 1;
+  let next = Number.isSafeInteger(cursor) && cursor >= first && cursor <= last ? cursor : first;
+  const report = {pages:[], next, failedPage:0};
+  const items = [];
+  if (last < first) return {items, report};
+  const limit = Math.min(3, last - front);
+  for (let i=0; i<limit && canContinue(); i++) {
+    try {
+      const result = await read(next);
+      if (!Array.isArray(result?.items) || !result.items.length ||
+          (result.currentPage && Number(result.currentPage) !== next)) {
+        report.failedPage = next;
+        break;
+      }
+      items.push(...result.items);
+      report.pages.push(next);
+      next = next >= last ? first : next + 1;
+      report.next = next;
+    } catch {
+      report.failedPage = next;
+      break;
+    }
+  }
+  return {items,report};
+}

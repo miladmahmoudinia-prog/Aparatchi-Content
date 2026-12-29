@@ -1,4 +1,4 @@
-import { freshQueue, freshRows } from './fresh-discovery.mjs';
+import { freshQueue, freshRows, scanBeyondFront } from './fresh-discovery.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -998,6 +998,16 @@ if (effectiveSyncMode === 'ARCHIVE') {
   await withAffiliateRequestScope('archive-movies', archiveMovieRequestQuota, () => syncMovieArchive(movieDeadline));
   if (!affiliateBudgetExhausted) await withAffiliateRequestScope('archive-series', archiveSeriesRequestQuota, () => syncArchiveSeriesDiscovery(seriesDeadline));
   if (!affiliateBudgetExhausted) await withAffiliateRequestScope('archive-completion', archiveCompletionRequestQuota, syncArchiveCompletionLane);
+  // The archive job runs between regular updates. Reuse unused request
+  // capacity for the first two pages, never reduce the historical lane budget.
+  if (!affiliateBudgetExhausted && maxAffiliateRequests - affiliateRequestsUsed >= 8 &&
+      !runTimeBudgetReached('archive-fresh-movies',180000)) {
+    await withAffiliateRequestScope('archive-fresh-movies', 8, () => syncRecentMovieDiscovery(2));
+  }
+  if (!affiliateBudgetExhausted && maxAffiliateRequests - affiliateRequestsUsed >= 12 &&
+      !runTimeBudgetReached('archive-fresh-series',180000)) {
+    await withAffiliateRequestScope('archive-fresh-series', 12, () => syncRecentSeriesDiscovery(2));
+  }
   stats.archiveDiscovered = items.filter(item => !archiveIdsBefore.has(String(item.id))).map(({id, type, name}) => ({id, type, name}));
 } else if (effectiveSyncMode === 'ARTWORK') {
   // A dedicated bounded lane keeps expensive ffmpeg frame extraction away
@@ -1352,6 +1362,7 @@ function discoveryCandidatePriority(candidate, type) {
 
 async function collectRecentPageCandidates(kind, pageCount) {
   const collected = [];
+  let last = 0, visited = 0;
   for (let page = 1; page <= pageCount; page += 1) {
     if (runTimeBudgetReached(`recent-${kind}-page-${page}`, 90000)) break;
     try {
@@ -1359,6 +1370,8 @@ async function collectRecentPageCandidates(kind, pageCount) {
         ? await fetchMoviePage(page)
         : await fetchSeriesPage(page);
       collected.push(...(payload.items || []));
+      last = positiveInt(payload.lastPage,page);
+      visited = page;
       if (kind === 'movie') stats.recentMoviePagesScanned += 1;
       else stats.recentSeriesPagesScanned += 1;
       if (page >= positiveInt(payload.lastPage, page)) break;
@@ -1367,24 +1380,18 @@ async function collectRecentPageCandidates(kind, pageCount) {
       break;
     }
   }
-  // The legacy query requests trending titles. Sample the alternate ordering
-  // separately so an unranked release can be discovered between archive passes.
-  if (effectiveSyncMode === 'NORMAL') {
+  const front = effectiveSyncMode === 'ARCHIVE' ? Math.max(pageCount,12) : pageCount;
+  if (['NORMAL','ARCHIVE'].includes(effectiveSyncMode) && visited === pageCount && last > front) {
     const before = dedupeCandidates(collected).length;
-    const report = stats.additionalFeed[kind] = { pages:0, extra:0 };
-    for (let page=1; page<=Math.min(3,pageCount); page++) {
-      if (runTimeBudgetReached('alternate-feed',90000)) break;
-      try {
-        const payload = await (kind === 'movie' ? fetchMoviePage : fetchSeriesPage)(page,0);
-        collected.push(...payload.items);
-        report.pages++;
-        if (page >= payload.lastPage) break;
-      } catch {
-        report.unavailable = true;
-        break;
-      }
-    }
-    report.extra = dedupeCandidates(collected).length - before;
+    state.discoveryCursor ||= {};
+    const extra = await scanBeyondFront({
+      front, last, cursor:state.discoveryCursor[kind],
+      read:kind === 'movie' ? fetchMoviePage : fetchSeriesPage,
+      canContinue:() => !runTimeBudgetReached('extended-discovery',90000),
+    });
+    collected.push(...extra.items);
+    state.discoveryCursor[kind] = extra.report.next;
+    stats.additionalFeed[kind] = { ...extra.report, extra:dedupeCandidates(collected).length - before };
   }
   return dedupeCandidates(collected);
 }
@@ -1573,8 +1580,8 @@ async function syncIncompleteMovieMedia() {
   state.mediaRepairOffset = (start + Math.max(1, visited)) % Math.max(1, candidates.length);
 }
 
-async function syncRecentMovieDiscovery() {
-  const candidates = await collectRecentPageCandidates('movie', recentMoviePagesPerRun);
+async function syncRecentMovieDiscovery(pages = recentMoviePagesPerRun) {
+  const candidates = await collectRecentPageCandidates('movie', pages);
   stats.recentMovieCandidates = candidates.length;
   const selected = candidates
     .map((candidate) => ({
@@ -1599,8 +1606,8 @@ async function syncRecentMovieDiscovery() {
   }
 }
 
-async function syncRecentSeriesDiscovery() {
-  const candidates = await collectRecentPageCandidates('series', recentSeriesPagesPerRun);
+async function syncRecentSeriesDiscovery(pages = recentSeriesPagesPerRun) {
+  const candidates = await collectRecentPageCandidates('series', pages);
   stats.recentSeriesCandidates = candidates.length;
   // Fresh/current series are independent from archive backfill.
   stats.recentSeriesDeferredByArchiveQueue = 0;
@@ -4008,13 +4015,13 @@ async function processSeries(
   };
 }
 
-async function fetchMoviePage(page, trending = 1) {
+async function fetchMoviePage(page) {
   const url = new URL(
     `${API_BASE}/ghost/get/movies/sort`,
   );
 
   setQuery(url, {
-    trending,
+    trending: 1,
     genre: 'all',
     free: 1,
     country: 0,
@@ -4033,13 +4040,13 @@ async function fetchMoviePage(page, trending = 1) {
   return pagedResult(json, 'movies');
 }
 
-async function fetchSeriesPage(page, trending = 1) {
+async function fetchSeriesPage(page) {
   const url = new URL(
     `${API_BASE}/ghost/get/series/sort`,
   );
 
   setQuery(url, {
-    trending,
+    trending: 1,
     genre: 'all',
     free: 1,
     country: 0,
