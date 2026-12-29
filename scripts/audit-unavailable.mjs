@@ -285,7 +285,7 @@ export async function inspect(item, deadline, request = makeLimiter({ deadline }
 // alternative still cannot count as deletion. Two all-dead rounds are required.
 export async function auditRejectedSourceLinks(items, records, { now, request, maxRequests, canContinue }) {
   return auditTitleAvailability(items, records, {
-    now, limit: 32, maxRequests, linksPerTitle: 16, partialRetryMs: 0, canContinue,
+    now, limit: 60, maxRequests, linksPerTitle: 24, partialRetryMs: 0, canContinue,
     probe: async url => {
       if (!canContinue()) return 'unknown';
       try { return await mediaStatus(request, url); }
@@ -319,10 +319,10 @@ export async function run({
   catch (e) { if (e.code !== 'ENOENT') throw e; syncState = {}; }
   syncState.titleAvailabilityAudit ||= {};
   const directRecords = syncState.titleAvailabilityAudit;
-  const directReserve = Math.min(220, Math.floor(maxRequests / 4));
+  const directReserve = Math.min(420, Math.floor(maxRequests * 0.4));
   const sourceMaxRequests = maxRequests - directReserve;
   const deadline = now + durationMs;
-  const sourceDeadline = deadline - Math.min(90_000, Math.floor(durationMs / 4));
+  const sourceDeadline = deadline - Math.min(165_000, Math.floor(durationMs * 0.36));
   const limiter = makeLimiter({ deadline, maxRequests, delayMs });
   const items = catalog.items.filter(i => ['movie', 'series'].includes(i.type));
   const publicIndex = JSON.parse(await fs.readFile('catalog-index.json', 'utf8'));
@@ -432,6 +432,28 @@ export async function run({
   applyAvailability(items, directRecords);
   applySourceAvailability(items, state, directRecords);
   if (items.filter(i => i.sourceAvailabilityStatus === 'confirmed-unavailable').length !== before) changed = true;
+  // Include direct-link confirmations in the same report as API removals.
+  // Never publish media URLs or authenticated request parameters.
+  report.directHidden = [];
+  report.directRestored = [];
+  for (const item of directCandidates) {
+    const key = keyFor(item);
+    const wasHidden = directBefore.get(key) === 'confirmed-unavailable';
+    const hidden = item.availabilityAuditStatus === 'confirmed-unavailable';
+    if (hidden !== wasHidden) {
+      changed = true;
+      (hidden ? report.directHidden : report.directRestored).push(item.id);
+    }
+    const sample = report.iranianSeries.samples.find(s => s.id === item.id && item.type === 'series');
+    if (sample) {
+      sample.directOutcome = directRecords[key]?.outcome || 'pending';
+      sample.checkedLinks = directRecords[key]?.offset || 0;
+      sample.deadRounds = directRecords[key]?.deadRounds || 0;
+      sample.hidden = hidden || item.sourceAvailabilityStatus === 'confirmed-unavailable';
+    }
+  }
+  report.hidden = [...new Set([...report.hidden, ...report.directHidden])];
+  report.restored = [...new Set([...report.restored, ...report.directRestored])];
   if (changed) {
     catalog.updatedAt = report.finishedAt;
     await fs.writeFile('catalog.json', JSON.stringify(catalog) + '\n');

@@ -65,6 +65,22 @@ const report = {
   rookieCops: publicItems.filter(item => item.type === 'series' && Number(item.year) === 2022 && /rookie cops|پلیس.{0,8}تازه.{0,2}کار/i.test([item.name,item.nameFa].join(' '))).map(item => ({id:item.id,name:item.nameFa,categoryKeys:item.categoryKeys})),
 };
 console.log('Public shelf audit: ' + JSON.stringify(report));
+// A small public, revision-bound record of what actually made it to clients.
+const summary = item => ({ id: item.id, name: item.nameFa || item.name, firstSeenAt: item.firstSeenAt, publishedAt: item.publishedAt });
+const iranianSeries = publicItems.filter(i => i.type === 'series' && i.categoryKeys?.includes('iranian-series'));
+const published = {
+  clientRevision: result.clientRevision, updatedAt: catalog.updatedAt,
+  count: publicItems.length, startupBytes: result.bootstrapSizeBytes,
+  movies: publicItems.filter(i => i.type === 'movie').length,
+  series: publicItems.filter(i => i.type === 'series').length,
+  iranianSeries: iranianSeries.map(summary),
+  recentMovies: publicItems.filter(i => i.type === 'movie').slice(0, 20).map(summary),
+  recentSeries: publicItems.filter(i => i.type === 'series').slice(0, 20).map(summary),
+  unavailable: catalog.items.filter(i => i.availabilityAuditStatus === 'confirmed-unavailable' ||
+    i.sourceAvailabilityStatus === 'confirmed-unavailable').map(i => ({id:i.id, type:i.type, name:i.nameFa || i.name})),
+};
+await fs.writeFile('publication-report.json', JSON.stringify(published, null, 2) + '\n');
+console.log('Published catalog:', published.count, 'Iranian series:', iranianSeries.length, 'startup bytes:', published.startupBytes);
 if (process.env.APARATCHI_REBUILD_RETIRED_OPERATOR === '1') await fs.writeFile('public-shelf-audit.json', JSON.stringify(report, null, 2) + '\n');
 
 // Rebuilding the compact client artifacts can change the visible item count,

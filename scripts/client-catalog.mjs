@@ -677,8 +677,7 @@ const compactBootstrapNavigationItem = (item) => {
     if (/^https?:\/\//i.test(String(item.streamUrl || '').trim())) compact.streamUrl = item.streamUrl;
     if (item.streamMode) compact.streamMode = item.streamMode;
   } else if (item?.type === 'series') {
-    // One latest actionable episode is sufficient for the immediate controls;
-    // the complete archive remains in the immutable detail shard.
+    // Keep each playable episode. Full artwork lives in the detail shard.
     const downloads = compactBootstrapSeriesEpisodePreviews(item.downloads);
     if (downloads.length) compact.downloads = downloads;
   }
@@ -693,6 +692,38 @@ const completeBootstrapNavigation = (items) => {
   // title here; compactBootstrapNavigationItem removes detail-only weight below.
   return source;
 };
+
+// Keep every title, episode, play/download link, size, shelf and detail path.
+// Only the independently allocated previews are reduced. Full cast, pictures
+// and text remain available through the immutable detail and the full index.
+export function serializeStartupCatalog(bootstrap, targetBytes = 14 * 1024 * 1024) {
+  const serialize = () => JSON.stringify(bootstrap) + '\n';
+  let raw = serialize();
+  const trimStory = limit => item => {
+    if (typeof item.overview === 'string' && item.overview.length > limit)
+      item.overview = item.overview.slice(0, limit - 1).trimEnd() + '…';
+  };
+  const omitOlderArtwork = item => {
+    if (item.type !== 'series') return;
+    for (const section of item.downloads || []) {
+      if (section.episodeNumber !== item.latestEpisode?.episodeNumber ||
+          (section.seasonNumber || 1) !== (item.latestEpisode?.seasonNumber || 1)) delete section.artwork;
+    }
+  };
+  const trimCast = count => item => {
+    if (item.people?.length > count) item.people = item.people.slice(0, count);
+  };
+  const omitRoles = item => { for (const person of item.people || []) delete person.character; };
+  for (const shrink of [trimStory(150), omitOlderArtwork, trimStory(90), omitRoles,
+      trimCast(3), trimStory(60), trimCast(2), trimCast(1),
+      item => { delete item.categoryLabels; delete item.countryNames; },
+      item => { delete item.overview; }]) {
+    if (Buffer.byteLength(raw) <= targetBytes) break;
+    for (const item of bootstrap.items) shrink(item);
+    raw = serialize();
+  }
+  return raw;
+}
 
 export function buildClientCatalogArtifacts(catalog) {
   const detailFiles = [];
@@ -771,19 +802,7 @@ export function buildClientCatalogArtifacts(catalog) {
     peopleWorks: bootstrapPeopleWorks,
     ...(index.imdbTop100 ? { imdbTop100: index.imdbTop100 } : {}),
   };
-  // Reserve growth headroom without dropping a single title, cast preview,
-  // or actionable episode. Only startup synopsis previews are shortened;
-  // the index and immutable detail shards retain the original text.
-  let bootstrapSerialized = `${JSON.stringify(bootstrap)}\n`;
-  const targetBytes = 15 * 1024 * 1024;
-  for (const limit of [210, 150, 100, 60]) {
-    if (Buffer.byteLength(bootstrapSerialized) <= targetBytes) break;
-    for (const item of bootstrap.items) {
-      if (typeof item.overview === 'string' && item.overview.length > limit)
-        item.overview = item.overview.slice(0, limit - 1).trimEnd() + '…';
-    }
-    bootstrapSerialized = `${JSON.stringify(bootstrap)}\n`;
-  }
+  const bootstrapSerialized = serializeStartupCatalog(bootstrap);
 
   return {
     index,

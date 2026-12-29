@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildClientCatalogArtifacts,
+  serializeStartupCatalog,
   buildLiveCatalogBaseline,
   buildLiveCatalogDelta,
   clientSummaryForItem,
@@ -295,4 +296,23 @@ test('a newly added old movie precedes an older catalog movie even when the latt
   const b = { id: 'b', type: 'movie', name: 'Recent production', nameFa: 'فیلم جدید', year: 2026, firstSeenAt: '2026-12-20T00:00:00Z', sourceCreatedAt: '2026-12-25T00:00:00Z', updatedAt: '2026-12-25T00:00:00Z', downloads: media };
   const { bootstrap } = buildClientCatalogArtifacts({ items: [b, a], updatedAt: 'now' });
   assert.deepEqual(bootstrap.items.map(i => i.id), ['a','b']);
+});
+
+test('startup budget preserves every title, episode and action and never mutates the full archive', () => {
+  const source = {items:[{id:'one',type:'series',ir:true,publicationStatus:'published',nameFa:'نمایش',
+    overview:'الف'.repeat(200),categoryKeys:['iranian-series'], downloads:Array.from({length:25},(_,i)=>({
+      seasonNumber:1, episodeNumber:i+1, artwork:'https://test.local/art/'+i+'.jpg',
+      files:[{url:'https://cdn.test/'+i+'.mp4',size:'14 MB',mode:'download'}],
+    }))}]};
+  const {bootstrap,index,detailFiles} = buildClientCatalogArtifacts(source);
+  const original = JSON.stringify(index);
+  const before = JSON.stringify(bootstrap);
+  const raw = serializeStartupCatalog(bootstrap,1);
+  assert.ok(raw.length < before.length);
+  const got = JSON.parse(raw).items[0];
+  assert.equal(got.downloads.length,25);
+  assert.deepEqual(got.downloads.map(g=>g.files), JSON.parse(before).items[0].downloads.map(g=>g.files));
+  assert.equal(got.detailPath,index.items[0].detailPath);
+  assert.equal(JSON.stringify(index),original);
+  assert.equal(JSON.parse(detailFiles[0].serialized).downloads[0].artwork,source.items[0].downloads[0].artwork);
 });
