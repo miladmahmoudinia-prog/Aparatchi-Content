@@ -28,6 +28,7 @@ for(const name of ['catalog-index.json','catalog-bootstrap.json','catalog-live-v
   const data=JSON.parse(await fs.readFile(name,'utf8'));
   if(data.clientRevision!==manifest.clientRevision) throw Error('Inconsistent client revision: '+name);
 }
+if(manifest.bootstrapParts) roots.push('catalog-parts');
 for(const name of roots) await copy(name);
 await fs.writeFile(path.join(target,'.nojekyll'),'');
 console.log(JSON.stringify({publicFiles:count,publicBytes:bytes,clientRevision:manifest.clientRevision}));

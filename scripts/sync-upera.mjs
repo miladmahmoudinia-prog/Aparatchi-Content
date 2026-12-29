@@ -9192,6 +9192,7 @@ async function writeCatalogAndManifest(value) {
     bootstrapRevision: clientArtifacts.bootstrapRevision,
     bootstrapItemCount: clientArtifacts.bootstrapItemCount,
     bootstrapSizeBytes: clientArtifacts.bootstrapSizeBytes,
+    bootstrapParts: clientArtifacts.bootstrapParts,
     bootstrapIndex: 'catalog-bootstrap.json',
     detailBase: 'catalog-items/',
   };

@@ -1,3 +1,4 @@
+import { packageStartup, writeParts } from './startup-transport.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -802,13 +803,16 @@ export function buildClientCatalogArtifacts(catalog) {
     peopleWorks: bootstrapPeopleWorks,
     ...(index.imdbTop100 ? { imdbTop100: index.imdbTop100 } : {}),
   };
-  const bootstrapSerialized = serializeStartupCatalog(bootstrap);
+  const transport = packageStartup(bootstrap, serializeStartupCatalog(bootstrap));
+  const bootstrapSerialized = transport.entry;
 
   return {
     index,
     indexSerialized,
     bootstrap,
     bootstrapSerialized,
+    bootstrapParts: transport.bootstrapParts,
+    startupFiles: transport.files,
     detailFiles,
     stableDetailFiles,
     clientRevision,
@@ -981,6 +985,7 @@ export async function writeClientCatalogArtifacts(root, catalog) {
 
   const indexChanged = await writeIfChanged(indexPath, artifacts.indexSerialized);
   const bootstrapChanged = await writeIfChanged(bootstrapPath, artifacts.bootstrapSerialized);
+  await writeParts(root, artifacts, writeIfChanged);
   await writeResponsiveLiveCatalog(root, artifacts.bootstrap);
   let liveArtifacts = {};
   let liveChanged = false;

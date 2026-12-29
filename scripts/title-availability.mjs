@@ -125,7 +125,13 @@ export async function auditTitleAvailability(items, records, { now = Date.now(),
   report.candidates = eligible.length;
   const byAge = (a,b) => (a.record?.checkedAt || 0) - (b.record?.checkedAt || 0);
   // Reserve a lane for Iranian series, without starving the rest of the archive.
-  const iranian = eligible.filter(e => e.item.type === 'series' && (e.item.ir || e.item.categoryKeys?.includes('iranian-series'))).sort(byAge);
+  // In the dedicated audit finish already verified portions first. Promote any
+  // record waiting more than a day so long series cannot be starved.
+  const remaining = e => e.media.urls.length - (e.record?.offset || 0);
+  const priority = e => !e.record || now - e.record.checkedAt >= 2 * HALF_DAY ? 0
+    : e.record.hidden ? 3 : e.record.deadRounds ? 1 : 2;
+  const byProgress = (a,b) => priority(a) - priority(b) || remaining(a) - remaining(b) || byAge(a,b);
+  const iranian = eligible.filter(e => e.item.type === 'series' && (e.item.ir || e.item.categoryKeys?.includes('iranian-series'))).sort(partialRetryMs === 0 ? byProgress : byAge);
   const others = eligible.filter(e => !iranian.includes(e)).sort(byAge);
   const selected = [...iranian.slice(0, 24), ...others, ...iranian.slice(24)].slice(0, limit);
   // Small parallel batches. For very long series, carry the verified-dead

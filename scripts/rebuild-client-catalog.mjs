@@ -100,6 +100,7 @@ const manifest = {
   bootstrapRevision: result.bootstrapRevision,
   bootstrapItemCount: result.bootstrapItemCount,
   bootstrapSizeBytes: result.bootstrapSizeBytes,
+  bootstrapParts: result.bootstrapParts,
   bootstrapIndex: 'catalog-bootstrap.json',
   detailBase: 'catalog-items/',
 };

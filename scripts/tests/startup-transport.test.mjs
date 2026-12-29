@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { packageStartup, readStartup, writeParts, ENTRY_LIMIT } from '../startup-transport.mjs';
+
+test('growing past 16 MiB keeps every UTF-8 byte and detects torn publications', async t => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(),'startup-'));
+  t.after(() => fs.rm(root,{recursive:true,force:true}));
+  const value = {clientRevision:'v1',items:[{id:'one',type:'series',downloads:[{episodeNumber:1, title:'نور🍿'.repeat(2100000)},{episodeNumber:2}]},{id:'two'}]};
+  const raw = JSON.stringify(value);
+  assert.ok(Buffer.byteLength(raw) > 16*1024*1024);
+  const { entry, files, bootstrapParts } = packageStartup(value, raw);
+  assert.ok(Buffer.byteLength(entry)<=ENTRY_LIMIT);
+  assert.equal(JSON.parse(entry).items.length,2);
+  assert.ok(files.length>16 && files.every(f=>Buffer.byteLength(f.body)<=ENTRY_LIMIT));
+  const manifest = {bootstrapParts, startupFiles:files, clientRevision:'v1',bootstrapItemCount:2};
+  await fs.writeFile(path.join(root,'catalog-bootstrap.json'),entry);
+  await writeParts(root,manifest,fs.writeFile);
+  assert.equal(JSON.stringify(await readStartup(root, manifest)),raw);
+  const file = path.join(root,'catalog-parts',files[0].name);
+  await fs.writeFile(file,files[0].body.replace('نور','روز'));
+  await assert.rejects(readStartup(root,manifest),/Corrupt/);
+  await fs.unlink(file);
+  await assert.rejects(readStartup(root,manifest),/ENOENT/);
+  const huge = {clientRevision:'v2',items:[{name:value.items[0].downloads[0].title}]};
+  const fallback = packageStartup(huge, JSON.stringify(huge));
+  assert.ok(Buffer.byteLength(fallback.entry)<ENTRY_LIMIT && !JSON.parse(fallback.entry).items);
+});

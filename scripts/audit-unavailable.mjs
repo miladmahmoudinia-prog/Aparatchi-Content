@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import { sourceAvailabilitySignature, applyAvailability, applySourceAvailability, auditTitleAvailability } from './title-availability.mjs';
+import { sourceAvailabilitySignature, applyAvailability, applySourceAvailability, auditTitleAvailability, titleMedia } from './title-availability.mjs';
 import { pathToFileURL } from 'node:url';
 
 const DAY = 86400000;
@@ -285,7 +285,7 @@ export async function inspect(item, deadline, request = makeLimiter({ deadline }
 // alternative still cannot count as deletion. Two all-dead rounds are required.
 export async function auditRejectedSourceLinks(items, records, { now, request, maxRequests, canContinue }) {
   return auditTitleAvailability(items, records, {
-    now, limit: 60, maxRequests, linksPerTitle: 24, partialRetryMs: 0, canContinue,
+    now, limit: 60, maxRequests, linksPerTitle: 80, partialRetryMs: 0, canContinue,
     probe: async url => {
       if (!canContinue()) return 'unknown';
       try { return await mediaStatus(request, url); }
@@ -448,6 +448,7 @@ export async function run({
     if (sample) {
       sample.directOutcome = directRecords[key]?.outcome || 'pending';
       sample.checkedLinks = directRecords[key]?.offset || 0;
+      sample.totalLinks = titleMedia(item).urls.length;
       sample.deadRounds = directRecords[key]?.deadRounds || 0;
       sample.hidden = hidden || item.sourceAvailabilityStatus === 'confirmed-unavailable';
     }

@@ -1,3 +1,4 @@
+import { readStartup } from '../startup-transport.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -9,7 +10,7 @@ const index = artifacts.index;
 const bootstrap = artifacts.bootstrap;
 const manifest = JSON.parse(fs.readFileSync('catalog-manifest.json', 'utf8'));
 const publishedIndex = JSON.parse(fs.readFileSync('catalog-index.json', 'utf8'));
-const publishedBootstrap = JSON.parse(fs.readFileSync('catalog-bootstrap.json', 'utf8'));
+const publishedBootstrap = await readStartup('.', manifest);
 // Match the complete-episode startup contract; retain a finite payload ceiling.
 const MAX_BOOTSTRAP_BYTES = 16 * 1024 * 1024;
 

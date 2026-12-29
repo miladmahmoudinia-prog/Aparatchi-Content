@@ -1,3 +1,4 @@
+import { readStartup } from '../startup-transport.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -107,7 +108,7 @@ test('real generated bootstrap stays compact while preserving every current titl
   } catch {
     return;
   }
-  const bootstrap = JSON.parse(bootstrapRaw);
+  const bootstrap = await readStartup('.', JSON.parse(await fs.readFile('catalog-manifest.json','utf8')));
   const index = JSON.parse(indexRaw);
   const manifest = JSON.parse(await fs.readFile('catalog-manifest.json', 'utf8'));
   assert.ok(Array.isArray(bootstrap.items));
