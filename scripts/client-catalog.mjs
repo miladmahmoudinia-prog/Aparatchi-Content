@@ -1,3 +1,4 @@
+import { reconcileEditions } from './edition-policy.mjs';
 import { packageStartup, writeParts } from './startup-transport.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -737,12 +738,16 @@ export function buildClientCatalogArtifacts(catalog) {
   const sourceItems = [...(Array.isArray(catalog?.items) ? catalog.items : [])]
     .sort((a, b) => clientCatalogFreshness(b) - clientCatalogFreshness(a));
 
+  const visibleEditions = [];
   for (const sourceItem of sourceItems) {
     const item = sanitizeClientMediaItem(sourceItem);
     if (!item) continue;
     repairAnimationShelf(item);
     repairKoreanShelf(item);
     if (!isClientVisibleItem(item)) continue;
+    visibleEditions.push(item);
+  }
+  for (const item of reconcileEditions(visibleEditions)) {
     const { summary, detailSerialized, stableDetailPath, stableDetailSerialized } = clientSummaryForItem(item);
     // Every series admitted to the lightweight client index is intentionally
     // visible. Normalize this bit so an older catalog missing the field cannot
