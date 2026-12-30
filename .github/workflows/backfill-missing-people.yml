@@ -3,9 +3,6 @@ name: Backfill missing cast and crew
 on:
   schedule:
     - cron: '37 3,15 * * *'
-  push:
-    branches: [main]
-    paths: ['.github/workflows/backfill-missing-people.yml']
   workflow_dispatch:
 
 permissions:
@@ -26,7 +23,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: main
-          fetch-depth: 0
+          fetch-depth: 2
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
