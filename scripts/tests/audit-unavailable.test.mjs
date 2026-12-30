@@ -149,3 +149,13 @@ test('rejected metadata has a direct fallback; two explicit dead rounds hide, 40
   await auditRejectedSourceLinks([item], records, {now:start+60*60*60*1000,request:async()=>video(),maxRequests:10,canContinue:()=>true});
   assert.equal(item.availabilityAuditStatus,undefined);
 });
+
+test('playlist response requires actual HLS tags even with an HLS content type',async()=>{
+ const streamUrl='https://cdn.upera.tv/film.m3u8';
+ for(const [body,expected] of [['<html>Unavailable</html>','unknown'],['#EXTM3U\n#EXTINF:6,\npart.ts','healthy'],['This Video is Not For Streaming','dead']]){
+  const records={};
+  await auditRejectedSourceLinks([{id,type:'movie',streamUrl}],records,{now:Date.now(),maxRequests:2,canContinue:()=>true,
+    request:async()=>new Response(body,{status:200,headers:{'content-type':'application/vnd.apple.mpegurl'}})});
+  assert.equal(records['movie:'+id].outcome,expected);
+ }
+});

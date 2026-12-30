@@ -77,7 +77,21 @@ async function mediaStatus(request, raw) {
     if ([404, 410].includes(r.status)) { await r.body?.cancel(); return 'dead'; }
     if (!r.ok || !r.body) { await r.body?.cancel(); return 'unknown'; }
     const type = r.headers.get('content-type') || '';
-    if (/^video\//i.test(type) || /mpegurl/i.test(type)) { await r.body.cancel(); return 'healthy'; }
+    // A provider can return an HTML error or deletion text with a playlist MIME.
+    if (/\.m3u8$/i.test(u.pathname) || /mpegurl/i.test(type)) {
+      const reader = r.body.getReader();
+      let prefix = '';
+      try {
+        while (prefix.length < 2048) {
+          const {value, done} = await reader.read();
+          if (done) break;
+          prefix += Buffer.from(value.subarray(0, 2048-prefix.length)).toString();
+          if (/^#EXTM3U[\r\n]/.test(prefix.trimStart()) && /^(?:#EXT-X-STREAM-INF:|#EXTINF:)/m.test(prefix)) return 'healthy';
+        }
+        return /^This Video is Not For Streaming[.!]?$/i.test(prefix.trim()) ? 'dead' : 'unknown';
+      } finally { await reader.cancel().catch(()=>{}); }
+    }
+    if (/^video\//i.test(type)) { await r.body.cancel(); return 'healthy'; }
     const reader = r.body.getReader();
     try {
       const parts = []; let n = 0;
@@ -337,7 +351,17 @@ export async function run({
   const iranianKeys = new Set(iranian.map(keyFor));
   const partial = ordered.filter(i => state.partial[keyFor(i)]);
   const movies = ordered.filter(i => i.type === 'movie');
-  const batch = [...new Set([...due.slice(0, 48), ...partial.slice(0, 35), ...iranian.slice(0, 120), ...movies.slice(0, 60), ...ordered])].slice(0, maxTitles);
+  // Check a few single-playlist movies even when metadata says "offered".
+  // Prioritize playback reports only until a direct response is recorded.
+  const playbackReports = new Set(['bfe86030-fdb4-11ee-9339-ef6e279077d8']);
+  const playlists = movies.filter(item => {
+    const links = stored(item);
+    return links.length === 1 && /\.m3u8(?:[?#]|$)/i.test(links[0]);
+  }).sort((a,b) => {
+    const age = x => directRecords[keyFor(x)]?.checkedAt ?? (playbackReports.has(x.id) ? -1 : 0);
+    return age(a)-age(b);
+  }).slice(0,8);
+  const batch = [...new Set([...playlists, ...due.slice(0, 48), ...partial.slice(0, 35), ...iranian.slice(0, 120), ...movies.slice(0, 60), ...ordered])].slice(0, maxTitles);
   const results = [];
   let cursor = 0;
   await Promise.all(Array.from({ length: workers }, async () => {
@@ -365,8 +389,8 @@ export async function run({
     }
   }));
   // Reserve a separate, bounded direct-link lane for upstream-unknown titles.
-  // Never downgrade entries for which the source supplied an ordinary link.
-  const directCandidates = results.filter(x => ['unknown', 'partial'].includes(x.outcome)).map(x => x.item);
+  const directCandidates = [...new Set([...playlists,
+    ...results.filter(x => ['unknown', 'partial'].includes(x.outcome)).map(x => x.item)])];
   const directBudget = Math.max(0, Math.min(directReserve, maxRequests - limiter.requests));
   const directCanContinue = () => Date.now() < deadline && !limiter.limited && limiter.requests < maxRequests;
   const directBefore = new Map(directCandidates.map(i => [keyFor(i), i.availabilityAuditStatus]));
@@ -377,6 +401,7 @@ export async function run({
   const report = { startedAt: new Date(now).toISOString(), candidates: eligible.length, checked: results.length,
     requests: limiter.requests, throttled: limiter.limited, healthy: 0, storedHealthy: 0, offered: 0, unknown: 0, absent: 0, partial: 0,
     iranianSeries: { candidates: iranian.length, checked: 0, outcomes: {}, samples: [] },
+    singlePlaylists: playlists.map(x=>({id:x.id, outcome:directRecords[keyFor(x)]?.outcome || 'pending'})),
     inconclusiveReasons: {}, directLinkFallback: directReport,
     corroboratedSource: positiveSource, suspects: 0, hidden: [], restored: [] };
   let changed = directCandidates.some(i => directBefore.get(keyFor(i)) !== i.availabilityAuditStatus);
