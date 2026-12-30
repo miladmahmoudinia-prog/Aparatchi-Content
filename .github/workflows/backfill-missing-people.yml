@@ -1,6 +1,11 @@
 name: Backfill missing cast and crew
 
 on:
+  schedule:
+    - cron: '37 3,15 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/backfill-missing-people.yml']
   workflow_dispatch:
 
 permissions:
@@ -14,7 +19,7 @@ concurrency:
 jobs:
   backfill:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 25
 
     steps:
       - name: Checkout latest content
@@ -28,7 +33,7 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Run four cast backfill passes
+      - name: Refresh up to 120 cast and crew records
         shell: bash
         env:
           UPERA_REF_ID: ${{ secrets.UPERA_REF_ID }}
@@ -41,17 +46,15 @@ jobs:
           APARATCHI_REQUEST_MAX_ATTEMPTS: '2'
           APARATCHI_PEOPLE_TITLES_PER_RUN: '120'
           APARATCHI_PEOPLE_MAX_PER_TITLE: '16'
-          APARATCHI_PEOPLE_RETRY_HOURS: '1'
+          APARATCHI_PEOPLE_RETRY_HOURS: '48'
           APARATCHI_EPISODE_ARTWORK_SERIES_PER_RUN: '1'
           APARATCHI_EPISODE_ARTWORK_MIRROR_PER_RUN: '0'
           APARATCHI_EPISODE_FRAME_CAPTURES_PER_RUN: '0'
           APARATCHI_SYNC_MAX_MIRRORED_IMAGES: '0'
         run: |
           set -euo pipefail
-          for pass in 1 2 3 4; do
-            echo "===== CAST BACKFILL PASS ${pass}/4 ====="
-            node scripts/sync-upera.mjs
-          done
+          node scripts/sync-upera.mjs
+          node -e "const r=require('./sync-report-people.json'); console.log({processed:r.peopleEnrichmentProcessed,updated:r.peopleEnrichmentSucceeded,failed:r.peopleEnrichmentFailed})"
 
       - name: Rebuild app-facing catalog
         run: node scripts/rebuild-client-catalog.mjs

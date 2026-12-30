@@ -5811,14 +5811,18 @@ async function syncPeopleMetadata(options = {}) {
   const priorityTake = options.preferRecent
     ? 0
     : Math.min(maxTitles, Math.max(1, Math.ceil(maxTitles / 2)));
-  const priorityCandidates = options.preferRecent
-    ? []
-    : candidates
-        .filter((item) =>
-          (!Array.isArray(item.people) || item.people.length === 0) &&
-          !cleanText(item.peopleEnrichmentCheckedAt),
-        )
-        .slice(0, priorityTake);
+  // The full archive includes unpublished records. Spend at most half the
+  // pass on visible gaps and keep the remaining capacity for the rotating queue.
+  const visible = new Set();
+  if (priorityTake && effectiveSyncMode === 'PEOPLE') {
+    const index = await readJson(path.join(root, 'catalog-index.json'), { items: [] });
+    for (const row of index.items || []) visible.add(row.type + ':' + row.id);
+  }
+  const priorityCandidates = candidates
+    .filter(item => !item.people?.length && (!visible.size || visible.has(item.type + ':' + item.id)))
+    .sort((a,b) => (Date.parse(a.peopleEnrichmentCheckedAt || '') || 0) -
+                   (Date.parse(b.peopleEnrichmentCheckedAt || '') || 0))
+    .slice(0, priorityTake);
   const prioritySet = new Set(priorityCandidates);
   const rotatingCandidates = options.preferRecent
     ? candidates
