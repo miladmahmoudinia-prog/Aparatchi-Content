@@ -297,6 +297,20 @@ export async function inspect(item, deadline, request = makeLimiter({ deadline }
 // When the upstream metadata endpoints reject a request, independently verify
 // the actual ordinary URLs exposed by the app. A 403, timeout or unknown
 // alternative still cannot count as deletion. Two all-dead rounds are required.
+export async function auditDirectLanes(playlists, candidates, records, options) {
+  if (!options.maxRequests || !options.canContinue()) return null;
+  const first = await auditRejectedSourceLinks(playlists, records, {
+    ...options, maxRequests: Math.min(8, options.maxRequests)
+  });
+  const remaining = options.maxRequests - first.requests;
+  if (remaining <= 0 || !options.canContinue()) return first;
+  const selected = new Set(playlists.map(keyFor));
+  const others = await auditRejectedSourceLinks(candidates.filter(x=>!selected.has(keyFor(x))), records,
+    {...options,maxRequests:remaining});
+  for (const key of Object.keys(first)) first[key] += others[key];
+  return first;
+}
+
 export async function auditRejectedSourceLinks(items, records, { now, request, maxRequests, canContinue }) {
   return auditTitleAvailability(items, records, {
     now, limit: 60, maxRequests, linksPerTitle: 80, partialRetryMs: 0, canContinue,
@@ -394,9 +408,9 @@ export async function run({
   const directBudget = Math.max(0, Math.min(directReserve, maxRequests - limiter.requests));
   const directCanContinue = () => Date.now() < deadline && !limiter.limited && limiter.requests < maxRequests;
   const directBefore = new Map(directCandidates.map(i => [keyFor(i), i.availabilityAuditStatus]));
-  const directReport = directBudget && directCanContinue()
-    ? await auditRejectedSourceLinks(directCandidates, directRecords, { now, request: limiter.request, maxRequests: directBudget, canContinue: directCanContinue })
-    : null;
+  const directReport = await auditDirectLanes(playlists, directCandidates, directRecords, {
+    now, request: limiter.request, maxRequests: directBudget, canContinue: directCanContinue
+  });
   const positiveSource = results.some(x => x.outcome === 'healthy' || x.outcome === 'offered');
   const report = { startedAt: new Date(now).toISOString(), candidates: eligible.length, checked: results.length,
     requests: limiter.requests, throttled: limiter.limited, healthy: 0, storedHealthy: 0, offered: 0, unknown: 0, absent: 0, partial: 0,

@@ -159,3 +159,18 @@ test('playlist response requires actual HLS tags even with an HLS content type',
   assert.equal(records['movie:'+id].outcome,expected);
  }
 });
+
+test('single HLS gets a bounded slot before long series spend the shared budget',async()=>{
+ const {auditDirectLanes}=await import('../audit-unavailable.mjs');
+ const film={id,type:'movie',streamUrl:'https://cdn.upera.tv/film.m3u8'};
+ const show={id:ep,type:'series',ir:true,downloads:[{files:Array.from({length:80},(_,i)=>({url:'https://cdn.upera.tv/'+i+'.mp4'}))}]};
+ const records={}, calls=[];
+ const r=await auditDirectLanes([film],[show,film],records,{now:Date.now(),maxRequests:3,canContinue:()=>true,
+  request:async u=>{calls.push(String(u));return new Response('',{status:404})}});
+ assert.equal(calls[0],film.streamUrl);
+ assert.equal(calls.length,3);
+ assert.equal(r.requests,3);
+ assert.equal(r.checked,2);
+ assert.equal(records['movie:'+id].outcome,'dead');
+ assert.equal(records['movie:'+id].hidden,false);
+});
