@@ -11,6 +11,7 @@ permissions:
 
 concurrency:
   group: aparatchi-content-write-lock
+  queue: max
   cancel-in-progress: false
 
 jobs:
@@ -92,6 +93,9 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           rm -f .git/index.lock
           node scripts/rebuild-client-catalog.mjs
+          # Stage tracked generated JSON including publication-report and removed parts.
+          git add -u -- '*.json'
+          git add publication-report.json
           git add regional-review-report.json regional-review-state.json
           git add catalog.json catalog-index.json catalog-items catalog-stable catalog-manifest.json catalog-bootstrap.json catalog-live.json catalog-live-baseline.json tmdb-cache.json tmdb-enrichment-report.json persian-title-cache.json imdb-top-cache.json
           if [ -d catalog-parts ]; then git add -A -- catalog-parts; fi
@@ -104,6 +108,7 @@ jobs:
             exit 0
           fi
           node scripts/check-public-secrets.mjs --staged
+          git diff --exit-code --name-only
           git commit -m "Enrich cast, countries and Persian metadata from TMDB"
           PUSHED=0
           for attempt in 1 2 3 4 5; do

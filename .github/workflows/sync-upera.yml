@@ -26,6 +26,7 @@ permissions:
 concurrency:
   # All catalog writers share this lock to avoid conflicting generated files.
   group: aparatchi-content-write-lock
+  queue: max
   cancel-in-progress: false
 
 jobs:

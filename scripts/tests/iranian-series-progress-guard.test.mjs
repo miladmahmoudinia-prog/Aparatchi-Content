@@ -35,7 +35,7 @@ test('a completed recent Iranian title with zero new episodes cannot starve the 
 test('Iranian recent rows persist their newest page timestamp', () => {
   const processSeries = between(
     'async function processSeries(',
-    'async function fetchMoviePage(page)',
+    'async function fetchMoviePage(',
   );
   assert.match(
     processSeries,

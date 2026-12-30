@@ -9,6 +9,7 @@ permissions:
   contents: write
 concurrency:
   group: aparatchi-content-write-lock
+  queue: max
   cancel-in-progress: false
 jobs:
   repair:
