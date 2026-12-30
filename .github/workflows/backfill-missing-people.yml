@@ -1,11 +1,6 @@
 name: Backfill missing cast and crew
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/backfill-missing-people.yml'
   workflow_dispatch:
 
 permissions:
@@ -70,6 +65,10 @@ jobs:
           git add catalog.json catalog-index.json catalog-bootstrap.json catalog-live.json catalog-live-baseline.json catalog-items catalog-stable catalog-manifest.json sync-state.json sync-report*.json
           git add -A -- catalog-live-v2.json catalog-live-v2-baseline.json
           if [ -d assets/media ]; then git add assets/media; fi
+          git add -u -- '*.json'
+          git add -A -- catalog-parts catalog-live-v2.json catalog-live-v2-baseline.json publication-report.json
+          node scripts/check-public-secrets.mjs --staged
+          git diff --exit-code --name-only
           if git diff --cached --quiet; then
             echo "No cast/crew changes to commit."
           else

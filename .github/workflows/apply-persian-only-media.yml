@@ -6,7 +6,6 @@ on:
       - main
     paths:
       - 'scripts/patch-persian-only-client-media.mjs'
-      - '.github/workflows/apply-persian-only-media.yml'
   workflow_dispatch:
 
 permissions:
@@ -67,6 +66,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -f .git/index.lock
           git add scripts/client-catalog.mjs scripts/tests/client-catalog.test.mjs catalog-index.json catalog-bootstrap.json catalog-live.json catalog-live-baseline.json catalog-manifest.json catalog-items catalog-stable
+          git add -u -- '*.json'
+          git add -A -- catalog-parts catalog-live-v2.json catalog-live-v2-baseline.json publication-report.json
+          node scripts/check-public-secrets.mjs --staged
+          git diff --exit-code --name-only
           if git diff --cached --quiet; then
             echo "Persian-only media filtering already applied."
             exit 0
