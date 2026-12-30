@@ -3,6 +3,9 @@ name: Backfill missing cast and crew
 on:
   schedule:
     - cron: '37 3,15 * * *'
+  push:
+    branches: [main]
+    paths: ['scripts/check-published-credits.mjs']
   workflow_dispatch:
 
 permissions:
@@ -50,11 +53,15 @@ jobs:
           APARATCHI_SYNC_MAX_MIRRORED_IMAGES: '0'
         run: |
           set -euo pipefail
+          cp catalog-index.json "$RUNNER_TEMP/credits-before.json"
           node scripts/sync-upera.mjs
           node -e "const r=require('./sync-report-people.json'); console.log({processed:r.peopleEnrichmentProcessed,updated:r.peopleEnrichmentSucceeded,failed:r.peopleEnrichmentFailed})"
 
       - name: Rebuild app-facing catalog
         run: node scripts/rebuild-client-catalog.mjs
+
+      - name: Verify published titles before committing
+        run: node scripts/check-published-credits.mjs "$RUNNER_TEMP/credits-before.json"
 
       - name: Commit recovered cast and crew
         shell: bash
@@ -84,6 +91,3 @@ jobs:
             done
             [ "$PUSHED" -eq 1 ] || exit 1
           fi
-
-      - name: Audit remaining missing metadata
-        run: node scripts/audit-missing-iranian-operator-metadata.mjs
