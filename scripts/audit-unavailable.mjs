@@ -297,6 +297,13 @@ export async function inspect(item, deadline, request = makeLimiter({ deadline }
 // When the upstream metadata endpoints reject a request, independently verify
 // the actual ordinary URLs exposed by the app. A 403, timeout or unknown
 // alternative still cannot count as deletion. Two all-dead rounds are required.
+export function playlistPriority(record, now, reported) {
+  // A second independent dead-link check must not wait behind the entire archive.
+  if (record?.outcome === 'dead' && !record.hidden && now-record.checkedAt >= DAY/2-600000)
+    return reported ? -3 : -2;
+  return record?.checkedAt ?? (reported ? -1 : 0);
+}
+
 export async function auditDirectLanes(playlists, candidates, records, options) {
   if (!options.maxRequests || !options.canContinue()) return null;
   const first = await auditRejectedSourceLinks(playlists, records, {
@@ -372,7 +379,7 @@ export async function run({
     const links = stored(item);
     return links.length === 1 && /\.m3u8(?:[?#]|$)/i.test(links[0]);
   }).sort((a,b) => {
-    const age = x => directRecords[keyFor(x)]?.checkedAt ?? (playbackReports.has(x.id) ? -1 : 0);
+    const age = x => playlistPriority(directRecords[keyFor(x)], now, playbackReports.has(x.id));
     return age(a)-age(b);
   }).slice(0,8);
   const batch = [...new Set([...playlists, ...due.slice(0, 48), ...partial.slice(0, 35), ...iranian.slice(0, 120), ...movies.slice(0, 60), ...ordered])].slice(0, maxTitles);

@@ -174,3 +174,12 @@ test('single HLS gets a bounded slot before long series spend the shared budget'
  assert.equal(records['movie:'+id].outcome,'dead');
  assert.equal(records['movie:'+id].hidden,false);
 });
+
+test('second HLS check gets priority only after the confirmation window',async()=>{
+ const {playlistPriority}=await import('../audit-unavailable.mjs');
+ const record={outcome:'dead',checkedAt:1000,hidden:false};
+ const now=1000+12*3600000;
+ assert.ok(playlistPriority(record,now,true)<playlistPriority(undefined,now,false));
+ assert.ok(playlistPriority(record,now-3600000,true)>0);
+ assert.ok(playlistPriority({...record,hidden:true},now,true)>0);
+});
