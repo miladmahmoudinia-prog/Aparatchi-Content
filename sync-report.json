@@ -1,26 +1,26 @@
 {
   "additionalFeed": {},
   "recentPublishedSeriesChecked": 0,
-  "startedAt": "2026-12-31T21:49:10.031Z",
-  "runTimeLimitMinutes": 30,
-  "runDeadlineAt": "2026-12-31T22:19:07.848Z",
+  "startedAt": "2027-01-01T00:53:51.028Z",
+  "runTimeLimitMinutes": 28,
+  "runDeadlineAt": "2027-01-01T01:21:49.178Z",
   "stoppedByTimeBudget": false,
   "timeBudgetStopContext": "",
-  "remainingRunMsAtFinish": 1751068,
+  "remainingRunMsAtFinish": 491561,
   "imageMirroringSkipped": true,
   "originalCount": 9435,
   "finalCount": 9435,
-  "requestedSyncMode": "ARTWORK",
-  "effectiveSyncMode": "ARTWORK",
+  "requestedSyncMode": "ARCHIVE",
+  "effectiveSyncMode": "ARCHIVE",
   "archiveMovieKnownSkipped": 0,
   "archiveSeriesKnownSkipped": 0,
   "archiveSeriesDiscoveryVisited": 0,
   "archiveSeriesDiscoveryPartial": 0,
-  "archiveCompletionVisited": 0,
+  "archiveCompletionVisited": 60,
   "archiveCompletionEpisodesAdded": 0,
   "archiveCompletionFinished": 0,
   "archiveCompletionNewlyPublished": 0,
-  "archiveCompletionDue": 0,
+  "archiveCompletionDue": 106,
   "backfillQueueTotal": 154,
   "backfillBacklogRemaining": 154,
   "backfillBlockedTotal": 11,
@@ -51,7 +51,33 @@
   "recentSeriesNewCandidates": 0,
   "recentSeriesProcessed": 0,
   "recentSeriesDeferredByArchiveQueue": 0,
-  "affiliateRequestScopes": {},
+  "affiliateRequestScopes": {
+    "archive-movies": {
+      "limit": 140,
+      "used": 0,
+      "exhausted": false
+    },
+    "archive-series": {
+      "limit": 120,
+      "used": 0,
+      "exhausted": false
+    },
+    "archive-completion": {
+      "limit": 180,
+      "used": 0,
+      "exhausted": false
+    },
+    "archive-fresh-movies": {
+      "limit": 8,
+      "used": 0,
+      "exhausted": false
+    },
+    "archive-fresh-series": {
+      "limit": 12,
+      "used": 0,
+      "exhausted": false
+    }
+  },
   "skippedByScopedBudget": 0,
   "moviePagesProcessed": 0,
   "movieTitlesProcessed": 0,
@@ -196,7 +222,7 @@
       "pendingEpisodeCount": 20,
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
-      "isAiring": false
+      "isAiring": true
     },
     {
       "seriesId": "bb78c480-74e3-11ed-a062-ebe7e9d6f3b3",
@@ -205,7 +231,7 @@
       "pendingEpisodeCount": 8,
       "publicationStatus": "building-archive",
       "archiveAuditStatus": "checked",
-      "isAiring": false
+      "isAiring": true
     },
     {
       "seriesId": "3dfef6a0-c46c-11f0-82f7-8905a3d095ce",
@@ -1033,8 +1059,8 @@
   ],
   "episodesDiscovered": 0,
   "episodeGroupsAdded": 0,
-  "episodeArtworkCandidates": 1131,
-  "episodeArtworkSeriesChecked": 40,
+  "episodeArtworkCandidates": 0,
+  "episodeArtworkSeriesChecked": 0,
   "episodeArtworkAdded": 0,
   "episodeArtworkMirrored": 0,
   "episodesRejectedNoLinks": 0,
@@ -1048,7 +1074,7 @@
   "skippedByBudget": 0,
   "imagesMirrored": 0,
   "imageMirrorErrors": 0,
-  "episodeFramesGenerated": 2,
+  "episodeFramesGenerated": 0,
   "episodeFrameErrors": 0,
   "seriesKeptVisibleDuringBackfill": 0,
   "seriesRestoredByMonotonicGuard": 3,
@@ -1061,7 +1087,7 @@
   "peopleEnrichmentFromTmdb": 0,
   "peopleEnrichmentFromImdb": 0,
   "peopleAdded": 0,
-  "tmdbRequests": 80,
+  "tmdbRequests": 0,
   "imdbRequests": 0,
   "mediaRepairCandidates": 0,
   "mediaRepairChecked": 0,
@@ -1075,8 +1101,266 @@
   "mediaHealthUnknown": 0,
   "mediaHealthRecovered": 0,
   "removedWithoutFreeLinks": 0,
-  "errors": [],
+  "errors": [
+    {
+      "scope": "movie-page-107",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-series-page-36",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-2e35b950-fa99-11ee-859f-f5260d2e25cf",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-42fac6e0-25e0-11ef-a5cf-9b8da49956bd",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-a9ac4380-68cf-11ed-b5e6-59ef889a312b",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-b20d3a10-5830-11ed-91d3-77331da4dedc",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-855ec9f0-38d8-11ed-a82b-35f96266b16d",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-30de63f0-6e2d-11ed-9b53-5dbaad4f3d11",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-0501f200-fdb0-11ec-9d5b-c3c8a050a7a8",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-66e5a1d0-38dc-11ed-b000-b736a964c2e2",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-26d8c980-63f9-11ed-8dc9-518414760456",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-fdd8a060-4759-11ed-b7bb-6777bfa8bbab",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-4cfa8bb0-752f-11ed-8517-0939ea296bf6",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-df134a20-5de7-11ed-9e87-f3dc54c025b3",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-f7c24780-6803-11ed-b722-a98081d3fb20",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-d90098b0-4758-11ed-9fc9-a92fef7905c0",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-79274e40-2f3a-11ec-971c-fde5e4321975",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-8a43daf0-583d-11ed-b915-f74b8c1c5107",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-16cb4b10-6664-11ed-8376-e3d2934294a6",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-65d6a4f0-5059-11ed-bbf6-6f6d3a0bb535",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-f3144440-2869-11ed-952d-31d0f7a61d0a",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-e71645f0-464f-11ee-9468-0342ac34850e",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-1878a170-2dda-11ed-8ddf-b1306712baa3",
+      "message": "fetch failed"
+    },
+    {
+      "scope": "archive-completion-448bb330-5cec-11ee-942a-5d812a5a8ad7",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/448bb330-5cec-11ee-942a-5d812a5a8ad7?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-223b4500-d7ca-11ef-a2a5-65ed70f68a2b",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/223b4500-d7ca-11ef-a2a5-65ed70f68a2b?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-0c6fc160-7485-11e9-a3c7-31dacdcc84f3",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-f2f5b9a0-d800-11ec-a24a-b5f5dfe3a598",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/f2f5b9a0-d800-11ec-a24a-b5f5dfe3a598?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-003d0bb0-2edb-11ee-96d0-7ffb24edcb32",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-18251290-da09-11ee-a182-21611e376633",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/18251290-da09-11ee-a182-21611e376633?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-ef2e4e90-e255-11ed-ae6a-a92a470ea4c2",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/ef2e4e90-e255-11ed-ae6a-a92a470ea4c2?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-557f5290-f866-11eb-b77f-11a4e2147ac1",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-d5ffa660-8fa6-11eb-8f45-13f94a7b610e",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-0d830280-f150-11ec-a56f-cf3c92bfec5e",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-bb2adc10-4662-11ee-ae6a-0331f1ba37a3",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-583dcb30-3280-11ed-b9f0-9bec6c9457da",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-b27bf590-5ea9-11ed-8863-f117410b76cd",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-e03c4c00-0558-11eb-a37b-85e99d1ea2cc",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-ef5ac720-5161-11ee-ab8a-6363f5b61116",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-d37fbe40-6009-11ed-b713-8d57f0175080",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "archive-completion-db5eb5c0-5aa9-11ed-81c4-bb6203c8c14f",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/db5eb5c0-5aa9-11ed-81c4-bb6203c8c14f?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-ff801d40-0101-11f1-b67b-534cc8314655",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/ff801d40-0101-11f1-b67b-534cc8314655?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-fbb54130-89c7-11ee-b35e-63f53dbb63af",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/fbb54130-89c7-11ee-b35e-63f53dbb63af?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-04b8b6b0-0102-11f1-b17a-73f9679603d6",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/04b8b6b0-0102-11f1-b17a-73f9679603d6?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-067ceea0-0103-11f1-9674-21875c688606",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/067ceea0-0103-11f1-9674-21875c688606?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-32f81f50-0102-11f1-aa9c-f53479da8bb9",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/32f81f50-0102-11f1-aa9c-f53479da8bb9?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-408bf940-0102-11f1-9995-614bdb048333",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/408bf940-0102-11f1-9995-614bdb048333?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-58cb4d70-ff91-11f0-b443-f180f5af1bb4",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/58cb4d70-ff91-11f0-b443-f180f5af1bb4?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-5be1e790-0102-11f1-a5a8-1d6fba840ddd",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/5be1e790-0102-11f1-a5a8-1d6fba840ddd?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-61277fa0-0102-11f1-b6c0-3b038909247e",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/61277fa0-0102-11f1-b6c0-3b038909247e?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-68cf2f80-0102-11f1-9489-6778333b1c2e",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/68cf2f80-0102-11f1-9489-6778333b1c2e?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-6b1804a0-0103-11f1-b4a6-87870a86a892",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/6b1804a0-0103-11f1-b4a6-87870a86a892?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-757e4100-0103-11f1-8f96-e73a9bddbd2b",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/757e4100-0103-11f1-8f96-e73a9bddbd2b?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-7ba90a60-0102-11f1-bba1-5f1b3250c8e7",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/7ba90a60-0102-11f1-bba1-5f1b3250c8e7?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-86289f40-0103-11f1-81c9-af52d5814131",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/86289f40-0103-11f1-81c9-af52d5814131?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-97cc4190-0102-11f1-896a-11f346c6a64e",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/97cc4190-0102-11f1-896a-11f346c6a64e?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-abfcc9f0-3c61-11ef-913d-fd55e0299ed6",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/abfcc9f0-3c61-11ef-913d-fd55e0299ed6?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-ae40c7a0-ff95-11f0-a7d5-dd2bf12f141d",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/ae40c7a0-ff95-11f0-a7d5-dd2bf12f141d?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-b0034eb0-ff95-11f0-ba9a-75532fa03aae",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/b0034eb0-ff95-11f0-ba9a-75532fa03aae?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-b8ed5d60-0102-11f1-af6b-99be960927a5",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/b8ed5d60-0102-11f1-af6b-99be960927a5?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-b945d6b0-94a5-11ef-bbfa-29dd09b5038e",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/b945d6b0-94a5-11ef-bbfa-29dd09b5038e?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-bb3ea580-0102-11f1-afce-0767768a0f4a",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/bb3ea580-0102-11f1-afce-0767768a0f4a?affiliate=1"
+    },
+    {
+      "scope": "archive-completion-d29f4e00-0101-11f1-b0da-9fbed0aada14",
+      "message": "HTTP 400 برای https://seeko.film/api/v1/ghost/get/series/d29f4e00-0101-11f1-b0da-9fbed0aada14?affiliate=1"
+    },
+    {
+      "scope": "recent-movie-page-1",
+      "message": "This operation was aborted"
+    },
+    {
+      "scope": "recent-series-page-1",
+      "message": "This operation was aborted"
+    }
+  ],
   "errorsTruncated": 0,
-  "apiRequests": 120,
-  "finishedAt": "2026-12-31T21:49:56.780Z"
+  "apiRequests": 101,
+  "archiveDiscovered": [],
+  "finishedAt": "2027-01-01T01:13:37.617Z"
 }
