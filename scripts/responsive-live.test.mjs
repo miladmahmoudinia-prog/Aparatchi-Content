@@ -59,3 +59,11 @@ test('offline across deletion, restoration, reorder and multiple changes',async(
   }
   await assert.rejects(writeResponsiveLiveCatalog(root,{items:[a,a],updatedAt:new Date().toISOString(),clientRevision:'x'}),/duplicate/);
 });
+
+test('empty first discovery can initialize but cannot erase a populated feed',async()=>{
+  const root=await fs.mkdtemp(path.join(os.tmpdir(),'live-empty-'));
+  const push=(i,items)=>writeResponsiveLiveCatalog(root,{items,clientRevision:String(i),updatedAt:new Date(1e12+i*1000).toISOString()});
+  await push(0,[]);
+  await push(1,[{id:'a',type:'movie'}]);
+  await assert.rejects(push(2,[]),/erase/);
+});

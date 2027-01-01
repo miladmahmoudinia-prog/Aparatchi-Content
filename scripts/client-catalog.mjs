@@ -914,9 +914,10 @@ export async function writeResponsiveLiveCatalog(root, bootstrap) {
   const time = Date.parse(bootstrap.updatedAt);
   if (!Number.isFinite(time) || !bootstrap.clientRevision) throw Error('Invalid live revision');
   const current = buildLiveCatalogBaseline(bootstrap);
-  if (!current.itemCount || Object.keys(current.itemDigests).length !== current.itemCount)
-    throw Error('Empty or duplicate live identities');
+  if (Object.keys(current.itemDigests).length !== current.itemCount)
+    throw Error('duplicate live identities');
   const previous = await read(baselinePath);
+  if (!current.itemCount && previous?.itemCount) throw Error("Refusing to erase a populated live catalog");
   let floor = previous?.updatedAt || bootstrap.updatedAt;
   let revision = previous?.clientRevision || bootstrap.clientRevision;
   if (!Number.isFinite(Date.parse(floor)) || (previous && !previous.itemDigests)) throw Error('Invalid live history');
