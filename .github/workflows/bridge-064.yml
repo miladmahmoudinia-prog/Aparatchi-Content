@@ -1,0 +1,38 @@
+name: Restore live update window
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/bridge-064.mjs']
+permissions:
+  contents: write
+concurrency:
+  group: aparatchi-content-write-lock
+  queue: max
+  cancel-in-progress: false
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/checkout@v6
+        with:
+          ref: 26ae096f8a9436f037ebfe94b8203adc32b822f6
+          path: .release64
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /catalog-bootstrap.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: |
+          node --test scripts/responsive-live.test.mjs
+          node scripts/bridge-064.mjs
+          git add catalog-live-v2.json catalog-live-v2-baseline.json
+          node scripts/check-public-secrets.mjs --staged
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Restore cumulative delivery for installed 0.16.64 clients'
+          git push origin HEAD:main

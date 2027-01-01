@@ -744,6 +744,8 @@ export function buildClientCatalogArtifacts(catalog) {
     if (!item) continue;
     repairAnimationShelf(item);
     repairKoreanShelf(item);
+    // Missing and false have identical meaning. Keep the immutable detail hash stable.
+    if (item.animationClassificationPending === false) delete item.animationClassificationPending;
     if (!isClientVisibleItem(item)) continue;
     visibleEditions.push(item);
   }
@@ -899,44 +901,64 @@ async function writeIfChanged(file, serialized) {
 
 const LIVE_DELTA_ROTATE_BYTES = 5 * 1024 * 1024;
 
-// v1's immutable baseline predates the archive import: its cumulative delta
-// now contains the whole archive. Keep v1 intact for installed older clients.
-// v2 keeps its baseline until the delta outgrows LIVE_DELTA_ROTATE_BYTES.
+// Store the last observed digest and the most recent change time per identity.
+// When the window fills, expire only the oldest whole publication. Keeping a
+// tombstone until then also covers removal followed by an identical re-add.
 export async function writeResponsiveLiveCatalog(root, bootstrap) {
   const baselinePath = path.join(root, 'catalog-live-v2-baseline.json');
-  let baseline;
-  try {
-    baseline = JSON.parse(await fs.readFile(baselinePath, 'utf8'));
-    if (!baseline.clientRevision || !baseline.updatedAt || !baseline.itemDigests) {
-      throw new Error('Invalid v2 baseline; refusing to use it');
-    }
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
-    baseline = { ...buildLiveCatalogBaseline(bootstrap), updatedAt: bootstrap.updatedAt };
-    await writeIfChanged(baselinePath, JSON.stringify(baseline));
+  const livePath = path.join(root, 'catalog-live-v2.json');
+  const read = async file => {
+    try { return JSON.parse(await fs.readFile(file, 'utf8')); }
+    catch (error) { if (error.code !== 'ENOENT') throw error; }
+  };
+  const time = Date.parse(bootstrap.updatedAt);
+  if (!Number.isFinite(time) || !bootstrap.clientRevision) throw Error('Invalid live revision');
+  const current = buildLiveCatalogBaseline(bootstrap);
+  if (!current.itemCount || Object.keys(current.itemDigests).length !== current.itemCount)
+    throw Error('Empty or duplicate live identities');
+  const previous = await read(baselinePath);
+  let floor = previous?.updatedAt || bootstrap.updatedAt;
+  let revision = previous?.clientRevision || bootstrap.clientRevision;
+  if (!Number.isFinite(Date.parse(floor)) || (previous && !previous.itemDigests)) throw Error('Invalid live history');
+  const changes = new Map(Object.entries(previous?.changes || {}));
+  if (previous && !previous.changes) {
+    const old = await read(livePath);
+    for (const key of old?.touchedKeys || []) changes.set(key, [old.updatedAt, old.clientRevision]);
   }
-  // Comparing directly with the fixed baseline also permits a reverted item to
-  // revert to its baseline value. Include all previously touched keys for that.
-  let previous = null;
-  try { previous = JSON.parse(await fs.readFile(path.join(root, 'catalog-live-v2.json'), 'utf8')); }
-  catch (error) { if (error.code !== 'ENOENT') throw error; }
-  const build = (base, prior) => {
-    const live = buildLiveCatalogDelta(bootstrap, base, prior).live;
-    live.baseUpdatedAt = base.updatedAt;
+  if (previous) {
+    if (time < Date.parse(previous.observedAt || floor)) throw Error('Live history would regress');
+    const before = previous.itemDigests;
+    const after = current.itemDigests;
+    for (const key of new Set([...Object.keys(before), ...Object.keys(after)])) {
+      if (before[key] !== after[key]) changes.set(key, [bootstrap.updatedAt, bootstrap.clientRevision]);
+    }
+  }
+  const groups = new Map();
+  for (const [key, [date, rev]] of changes) {
+    if (!Number.isFinite(Date.parse(date)) || Date.parse(date) > time || !rev) throw Error('Invalid live change');
+    if (!groups.has(date)) groups.set(date, {keys:[], rev});
+    groups.get(date).keys.push(key);
+  }
+  const build = () => {
+    const live = buildLiveCatalogDelta(bootstrap, {...current, clientRevision:revision}, {touchedKeys:[...changes.keys()]}).live;
+    live.baseUpdatedAt = floor;
     live.revision = digest(JSON.stringify({ ...live, revision: undefined }), 64);
     return live;
   };
-  let next = build(baseline, previous);
-  // The delta is cumulative, so it only ever grows. Once it approaches the size
-  // of the complete bootstrap, phones time out downloading it and keep a stale
-  // catalog. Re-baseline: clients older than the new baseUpdatedAt already fall
-  // back to the complete bootstrap, so rotating never strands them.
-  if (Buffer.byteLength(JSON.stringify(next)) > LIVE_DELTA_ROTATE_BYTES) {
-    baseline = { ...buildLiveCatalogBaseline(bootstrap), updatedAt: bootstrap.updatedAt };
-    await writeIfChanged(baselinePath, JSON.stringify(baseline));
-    next = build(baseline, null);
+  let next = build();
+  const limit = LIVE_DELTA_ROTATE_BYTES;
+  for (const date of [...groups.keys()].sort((a,b) => Date.parse(a)-Date.parse(b))) {
+    if (Buffer.byteLength(JSON.stringify(next)) <= limit) break;
+    const group = groups.get(date);
+    floor = date;
+    revision = group.rev;
+    for (const key of group.keys) changes.delete(key);
+    next = build();
   }
-  await writeIfChanged(path.join(root, 'catalog-live-v2.json'), JSON.stringify(next));
+  if (Buffer.byteLength(JSON.stringify(next)) > limit) throw Error('Live envelope exceeds budget');
+  await writeIfChanged(baselinePath, JSON.stringify({...current, clientRevision:revision, updatedAt:floor,
+    observedAt:bootstrap.updatedAt, changes:Object.fromEntries(changes)}));
+  await writeIfChanged(livePath, JSON.stringify(next));
   return { itemCount: next.itemCount, upsertCount: next.upserts.length, bytes: Buffer.byteLength(JSON.stringify(next)) };
 }
 
